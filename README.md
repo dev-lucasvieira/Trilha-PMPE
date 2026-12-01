@@ -17,3 +17,7 @@ O banco anterior foi preservado; Geografia inclui exercícios autorais. Não é 
 4. Instale dependências com `npm install`; execute `npm run build`, `npm run lint`, `npx playwright install chromium` e `npm run test:browser`.
 
 Sem configuração, continua funcionando em modo local. O histórico por conta usa uma linha JSONB versionada por usuário, com RLS e sincronização otimista, sem sobrescrever silenciosamente mudanças de outro dispositivo. Antes de entrar, exporte o histórico antigo para migrar manualmente por importação. A biblioteca cataloga nove referências únicas (dez arquivos recebidos; uma duplicata). Os PDFs integrais não são republicados: cada aluno associa uma cópia autorizada ao bucket privado, com acesso restrito à própria conta. Não há revisão jurídica integral do material. A autenticação e as políticas ainda precisam de teste no projeto Supabase real.
+
+## Biblioteca sem login
+
+Materiais públicos autorizados: copie os PDFs para `public/materiais/<id>.pdf` usando os IDs de `references.js`. O build valida os arquivos e gera o catálogo de downloads automaticamente. A biblioteca também permite associar e baixar cópias locais via IndexedDB sem autenticação. Confirme o direito de redistribuição dos materiais de terceiros antes de publicá-los.

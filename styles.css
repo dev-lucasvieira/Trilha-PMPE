@@ -14,3 +14,5 @@
 @media(min-width:650px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.sidebar-foot{display:flex}.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topline{margin-bottom:30px}.sidebar{padding-top:30px}.sidebar nav{gap:5px}.metric{padding:20px}.dashboard-grid{gap:22px}}
 @media(max-width:649px){.sidebar{padding:14px 12px}.sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.sidebar nav a{padding:7px 5px;min-height:44px;font-size:.79rem;gap:5px;line-height:1.2}.nav-symbol{flex-basis:16px;width:16px;font-size:1rem}.sidebar nav a[aria-current]{box-shadow:none}.topline{margin-bottom:18px}.heading{margin-bottom:18px}.metric{min-height:112px}.resource-meta{white-space:normal}.library-note{padding:13px}}
+
+.library-filter{max-width:340px;margin-bottom:18px}.pdf-status{flex-basis:100%;font-size:.78rem}.resource-bottom .primary{white-space:normal}.resource-bottom .upload-label{text-decoration:none}

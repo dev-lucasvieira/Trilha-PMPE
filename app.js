@@ -1,6 +1,8 @@
 import { D } from "./data.js";
 import { createCore } from "./core.js";
 import { references } from "./references.js";
+import { publicPDFs } from "./public-pdfs.js";
+import { createLocalLibrary } from "./local-library.js";
 import { cloudConfig } from "./cloud-config.js";
 function mount(c,D,w,d){
   'use strict';
@@ -8,6 +10,7 @@ function mount(c,D,w,d){
   let storage;try{storage=w.localStorage;}catch{storage=null;}
   const loaded=c.read(storage);let s=loaded.state,warning=loaded.warning,notice='',f={group:'all',status:'all',search:''},p={group:'all',limit:10},route='dashboard';
   let cloud=null,cloudView={account:null,status:cloudConfig.url?'connecting':'unconfigured',message:'',ready:false,conflict:false},fileIds=[],authMode='login',authBusy=false,accountBusy=false,accountEpoch=0,guestState=null,activeUserId=null;
+  const libraryStorage=createLocalLibrary(w);let localPDFs=[],libraryFilter='all';
   const cacheKey=id=>'pmpe-account-'+id;
   const accountNotice=()=>cloudView.account?(cloudView.status==='synced'?'Sincronizado':cloudView.status==='saving'?'Salvando na nuvem':cloudView.status==='conflict'?'Conflito de sincronização':cloudView.status==='error'?'Falha de sincronização':'Conta conectada'):'Modo local';
   const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['dados','Meus dados'],['conta','Minha conta']];
@@ -50,7 +53,13 @@ function mount(c,D,w,d){
   function dataPage(){return header('PREFERÊNCIAS','Meus dados','Gerencie preferências e backups do seu histórico.')+panel('Preferências','<div class="form-grid"><div><label for="goal">Meta diária (minutos)</label><input id="goal" type="number" min="5" max="720" step="1" value="'+s.goal+'"></div><div>'+select('theme',[['system','Sistema'],['light','Claro'],['dark','Escuro']],s.theme,'Tema')+'</div></div>')+panel('Backup do histórico','<p>Exporte progresso, respostas, erros, cronômetro e sessões. Importar substitui os dados locais.</p><div class="actions">'+btn('Exportar JSON','export','','primary')+'</div><div class="upload"><label for="backup">Importar backup JSON</label><input id="backup" type="file" accept=".json,application/json"></div>')+panel('Sobre o conteúdo','<p>Banco original preservado e acrescido de exercícios autorais de Geografia. Não há certificação de banca nem garantia de atualização legislativa. Confira o edital e as normas oficiais vigentes.</p>');}
 
   function library(){
-    return header('MATERIAIS','Biblioteca','9 referências de estudo, organizadas por disciplina. Os PDFs integrais ficam na sua biblioteca privada.')+'<div class="library-note"><strong>Materiais de apoio</strong><p>O catálogo identifica os arquivos fornecidos, sem republicar apostilas ou questões de terceiros. Associe seu PDF autorizado à referência para consultá-lo na sua conta.</p></div><div class="library-grid">'+references.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range)+'</p><p class="fine muted">Arquivo de origem: '+esc(r.files.join(' / '))+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+(cloudView.account&&cloudView.ready?'<label class="upload-label" for="pdf-'+r.id+'">'+(fileIds.includes(r.id+'.pdf')?'Trocar PDF':'Associar PDF')+'</label><input class="sr-only" id="pdf-'+r.id+'" data-pdf="'+r.id+'" type="file" accept="application/pdf,.pdf">'+(fileIds.includes(r.id+'.pdf')?btn('Abrir PDF','pdf-open','data-id="'+r.id+'"','primary'):''):'<a href="#conta">Conectar conta para salvar PDF</a>')+'</div></article>').join('')+'</div>';
+    const visible=references.filter(r=>libraryFilter==='all'||r.group===libraryFilter);
+    const controls=r=>{
+      if(publicPDFs.includes(r.id))return '<a class="primary" href="materiais/'+r.id+'.pdf" download="'+r.id+'.pdf">Baixar PDF</a><a class="upload-label" href="materiais/'+r.id+'.pdf" target="_blank" rel="noopener noreferrer">Ler PDF</a>';
+      const local=localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf');
+      return (local?btn('Baixar PDF','local-pdf','data-id="'+r.id+'"','primary')+btn('Remover cópia local','local-remove','data-id="'+r.id+'"'):'')+(!local&&remote?btn('Abrir cópia da nuvem','pdf-open','data-id="'+r.id+'"','primary'):'')+'<label class="upload-label" for="pdf-'+r.id+'">'+(local?'Trocar arquivo':'Selecionar PDF')+'</label><input class="sr-only" id="pdf-'+r.id+'" data-pdf="'+r.id+'" type="file" accept="application/pdf,.pdf">'+(!local&&!remote?'<small class="pdf-status">Arquivo ainda não publicado. Você pode adicionar sua cópia sem login.</small>':'');
+    };
+    return header('MATERIAIS','Biblioteca','9 referências organizadas por disciplina. Acesso sem conta.')+'<div class="library-note"><strong>Acesso livre</strong><p>Materiais publicados ficam disponíveis para todos. Arquivos que você adicionar ficam no navegador. O login serve para sincronizar seu progresso.</p></div><div class="library-filter">'+select('library-filter',[['all','Todas as disciplinas'],...groups.filter(g=>references.some(r=>r.group===g.id)).map(g=>[g.id,g.name])],libraryFilter,'Filtrar por matéria')+'</div><div class="library-grid">'+visible.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range)+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+controls(r)+'</div></article>').join('')+'</div>';
   }
   function accountPage(){
     if(cloudView.status==='unconfigured')return header('CONTA','Minha conta','Estude no modo local enquanto o serviço de autenticação é configurado.')+panel('Sincronização em nuvem','<p>O acesso por e-mail e a biblioteca privada serão habilitados assim que o projeto Supabase estiver configurado. Seu histórico local permanece disponível.</p><a href="#dados">Gerenciar backup</a>');
@@ -95,6 +104,13 @@ function mount(c,D,w,d){
   function start(mode,module){const next=c.makeQuiz(mode,module||(mode==='errors'?'all':p.group),mode==='errors'||module?questions.length:p.limit,s.errors);if(!next){notice='Nenhuma questão disponível para este filtro.';render();return;}if(s.quiz&&!s.quiz.finished&&!w.confirm('Substituir a prática em andamento?'))return;s.quiz=next;save();goto('questoes');}
   root.addEventListener('click',async e=>{
     const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;notice='';
+    if(a==='local-pdf'||a==='local-remove'){
+      try{
+        if(a==='local-remove'){await libraryStorage.remove(b.dataset.id);localPDFs=await libraryStorage.list();notice='Cópia local removida.';render();return;}
+        const file=await libraryStorage.get(b.dataset.id);if(!file)throw Error('PDF não encontrado.');
+        const url=w.URL.createObjectURL(file),link=d.createElement('a');link.href=url;link.download=b.dataset.id+'.pdf';link.click();w.setTimeout(()=>w.URL.revokeObjectURL(url),30000);return;
+      }catch(err){notice=err.message;render();return;}
+    }
     if(a==='auth-mode'){authMode=authMode==='signup'?'login':'signup';render();return;}
     if(['cloud-sync','cloud-reload','signout','pdf-open'].includes(a)){
       if(!cloud)return;try{
@@ -130,7 +146,8 @@ function mount(c,D,w,d){
   root.addEventListener('input',e=>{if(e.target.id==='search'){f.search=e.target.value;refresh();}});
   root.addEventListener('change',async e=>{
     const el=e.target;notice='';
-    if(el.dataset.pdf){const file=el.files?.[0];if(!file||!cloud)return;try{await cloud.upload(el.dataset.pdf,file);fileIds=await cloud.listFiles();notice='PDF salvo na biblioteca privada.';}catch(err){notice='Falha ao salvar PDF: '+err.message;}render();return;}
+    if(el.id==='library-filter'){libraryFilter=el.value;render();d.getElementById(el.id)?.focus();return;}
+    if(el.dataset.pdf){const file=el.files?.[0];if(!file)return;try{await libraryStorage.put(el.dataset.pdf,file);localPDFs=await libraryStorage.list();notice='PDF salvo neste navegador.';}catch(err){notice='Falha ao salvar PDF: '+err.message;}render();return;}
     if(el.dataset.topic){const v=Number(el.value);if(v)s.progress[el.dataset.topic]=v;else delete s.progress[el.dataset.topic];save();refresh();d.getElementById(el.id)?.focus();return;}
     if(el.id==='group'||el.id==='status'){f[el.id]=el.value;refresh();return;}
     if(el.id==='practice-group')p.group=el.value;
@@ -144,7 +161,7 @@ function mount(c,D,w,d){
   });
   w.addEventListener('hashchange',()=>{notice='';render();d.getElementById('main')?.focus();});
   function tick(){if(accountBusy)return;const examClock=d.getElementById('exam-clock');if(examClock&&s.quiz&&!s.quiz.finished)examClock.textContent=time(Math.max(0,Math.floor((Date.now()-s.quiz.started)/1000)));if(!s.timer)return;const t=s.timer,n=c.seconds(t);if(t.running&&((t.mode==='pomodoro'&&n>=1500)||n>=86400)){c.stop(s);save();notice='Sessão concluída e registrada.';render();return;}const clock=d.getElementById('clock');if(clock)clock.textContent=time(t.mode==='pomodoro'?1500-n:n);}
-  render();tick();w.setInterval(tick,1000);void initCloud();
+  render();tick();w.setInterval(tick,1000);void initCloud();void libraryStorage.list().then(ids=>{localPDFs=ids;if(route==='biblioteca')render();}).catch(()=>{});
   return {getState:()=>s,render};
 }
 mount(createCore(D),D,window,document);

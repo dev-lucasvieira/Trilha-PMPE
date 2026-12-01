@@ -1,8 +1,20 @@
-import { mkdir,copyFile,writeFile } from 'node:fs/promises';
+import { mkdir,copyFile,writeFile,readFile,rm } from 'node:fs/promises';
 import { build } from 'esbuild';
-const files=['index.html','app.js','core.js','data.js','styles.css','favicon.svg','cloud.js','references.js'];
+import { references } from '../references.js';
+const files=['index.html','app.js','core.js','data.js','styles.css','favicon.svg','cloud.js','references.js','local-library.js'];
+await rm('dist',{recursive:true,force:true});
 await mkdir('dist/vendor',{recursive:true});
+await mkdir('dist/materiais',{recursive:true});
 for(const file of files)await copyFile(file,'dist/'+file);
+const publicPDFs=[];
+for(const {id} of references){
+ const filename='public/materiais/'+id+'.pdf';
+ let bytes;
+ try{bytes=await readFile(filename);}catch(err){if(err.code==='ENOENT')continue;throw err;}
+ if(bytes.length>20*1024*1024||bytes.subarray(0,5).toString()!=='%PDF-')throw Error('PDF inválido: '+filename);
+ await copyFile(filename,'dist/materiais/'+id+'.pdf');publicPDFs.push(id);
+}
+await writeFile('dist/public-pdfs.js','export const publicPDFs = '+JSON.stringify(publicPDFs)+';\n');
 const url=process.env.SUPABASE_URL||'',key=process.env.SUPABASE_PUBLISHABLE_KEY||'';
 if(Boolean(url)!==Boolean(key))throw Error('Configure SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY juntos.');
 if(url&&(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url)||!key.startsWith('sb_publishable_')))throw Error('Use a URL HTTPS do Supabase e somente a chave pública sb_publishable_.');
