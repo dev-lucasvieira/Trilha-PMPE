@@ -1,0 +1,25 @@
+name: Validar Trilha PMPE
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compilar e testar
+        run: npm run build
+      - name: Verificar JavaScript
+        run: npx --yes eslint@9.22.0 .
+      - name: Instalar navegador
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Validar navegação em celular e desktop
+        run: npm run test:browser

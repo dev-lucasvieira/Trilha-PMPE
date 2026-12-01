@@ -1,0 +1,88 @@
+import { D } from "./data.js";
+import { createCore } from "./core.js";
+function mount(c,D,w,d){
+  'use strict';
+  const {groups,statuses,topics,questions,qm}=c,root=d.getElementById('app');
+  let storage;try{storage=w.localStorage;}catch{storage=null;}
+  const loaded=c.read(storage);let s=loaded.state,warning=loaded.warning,notice='',f={group:'all',status:'all',search:''},p={group:'all',limit:10},route='dashboard';
+  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['dados','Meus dados']];
+  const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+  const rich=v=>esc(v).replace(/&lt;(\/?b)&gt;/g,'<$1>').replace(/&lt;br\s*\/?&gt;/g,'<br>');
+  const clean=v=>String(v).replace(/^[^\p{L}\p{N}]+/u,'');
+  const name=id=>groups.find(g=>g.id===id)?.name||'Todas as matérias';
+  const time=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':');
+  const duration=n=>Math.floor(n/3600)+'h '+Math.floor(n/60)%60+'min';
+  const save=()=>{if(!c.write(storage,s))warning='Armazenamento indisponível. Exporte um backup.';const e=d.getElementById('warning');if(e){e.textContent=warning;e.hidden=!warning;}};
+  const theme=()=>{if(s.theme==='system')delete d.documentElement.dataset.theme;else d.documentElement.dataset.theme=s.theme;};
+  const btn=(label,action,attrs='',cls='')=>'<button type="button" class="'+cls+'" data-action="'+action+'" '+attrs+'>'+label+'</button>';
+  const select=(id,opts,value,label)=>'<label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(value)===String(v)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';
+  const groupOpts=[['all','Todas'],...groups.map(g=>[g.id,g.name])];
+  const bar=(v,label)=>'<progress max="100" value="'+Math.max(0,Math.min(100,v))+'" aria-label="'+esc(label)+'"></progress>';
+  const card=(label,value,sub)=>'<section class="metric"><span>'+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></section>';
+  const header=(k,t,desc,action='')=>'<header class="heading"><div><p class="eyebrow">'+k+'</p><h1>'+esc(t)+'</h1><p>'+esc(desc)+'</p></div>'+action+'</header>';
+  const goto=r=>{if(w.location.hash!=='#'+r)w.location.hash=r;else render();};
+  const panel=(title,body)=>'<section class="panel"><h2>'+title+'</h2>'+body+'</section>';
+  const row=(label,n,total)=>'<div class="progress-row"><div><span>'+esc(label)+'</span><strong>'+n+'/'+total+'</strong></div>'+bar(n/total*100,label)+'</div>';
+  function topicList(){
+    const norm=v=>v.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu,'');
+    const query=norm(f.search.trim());
+    const found=topics.filter(t=>(f.group==='all'||f.group===t.group)&&(f.status==='all'||Number(f.status)===(s.progress[t.id]||0))&&(!query||norm([t.title,t.body,name(t.group)].join(' ')).includes(query)));
+    return '<p class="muted count">'+found.length+' tópicos encontrados</p>'+groups.map(g=>{const all=topics.filter(t=>t.group===g.id),list=found.filter(t=>t.group===g.id);if(!list.length)return '';const n=all.filter(t=>s.progress[t.id]>0).length;return panel(esc(g.name),row('Estudados',n,all.length)+list.map(t=>'<article class="topic"><details '+(query?'open':'')+'><summary>'+esc(clean(t.title))+' <small>'+esc(D.find(m=>m.id===t.module).n)+'</small></summary><div class="lesson">'+rich(t.body)+'</div></details><div class="topic-actions"><label class="sr-only" for="status-'+t.id+'">Status de '+esc(clean(t.title))+'</label><select id="status-'+t.id+'" data-topic="'+t.id+'">'+statuses.map((v,i)=>'<option value="'+i+'" '+((s.progress[t.id]||0)===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+btn('Praticar','module','data-id="'+t.module+'"')+'</div></article>').join(''));}).join('')+(!found.length?'<p class="empty">Nenhum tópico corresponde aos filtros.</p>':'');
+  }
+  function dashboard(){
+    const m=c.metrics(s),rank=['Recruta','Soldado','Cabo','Sargento','Subtenente','Tenente','Capitão'][Math.min(6,Math.floor(s.xp/100))];
+    return header('SEU ESTUDO','Visão geral','Acompanhe sua preparação para a PMPE.','<a class="primary" href="#edital">Continuar estudo</a>')+'<div class="metrics">'+card('Trilha concluída',m.pct+'%',m.done+' de '+m.count+' tópicos estudados')+card('Tempo registrado',duration(m.total),s.sessions.length+' sessões concluídas')+card('Meta de hoje',Math.floor(m.today/60)+' / '+s.goal+' min','Sessões salvas')+card('Taxa de acerto',m.accuracy===null?'—':m.accuracy+'%',m.correct+' / '+s.attempts.length+' respostas')+'</div><div class="dashboard-grid">'+panel('Progresso por matéria',groups.slice(0,6).map(g=>{const a=topics.filter(t=>t.group===g.id);return row(g.name,a.filter(t=>s.progress[t.id]>0).length,a.length);}).join('')+'<p class="muted fine">Cobertura dos tópicos cadastrados, não do edital integral.</p>')+'<div class="stack">'+panel('Próximos tópicos','<p class="muted">Prioridade para conteúdos pendentes.</p>'+c.recommendations(s).map(t=>'<div class="recommend"><div><strong>'+esc(clean(t.title))+'</strong><small>'+esc(name(t.group))+'</small></div>'+btn('Abrir','recommend','data-id="'+t.id+'"')+'</div>').join('')+(!c.recommendations(s).length?'<p>Todos os tópicos dominados.</p>':''))+panel('Meta diária',bar(m.today/(s.goal*60)*100,'Meta diária')+'<p>'+duration(m.today)+' de '+s.goal+' min.</p><a href="#foco">Iniciar sessão</a>')+panel('Histórico de prática','<p>'+rank+' · '+s.xp+' XP · '+c.streak(s)+' dias consecutivos</p><p>'+s.errors.length+' erros para revisar · Melhor simulado: '+s.sim+'/60</p><a href="#questoes">Praticar agora</a>')+'</div></div>';
+  }
+  function syllabus(){return header('ORGANIZAÇÃO','Trilha de estudo','Conteúdo organizado por disciplina. Consulte o edital oficial para confirmar a cobertura.')+'<div class="filters"><div><label for="search">Buscar tópico</label><input id="search" type="search" placeholder="Ex.: Constituição, ECA..." value="'+esc(f.search)+'"></div><div>'+select('group',groupOpts,f.group,'Matéria')+'</div><div>'+select('status',[['all','Todos'],...statuses.map((x,i)=>[i,x])],f.status,'Status')+'</div></div><div id="topics">'+topicList()+'</div>';}
+  function practice(){
+    const q=s.quiz;
+    if(!q)return header('PRÁTICA ATIVA','Questões',questions.length+' questões de estudo. Origem oficial e banca não verificadas.')+'<div class="dashboard-grid">'+panel('Prática por matéria','<div class="form-grid"><div>'+select('practice-group',groupOpts,p.group,'Matéria')+'</div><div>'+select('practice-limit',[[5,'5 questões'],[10,'10 questões'],[20,'20 questões'],[questions.length,'Todas disponíveis']],p.limit,'Quantidade')+'</div></div>'+btn('Começar prática','start','data-mode="practice"','primary'))+panel('Simulados','<p>60 questões, 10 por matéria principal. Gabarito ao finalizar. Formato de treino, sem previsão de classificação.</p><div class="actions">'+btn('Simulado completo','start','data-mode="exam"','primary')+btn('Avançadas primeiro','start','data-mode="hard"')+'</div>')+panel('Caderno de erros','<p>'+s.errors.length+' questões pendentes. Um novo acerto retira a questão do caderno.</p>'+btn('Revisar erros','start','data-mode="errors" '+(s.errors.length?'':'disabled')))+'</div>';
+    const exam=['exam','hard'].includes(q.mode);
+    if(q.finished){const n=q.items.filter(c.hit).length;return header('RESULTADO',n+' de '+q.items.length+' acertos',Math.round(n/q.items.length*100)+'% de aproveitamento',btn('Nova prática','close','','primary'))+panel('Desempenho por matéria',groups.map(g=>{const a=q.items.filter(it=>qm.get(it.id).group===g.id);return a.length?row(g.name,a.filter(c.hit).length,a.length):'';}).join(''))+panel('Revisão das respostas',q.items.map((it,i)=>{const x=qm.get(it.id);return '<details class="result"><summary>'+(c.hit(it)?'Correta':'Revisar')+' · Questão '+(i+1)+'</summary><p>'+esc(x.prompt)+'</p><p>Sua resposta: '+esc(x.options[it.answer]??'Em branco')+'</p><p>Gabarito: <strong>'+esc(x.options[x.correct])+'</strong></p><p>'+rich(x.explanation)+'</p></details>';}).join(''));}
+    const it=q.items[q.index],x=qm.get(it.id),answered=it.answer!==-1,show=answered&&!exam,done=q.items.filter(i=>i.answer!==-1).length;
+    return header(exam?'SIMULADO':q.mode==='errors'?'REVISÃO':'PRÁTICA',name(x.group),'Questão '+(q.index+1)+' de '+q.items.length+' · '+done+' respondidas',btn('Sair da sessão','close'))+bar(done/q.items.length*100,'Questões respondidas')+'<section class="panel question"><h2>'+esc(x.prompt)+'</h2><div class="options">'+it.order.map((j,i)=>btn('<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(x.options[j])+'</span>','answer','data-index="'+j+'" '+(show?'disabled':'')+' aria-pressed="'+(it.answer===j)+'"','option '+(show&&j===x.correct?'correct':show&&j===it.answer?'wrong':j===it.answer?'selected':''))).join('')+'</div>'+(show?'<div class="feedback" role="status"><strong>'+(c.hit(it)?'Resposta correta':'Resposta incorreta')+'</strong><p>'+rich(x.explanation)+'</p></div>':'')+'<div class="actions between">'+(exam?btn('Anterior','prev',q.index===0?'disabled':''):'<span></span>')+(q.index===q.items.length-1?btn('Finalizar','finish',!exam&&!answered?'disabled':'','primary'):btn('Próxima','next',!exam&&!answered?'disabled':'','primary'))+'</div></section>';
+  }
+  function focus(){const t=s.timer;return header('CONCENTRAÇÃO','Cronômetro','Registre sessões de estudo por disciplina.')+'<div class="dashboard-grid"><section class="panel timer"><div class="form-grid"><div>'+select('timer-group',groupOpts.slice(1),t?.group||s.group,'Matéria')+'</div><div>'+select('timer-mode',[['pomodoro','Pomodoro (25 min)'],['free','Livre']],t?.mode||s.mode,'Modo')+'</div></div><p class="clock" id="clock" aria-label="Tempo de estudo">'+time(t?(t.mode==='pomodoro'?1500-c.seconds(t):c.seconds(t)):s.mode==='pomodoro'?1500:0)+'</p><p class="muted center">'+(t?t.running?'Sessão em andamento':'Sessão pausada':'Pronto para iniciar')+'</p><div class="actions center">'+btn(t?t.running?'Pausar':'Retomar':'Iniciar','timer-toggle','','primary')+btn('Salvar sessão','timer-stop',t?'':'disabled')+'</div></section>'+panel('Últimas sessões',s.sessions.slice(-12).reverse().map(x=>'<div class="recommend"><div><strong>'+esc(name(x.group))+'</strong><small>'+esc(x.day)+'</small></div><strong>'+duration(x.seconds)+'</strong></div>').join('')+(!s.sessions.length?'<p class="muted">Nenhuma sessão registrada.</p>':''))+'</div>';}
+  function dataPage(){return header('PREFERÊNCIAS','Meus dados','Seu histórico fica neste navegador. Faça backups periódicos.')+panel('Preferências','<div class="form-grid"><div><label for="goal">Meta diária (minutos)</label><input id="goal" type="number" min="5" max="720" step="1" value="'+s.goal+'"></div><div>'+select('theme',[['system','Sistema'],['light','Claro'],['dark','Escuro']],s.theme,'Tema')+'</div></div>')+panel('Backup do histórico','<p>Exporte progresso, respostas, erros, cronômetro e sessões. Importar substitui os dados locais.</p><div class="actions">'+btn('Exportar JSON','export','','primary')+'</div><div class="upload"><label for="backup">Importar backup JSON</label><input id="backup" type="file" accept=".json,application/json"></div>')+panel('Sobre o conteúdo','<p>Banco original preservado e acrescido de exercícios autorais de Geografia. Não há certificação de banca nem garantia de atualização legislativa. Confira o edital e as normas oficiais vigentes.</p>');}
+  function render(){
+    route=w.location.hash.slice(1);if(!routes.some(r=>r[0]===route))route='dashboard';theme();
+    root.innerHTML='<aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">TP</span><span>Trilha PMPE<small>Preparação para soldado</small></span></a><nav aria-label="Navegação principal">'+routes.map(([id,n])=>'<a href="#'+id+'" '+(route===id?'aria-current="page"':'')+'>'+n+'</a>').join('')+'</nav><div class="sidebar-foot">Estudo individual · dados locais</div></aside><main id="main" tabindex="-1"><div id="warning" role="alert" class="notice" '+(warning?'':'hidden')+'>'+esc(warning)+'</div><div id="notice" role="status" class="notice" '+(notice?'':'hidden')+'>'+esc(notice)+'</div>'+(route==='dashboard'?dashboard():route==='edital'?syllabus():route==='questoes'?practice():route==='foco'?focus():dataPage())+'</main>';
+    if(s.timer)for(const id of ['timer-group','timer-mode']){const el=d.getElementById(id);if(el)el.disabled=true;}
+  }
+  function refresh(){const el=d.getElementById('topics');if(el)el.innerHTML=topicList();}
+  function start(mode,module){const next=c.makeQuiz(mode,module||(mode==='errors'?'all':p.group),mode==='errors'||module?questions.length:p.limit,s.errors);if(!next){notice='Nenhuma questão disponível para este filtro.';render();return;}if(s.quiz&&!s.quiz.finished&&!w.confirm('Substituir a prática em andamento?'))return;s.quiz=next;save();goto('questoes');}
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;notice='';
+    if(a==='recommend'){const t=topics.find(x=>x.id===b.dataset.id);if(t){f={group:t.group,status:'all',search:clean(t.title)};goto('edital');}return;}
+    if(a==='module'){start('practice',b.dataset.id);return;}
+    if(a==='start'){start(b.dataset.mode);return;}
+    if(a==='close'){if(s.quiz&&!s.quiz.finished&&!w.confirm('Encerrar sessão? Respostas já registradas serão mantidas.'))return;s.quiz=null;}
+    if(a==='answer')c.answer(s,Number(b.dataset.index));
+    if(a==='prev'&&s.quiz&&s.quiz.index>0)s.quiz.index--;
+    if(a==='next'&&s.quiz&&s.quiz.index<s.quiz.items.length-1)s.quiz.index++;
+    if(a==='finish'){if(s.quiz&&s.quiz.items.some(x=>x.answer<0)&&!w.confirm('Há questões em branco. Finalizar assim mesmo?'))return;c.finish(s);}
+    if(a==='timer-toggle'){const now=Date.now();if(!s.timer)s.timer={group:s.group,mode:s.mode,started:now,elapsed:0,running:true};else if(s.timer.running){s.timer.elapsed=c.seconds(s.timer,now);s.timer.running=false;}else{s.timer.started=now;s.timer.running=true;}}
+    if(a==='timer-stop')notice=c.stop(s)?'Sessão registrada.':'Nenhum tempo decorrido para registrar.';
+    if(a==='export'){const url=w.URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));const link=d.createElement('a');link.href=url;link.download='trilha-pmpe-'+c.dateKey()+'.json';link.click();w.setTimeout(()=>w.URL.revokeObjectURL(url),1000);return;}
+    save();render();if(['answer','next','prev','finish'].includes(a))d.querySelector('.feedback,.question h2,main h1')?.setAttribute('tabindex','-1');
+  });
+  root.addEventListener('input',e=>{if(e.target.id==='search'){f.search=e.target.value;refresh();}});
+  root.addEventListener('change',async e=>{
+    const el=e.target;notice='';
+    if(el.dataset.topic){const v=Number(el.value);if(v)s.progress[el.dataset.topic]=v;else delete s.progress[el.dataset.topic];save();refresh();d.getElementById(el.id)?.focus();return;}
+    if(el.id==='group'||el.id==='status'){f[el.id]=el.value;refresh();return;}
+    if(el.id==='practice-group')p.group=el.value;
+    if(el.id==='practice-limit')p.limit=Number(el.value);
+    if(el.id==='timer-group')s.group=el.value;
+    if(el.id==='timer-mode')s.mode=el.value;
+    if(el.id==='theme')s.theme=el.value;
+    if(el.id==='goal'){const n=Number(el.value);if(Number.isInteger(n)&&n>=5&&n<=720)s.goal=n;else notice='Informe uma meta de 5 a 720 minutos.';}
+    if(el.id==='backup'){const file=el.files?.[0];if(!file)return;try{if(file.size>20*1024*1024)throw Error('Arquivo maior que 20 MB.');const next=c.normalize(JSON.parse(await file.text()));if(!w.confirm('Substituir todo o histórico pelo backup?')){el.value='';return;}s=next;notice='Backup importado.';}catch(err){notice='Não foi possível importar: '+err.message;render();return;}}
+    save();render();d.getElementById(el.id)?.focus();
+  });
+  w.addEventListener('hashchange',()=>{notice='';render();d.getElementById('main')?.focus();});
+  function tick(){if(!s.timer)return;const t=s.timer,n=c.seconds(t);if(t.running&&((t.mode==='pomodoro'&&n>=1500)||n>=86400)){c.stop(s);save();notice='Sessão concluída e registrada.';render();return;}const clock=d.getElementById('clock');if(clock)clock.textContent=time(t.mode==='pomodoro'?1500-n:n);}
+  render();tick();w.setInterval(tick,1000);
+  return {getState:()=>s,render};
+}
+mount(createCore(D),D,window,document);
