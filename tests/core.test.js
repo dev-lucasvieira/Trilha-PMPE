@@ -11,6 +11,6 @@ function verify(c,assert){
   s.quiz=exam;assert(c.finish(s)&&!c.finish(s),'Finalização idempotente');s.timer={group:'pt',mode:'pomodoro',started:1000,elapsed:0,running:true};assert(c.seconds(s.timer,1600000)===1500,'Limite Pomodoro');assert(c.stop(s,1600000)&&s.sessions[0].seconds===1500,'Registro sessão');const n=c.normalize(JSON.parse(JSON.stringify(s)));assert(n.sessions.length===1&&n.attempts.length===62,'Backup roundtrip');
   let rejected=false;try{c.normalize({version:99});}catch{rejected=true;}assert(rejected,'Versão inválida rejeitada');
   assert(c.questions.every(q=>q.options.length>=2&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length),'Gabaritos válidos');
-  assert(c.makeQuiz('hard').items.length===60,'Simulado avançado');assert(c.makeQuiz('errors','all',10,[])===null,'Caderno vazio');
+  assert(c.searchTopics('constituição','dc').length===4,'Busca com sinônimos e acentos');assert(c.searchTopics('zzz inexistente').length===0,'Busca sem resultados');assert(c.searchTopics('','all','2',s.progress).length===1,'Filtro de status');assert(c.makeQuiz('hard').items.length===60,'Simulado avançado');assert(c.makeQuiz('errors','all',10,[])===null,'Caderno vazio');
 }
 test("Persistência, migração, progresso, questões, cronômetro e backup",()=>verify(createCore(D),(v,n)=>assert.ok(v,n)));

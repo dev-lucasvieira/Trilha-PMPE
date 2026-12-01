@@ -24,9 +24,8 @@ function mount(c,D,w,d){
   const panel=(title,body)=>'<section class="panel"><h2>'+title+'</h2>'+body+'</section>';
   const row=(label,n,total)=>'<div class="progress-row"><div><span>'+esc(label)+'</span><strong>'+n+'/'+total+'</strong></div>'+bar(n/total*100,label)+'</div>';
   function topicList(){
-    const norm=v=>v.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu,'');
-    const query=norm(f.search.trim());
-    const found=topics.filter(t=>(f.group==='all'||f.group===t.group)&&(f.status==='all'||Number(f.status)===(s.progress[t.id]||0))&&(!query||norm([t.title,t.body,name(t.group)].join(' ')).includes(query)));
+    const query=f.search.trim();
+    const found=c.searchTopics(query,f.group,f.status,s.progress);
     return '<p class="muted count">'+found.length+' tópicos encontrados</p>'+groups.map(g=>{const all=topics.filter(t=>t.group===g.id),list=found.filter(t=>t.group===g.id);if(!list.length)return '';const n=all.filter(t=>s.progress[t.id]>0).length;return panel(esc(g.name),row('Estudados',n,all.length)+list.map(t=>'<article class="topic"><details '+(query?'open':'')+'><summary>'+esc(clean(t.title))+' <small>'+esc(D.find(m=>m.id===t.module).n)+'</small></summary><div class="lesson">'+rich(t.body)+'</div></details><div class="topic-actions"><label class="sr-only" for="status-'+t.id+'">Status de '+esc(clean(t.title))+'</label><select id="status-'+t.id+'" data-topic="'+t.id+'">'+statuses.map((v,i)=>'<option value="'+i+'" '+((s.progress[t.id]||0)===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+btn('Praticar','module','data-id="'+t.module+'"')+'</div></article>').join(''));}).join('')+(!found.length?'<p class="empty">Nenhum tópico corresponde aos filtros.</p>':'');
   }
   function dashboard(){

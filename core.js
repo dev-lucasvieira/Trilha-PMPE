@@ -53,7 +53,18 @@ export function createCore(D){
   function seconds(t,now=Date.now()){return t?Math.max(0,Math.min(t.mode==='pomodoro'?1500:86400,t.elapsed+(t.running?Math.floor((now-t.started)/1000):0))):0;}
   function stop(s,now=Date.now()){if(!s.timer)return false;const n=seconds(s.timer,now);if(n>0)s.sessions.push({group:s.timer.group,day:dateKey(new Date(now)),seconds:n});s.timer=null;return n>0;}
   function metrics(s,key=dateKey()){const core=topics.filter(t=>t.group!=='extra'),done=core.filter(t=>s.progress[t.id]>0).length,total=s.sessions.reduce((n,x)=>n+x.seconds,0),today=s.sessions.filter(x=>x.day===key).reduce((n,x)=>n+x.seconds,0),correct=s.attempts.filter(a=>a.correct).length;return {done,count:core.length,pct:Math.round(done/core.length*100),total,today,correct,accuracy:s.attempts.length?Math.round(correct/s.attempts.length*100):null};}
+  const normalizeSearch=v=>String(v).toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu,'');
+  const aliases={pt:'português gramática interpretação de texto',rl:'lógica matemática',in:'computação tecnologia',dc:'constituição federal CF 88 direito constitucional',dh:'direitos humanos legislação extravagante leis especiais',hp:'história geografia pernambuco',extra:'redação TAF etapas concurso'};
+  function searchTopics(query,group='all',status='all',progress={}){
+    const tokens=normalizeSearch(query).trim().split(/\s+/).filter(Boolean);
+    return topics.filter(t=>{
+      if(group!=='all'&&group!==t.group)return false;
+      if(status!=='all'&&Number(status)!==(progress[t.id]||0))return false;
+      const text=normalizeSearch([t.title,t.body,groups.find(g=>g.id===t.group).name,aliases[t.group]].join(' '));
+      return tokens.every(token=>text.includes(token));
+    });
+  }
   const recommendations=s=>topics.filter(t=>t.group!=='extra'&&(s.progress[t.id]||0)<3).sort((a,b)=>(s.progress[a.id]||0)-(s.progress[b.id]||0)).slice(0,4);
   function streak(s,now=new Date()){const ds=new Set([...s.attempts,...s.sessions].map(x=>x.day));const d=new Date(now);let n=0;if(!ds.has(dateKey(d))&&dateKey(d)!==s.legacyDay)d.setDate(d.getDate()-1);while(ds.has(dateKey(d))){n++;if(dateKey(d)===s.legacyDay)return n+Math.max(0,s.legacyStreak-1);d.setDate(d.getDate()-1);}return n+(dateKey(d)===s.legacyDay?s.legacyStreak:0);}
-  return {groups,statuses,topics,questions,qm,tm,gm,fresh,normalize,read,write,makeQuiz,answer,finish,hit,seconds,stop,metrics,recommendations,dateKey,streak};
+  return {groups,statuses,topics,questions,qm,tm,gm,fresh,normalize,read,write,makeQuiz,answer,finish,hit,seconds,stop,metrics,recommendations,dateKey,streak,searchTopics};
 }
