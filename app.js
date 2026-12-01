@@ -17,7 +17,7 @@ function mount(c,D,w,d){
   const name=id=>groups.find(g=>g.id===id)?.name||'Todas as matérias';
   const time=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':');
   const duration=n=>Math.floor(n/3600)+'h '+Math.floor(n/60)%60+'min';
-  const save=()=>{if(cloudView.account){try{storage.setItem(cacheKey(cloudView.account.id),JSON.stringify({state:s,dirty:true,revision:cloud?.revision??null}));}catch{warning='Armazenamento indisponível. Exporte um backup.';}cloud?.save(s);}else if(!c.write(storage,s))warning='Armazenamento indisponível. Exporte um backup.';const e=d.getElementById('warning');if(e){e.textContent=warning;e.hidden=!warning;}};
+  const save=()=>{if(cloudView.account){try{const key=cacheKey(cloudView.account.id);const previous=JSON.parse(storage.getItem(key)||'null');storage.setItem(key,JSON.stringify({state:s,dirty:true,revision:cloud?.conflict?previous?.revision??null:cloud?.revision??null}));}catch{warning='Armazenamento indisponível. Exporte um backup.';}cloud?.save(s);}else if(!c.write(storage,s))warning='Armazenamento indisponível. Exporte um backup.';const e=d.getElementById('warning');if(e){e.textContent=warning;e.hidden=!warning;}};
   const theme=()=>{if(s.theme==='system')delete d.documentElement.dataset.theme;else d.documentElement.dataset.theme=s.theme;};
   const btn=(label,action,attrs='',cls='')=>'<button type="button" class="'+cls+'" data-action="'+action+'" '+attrs+'>'+label+'</button>';
   const select=(id,opts,value,label)=>'<label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(value)===String(v)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';

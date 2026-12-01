@@ -21,7 +21,7 @@ export function createCloud(client,notify){
     const payload=queued;queued=null;const id=account.id,expected=revision;
     report('saving');
     try{
-     const {data,error}=await client.rpc('save_study_state',{p_state:payload,p_expected:expected});
+     const {data,error}=await client.rpc('save_study_state',{p_user:id,p_state:payload,p_expected:expected});
      if(token!==epoch||account?.id!==id)return;
      if(error)throw error;
      if(data===null||data===-1){conflict=true;queued=queued??payload;report('conflict','O histórico foi alterado em outro dispositivo. Exporte os dados locais antes de recarregar a versão da nuvem.');return;}

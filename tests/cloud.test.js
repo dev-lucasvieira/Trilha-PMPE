@@ -6,7 +6,7 @@ function fake(){
  let rows=new Map(),actor='a',forceConflict=false,forceError=false;
  return {setActor(id){actor=id;},conflict(){forceConflict=true;},error(){forceError=true;},rows,
  from(){return {select(){return {eq(_key,id){return {async maybeSingle(){return {data:id===actor?rows.get(id)||null:null,error:null};}};}};}};},
- async rpc(_name,{p_state,p_expected}){if(forceError){forceError=false;return {error:{message:'offline'}};}if(forceConflict){forceConflict=false;return {data:-1};}const previous=rows.get(actor);if((previous?.revision||0)!==p_expected)return {data:-1};const revision=p_expected+1;rows.set(actor,{state:p_state,revision});return {data:revision};}
+ async rpc(_name,{p_user,p_state,p_expected}){if(p_user!==actor)return {error:{message:'wrong user'}};if(forceError){forceError=false;return {error:{message:'offline'}};}if(forceConflict){forceConflict=false;return {data:-1};}const previous=rows.get(actor);if((previous?.revision||0)!==p_expected)return {data:-1};const revision=p_expected+1;rows.set(actor,{state:p_state,revision});return {data:revision};}
  };
 }
 test('Sincronização otimista, conflito e isolamento entre contas',async()=>{
