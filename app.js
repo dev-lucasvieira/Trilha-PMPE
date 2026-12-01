@@ -1,18 +1,23 @@
 import { D } from "./data.js";
 import { createCore } from "./core.js";
+import { references } from "./references.js";
+import { cloudConfig } from "./cloud-config.js";
 function mount(c,D,w,d){
   'use strict';
   const {groups,statuses,topics,questions,qm}=c,root=d.getElementById('app');
   let storage;try{storage=w.localStorage;}catch{storage=null;}
   const loaded=c.read(storage);let s=loaded.state,warning=loaded.warning,notice='',f={group:'all',status:'all',search:''},p={group:'all',limit:10},route='dashboard';
-  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['dados','Meus dados']];
+  let cloud=null,cloudView={account:null,status:cloudConfig.url?'connecting':'unconfigured',message:'',ready:false,conflict:false},fileIds=[],authMode='login',authBusy=false,accountBusy=false,accountEpoch=0,guestState=null,activeUserId=null;
+  const cacheKey=id=>'pmpe-account-'+id;
+  const accountNotice=()=>cloudView.account?(cloudView.status==='synced'?'Sincronizado':cloudView.status==='saving'?'Salvando na nuvem':cloudView.status==='conflict'?'Conflito de sincronização':cloudView.status==='error'?'Falha de sincronização':'Conta conectada'):'Modo local';
+  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['dados','Meus dados'],['conta','Minha conta']];
   const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const rich=v=>esc(v).replace(/&lt;(\/?b)&gt;/g,'<$1>').replace(/&lt;br\s*\/?&gt;/g,'<br>');
   const clean=v=>String(v).replace(/^[^\p{L}\p{N}]+/u,'');
   const name=id=>groups.find(g=>g.id===id)?.name||'Todas as matérias';
   const time=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':');
   const duration=n=>Math.floor(n/3600)+'h '+Math.floor(n/60)%60+'min';
-  const save=()=>{if(!c.write(storage,s))warning='Armazenamento indisponível. Exporte um backup.';const e=d.getElementById('warning');if(e){e.textContent=warning;e.hidden=!warning;}};
+  const save=()=>{if(cloudView.account){try{storage.setItem(cacheKey(cloudView.account.id),JSON.stringify({state:s,dirty:true,revision:cloud?.revision??null}));}catch{warning='Armazenamento indisponível. Exporte um backup.';}cloud?.save(s);}else if(!c.write(storage,s))warning='Armazenamento indisponível. Exporte um backup.';const e=d.getElementById('warning');if(e){e.textContent=warning;e.hidden=!warning;}};
   const theme=()=>{if(s.theme==='system')delete d.documentElement.dataset.theme;else d.documentElement.dataset.theme=s.theme;};
   const btn=(label,action,attrs='',cls='')=>'<button type="button" class="'+cls+'" data-action="'+action+'" '+attrs+'>'+label+'</button>';
   const select=(id,opts,value,label)=>'<label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(value)===String(v)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';
@@ -42,16 +47,63 @@ function mount(c,D,w,d){
     return header(exam?'SIMULADO':q.mode==='errors'?'REVISÃO':'PRÁTICA',name(x.group),'Questão '+(q.index+1)+' de '+q.items.length+' · '+done+' respondidas',btn('Sair da sessão','close'))+bar(done/q.items.length*100,'Questões respondidas')+(exam?'<p class="muted exam-clock">Tempo de simulado: <strong id="exam-clock">'+time(Math.max(0,Math.floor((Date.now()-q.started)/1000)))+'</strong></p>':'')+'<section class="panel question"><h2>'+esc(x.prompt)+'</h2><div class="options">'+it.order.map((j,i)=>btn('<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(x.options[j])+'</span>','answer','data-index="'+j+'" '+(show?'disabled':'')+' aria-pressed="'+(it.answer===j)+'"','option '+(show&&j===x.correct?'correct':show&&j===it.answer?'wrong':j===it.answer?'selected':''))).join('')+'</div>'+(show?'<div class="feedback" role="status"><strong>'+(c.hit(it)?'Resposta correta':'Resposta incorreta')+'</strong><p>'+rich(x.explanation)+'</p></div>':'')+'<div class="actions between">'+(exam?btn('Anterior','prev',q.index===0?'disabled':''):'<span></span>')+(q.index===q.items.length-1?btn('Finalizar','finish',!exam&&!answered?'disabled':'','primary'):btn('Próxima','next',!exam&&!answered?'disabled':'','primary'))+'</div></section>';
   }
   function focus(){const t=s.timer;return header('CONCENTRAÇÃO','Cronômetro','Registre sessões de estudo por disciplina.')+'<div class="dashboard-grid"><section class="panel timer"><div class="form-grid"><div>'+select('timer-group',groupOpts.slice(1),t?.group||s.group,'Matéria')+'</div><div>'+select('timer-mode',[['pomodoro','Pomodoro (25 min)'],['free','Livre']],t?.mode||s.mode,'Modo')+'</div></div><p class="clock" id="clock" aria-label="Tempo de estudo">'+time(t?(t.mode==='pomodoro'?1500-c.seconds(t):c.seconds(t)):s.mode==='pomodoro'?1500:0)+'</p><p class="muted center">'+(t?t.running?'Sessão em andamento':'Sessão pausada':'Pronto para iniciar')+'</p><div class="actions center">'+btn(t?t.running?'Pausar':'Retomar':'Iniciar','timer-toggle','','primary')+btn('Salvar sessão','timer-stop',t?'':'disabled')+'</div></section>'+panel('Últimas sessões',s.sessions.slice(-12).reverse().map(x=>'<div class="recommend"><div><strong>'+esc(name(x.group))+'</strong><small>'+esc(x.day)+'</small></div><strong>'+duration(x.seconds)+'</strong></div>').join('')+(!s.sessions.length?'<p class="muted">Nenhuma sessão registrada.</p>':''))+'</div>';}
-  function dataPage(){return header('PREFERÊNCIAS','Meus dados','Seu histórico fica neste navegador. Faça backups periódicos.')+panel('Preferências','<div class="form-grid"><div><label for="goal">Meta diária (minutos)</label><input id="goal" type="number" min="5" max="720" step="1" value="'+s.goal+'"></div><div>'+select('theme',[['system','Sistema'],['light','Claro'],['dark','Escuro']],s.theme,'Tema')+'</div></div>')+panel('Backup do histórico','<p>Exporte progresso, respostas, erros, cronômetro e sessões. Importar substitui os dados locais.</p><div class="actions">'+btn('Exportar JSON','export','','primary')+'</div><div class="upload"><label for="backup">Importar backup JSON</label><input id="backup" type="file" accept=".json,application/json"></div>')+panel('Sobre o conteúdo','<p>Banco original preservado e acrescido de exercícios autorais de Geografia. Não há certificação de banca nem garantia de atualização legislativa. Confira o edital e as normas oficiais vigentes.</p>');}
+  function dataPage(){return header('PREFERÊNCIAS','Meus dados','Gerencie preferências e backups do seu histórico.')+panel('Preferências','<div class="form-grid"><div><label for="goal">Meta diária (minutos)</label><input id="goal" type="number" min="5" max="720" step="1" value="'+s.goal+'"></div><div>'+select('theme',[['system','Sistema'],['light','Claro'],['dark','Escuro']],s.theme,'Tema')+'</div></div>')+panel('Backup do histórico','<p>Exporte progresso, respostas, erros, cronômetro e sessões. Importar substitui os dados locais.</p><div class="actions">'+btn('Exportar JSON','export','','primary')+'</div><div class="upload"><label for="backup">Importar backup JSON</label><input id="backup" type="file" accept=".json,application/json"></div>')+panel('Sobre o conteúdo','<p>Banco original preservado e acrescido de exercícios autorais de Geografia. Não há certificação de banca nem garantia de atualização legislativa. Confira o edital e as normas oficiais vigentes.</p>');}
+
+  function library(){
+    return header('MATERIAIS','Biblioteca','9 referências de estudo, organizadas por disciplina. Os PDFs integrais ficam na sua biblioteca privada.')+'<div class="library-note"><strong>Materiais de apoio</strong><p>O catálogo identifica os arquivos fornecidos, sem republicar apostilas ou questões de terceiros. Associe seu PDF autorizado à referência para consultá-lo na sua conta.</p></div><div class="library-grid">'+references.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range)+'</p><p class="fine muted">Arquivo de origem: '+esc(r.files.join(' / '))+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+(cloudView.account&&cloudView.ready?'<label class="upload-label" for="pdf-'+r.id+'">'+(fileIds.includes(r.id+'.pdf')?'Trocar PDF':'Associar PDF')+'</label><input class="sr-only" id="pdf-'+r.id+'" data-pdf="'+r.id+'" type="file" accept="application/pdf,.pdf">'+(fileIds.includes(r.id+'.pdf')?btn('Abrir PDF','pdf-open','data-id="'+r.id+'"','primary'):''):'<a href="#conta">Conectar conta para salvar PDF</a>')+'</div></article>').join('')+'</div>';
+  }
+  function accountPage(){
+    if(cloudView.status==='unconfigured')return header('CONTA','Minha conta','Estude no modo local enquanto o serviço de autenticação é configurado.')+panel('Sincronização em nuvem','<p>O acesso por e-mail e a biblioteca privada serão habilitados assim que o projeto Supabase estiver configurado. Seu histórico local permanece disponível.</p><a href="#dados">Gerenciar backup</a>');
+    if(cloudView.account)return header('CONTA','Minha conta',cloudView.account.email||'Conta autenticada')+panel('Sincronização','<p id="cloud-detail">'+esc(accountNotice())+'</p><p class="muted">'+esc(cloudView.message)+'</p><div class="actions">'+btn('Sincronizar agora','cloud-sync','', 'primary')+btn('Recarregar da nuvem','cloud-reload')+btn('Sair','signout')+'</div><p class="fine muted">O histórico desta conta é separado do modo local. Para migrar o histórico antigo, exporte o JSON no modo local e importe após entrar.</p>');
+    return header('CONTA','Minha conta','Entre para continuar seus estudos em outros dispositivos.')+'<section class="panel auth-card"><h2>'+(authMode==='signup'?'Criar conta':'Entrar')+'</h2><form id="auth-form"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"><label for="password">Senha (mínimo de 8 caracteres)</label><input id="password" name="password" type="password" minlength="8" required autocomplete="'+(authMode==='signup'?'new-password':'current-password')+'"><button class="primary" type="submit" '+(authBusy?'disabled':'')+'>'+(authMode==='signup'?'Criar conta':'Entrar')+'</button></form>'+btn(authMode==='signup'?'Já tenho conta':'Criar uma conta','auth-mode')+'<p class="fine muted">A senha é processada pelo Supabase Auth. Nunca compartilhe suas credenciais.</p></section>';
+  }
+  function cloudStatus(view){
+    cloudView=view;if(view.status==='synced'&&view.account&&!view.conflict){try{const key=cacheKey(view.account.id);const raw=storage?.getItem(key);if(raw){const draft=JSON.parse(raw);storage.setItem(key,JSON.stringify({...draft,dirty:JSON.stringify(draft.state)!==JSON.stringify(view.saved),revision:view.revision}));}}catch{/* Keep the local draft on failure. */}}const el=d.getElementById('cloud-label');if(el)el.textContent=accountNotice();const detail=d.getElementById('cloud-detail');if(detail)detail.textContent=accountNotice()+(view.message?' · '+view.message:'');
+  }
+  async function changeAccount(user,force=false){
+    if(!force&&user?.id===activeUserId&&(accountBusy||cloudView.ready))return;
+    activeUserId=user?.id||null;
+    const token=++accountEpoch;accountBusy=true;
+    if(!cloudView.account&&user)guestState=s;
+    if(!user){await cloud.load(null);if(token!==accountEpoch)return;s=guestState||c.read(storage).state;guestState=null;fileIds=[];accountBusy=false;render();return;}
+    let cached=null,draft=null;try{const raw=storage?.getItem(cacheKey(user.id));if(raw){draft=JSON.parse(raw);cached=c.normalize(draft.state||draft);}}catch{cached=null;draft=null;}
+    s=cached||c.fresh();fileIds=[];render();
+    try{
+      const remote=await cloud.load(user);if(token!==accountEpoch)return;
+      if(!force&&cached&&draft?.dirty){s=cached;if(draft.revision===cloud.revision||(!remote&&draft.revision===null)){cloud.save(s);}else{cloud.suspend(s);}}
+      else{s=remote?c.normalize(remote):cached&&!force?cached:c.fresh();if(!remote&&cached&&!force)cloud.save(s);}
+      try{storage?.setItem(cacheKey(user.id),JSON.stringify({state:s,dirty:!force&&!!draft?.dirty,revision:cloud.conflict?draft?.revision:cloud.revision}));}catch{warning='Não foi possível guardar cópia local.';}
+      try{fileIds=await cloud.listFiles();}catch{fileIds=[];}
+    }catch(err){if(token===accountEpoch)notice='Falha ao carregar conta: '+err.message;}
+    finally{if(token===accountEpoch){accountBusy=false;render();}}
+  }
+  async function initCloud(){
+    if(!cloudConfig.url||!cloudConfig.key)return;
+    try{
+      const {connectCloud}=await import('./cloud.js');cloud=await connectCloud(cloudStatus);
+      if(!cloud)return;
+      cloud.client.auth.onAuthStateChange((event,session)=>{if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='USER_UPDATED')w.setTimeout(()=>{void changeAccount(session?.user||null);},0);});
+    }catch(err){cloudView={account:null,status:'error',message:err.message,ready:false};render();}
+  }
+
   function render(){
     route=w.location.hash.slice(1);if(!routes.some(r=>r[0]===route))route='dashboard';theme();
-    root.innerHTML='<aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">TP</span><span>Trilha PMPE<small>Preparação para soldado</small></span></a><nav aria-label="Navegação principal">'+routes.map(([id,n])=>'<a href="#'+id+'" '+(route===id?'aria-current="page"':'')+'>'+n+'</a>').join('')+'</nav><div class="sidebar-foot">Estudo individual · dados locais</div></aside><main id="main" tabindex="-1"><div id="warning" role="alert" class="notice" '+(warning?'':'hidden')+'>'+esc(warning)+'</div><div id="notice" role="status" class="notice" '+(notice?'':'hidden')+'>'+esc(notice)+'</div>'+(route==='dashboard'?dashboard():route==='edital'?syllabus():route==='questoes'?practice():route==='foco'?focus():dataPage())+'</main>';
+    root.innerHTML='<aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">TP</span><span>Trilha PMPE<small>Preparação para soldado</small></span></a><nav aria-label="Navegação principal">'+routes.map(([id,n])=>'<a href="#'+id+'" '+(route===id?'aria-current="page"':'')+'><span class="nav-symbol" aria-hidden="true">'+({dashboard:'▦',edital:'▤',questoes:'◉',foco:'◷',biblioteca:'▱',dados:'⚙',conta:'○'}[id])+'</span>'+n+'</a>').join('')+'</nav><div class="sidebar-foot"><span class="status-dot"></span><span id="cloud-label">'+esc(accountNotice())+'</span></div></aside><main id="main" tabindex="-1"><div class="topline"><span>PMPE / Área de estudo</span><a href="#conta">'+(cloudView.account?'Minha conta':'Entrar')+'</a></div><div id="warning" role="alert" class="notice" '+(warning?'':'hidden')+'>'+esc(warning)+'</div><div id="notice" role="status" class="notice" '+(notice?'':'hidden')+'>'+esc(notice)+'</div>'+(accountBusy?'<section class="panel"><h1>Carregando seu histórico</h1><p>Conectando à sua conta.</p></section>':route==='dashboard'?dashboard():route==='edital'?syllabus():route==='questoes'?practice():route==='foco'?focus():route==='biblioteca'?library():route==='conta'?accountPage():dataPage())+'</main>';
     if(s.timer)for(const id of ['timer-group','timer-mode']){const el=d.getElementById(id);if(el)el.disabled=true;}
   }
   function refresh(){const el=d.getElementById('topics');if(el)el.innerHTML=topicList();}
   function start(mode,module){const next=c.makeQuiz(mode,module||(mode==='errors'?'all':p.group),mode==='errors'||module?questions.length:p.limit,s.errors);if(!next){notice='Nenhuma questão disponível para este filtro.';render();return;}if(s.quiz&&!s.quiz.finished&&!w.confirm('Substituir a prática em andamento?'))return;s.quiz=next;save();goto('questoes');}
-  root.addEventListener('click',e=>{
+  root.addEventListener('click',async e=>{
     const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;notice='';
+    if(a==='auth-mode'){authMode=authMode==='signup'?'login':'signup';render();return;}
+    if(['cloud-sync','cloud-reload','signout','pdf-open'].includes(a)){
+      if(!cloud)return;try{
+        if(a==='cloud-sync'){if(!cloud.ready)throw Error('Conta ainda não carregada.');cloud.save(s);const ok=await cloud.flush();if(ok){try{storage?.setItem(cacheKey(cloudView.account.id),JSON.stringify({state:s,dirty:false,revision:cloud.revision}));}catch{/* No local storage. */}}notice=ok?'Histórico sincronizado.':'Sincronização pendente. Exporte um backup.';}
+        if(a==='cloud-reload'){if(!w.confirm('Substituir a cópia local pelo histórico da nuvem? Exporte um backup antes de continuar.'))return;await cloud.flush();await changeAccount(cloudView.account,true);return;}
+        if(a==='signout'){const synced=await cloud.flush();if(!synced&&!w.confirm('Há alterações não sincronizadas. Exporte um backup antes de sair. Sair mesmo assim?'))return;if(synced&&cloudView.ready){try{storage?.removeItem(cacheKey(cloudView.account.id));}catch{/* No local storage. */}}const {error}=await cloud.client.auth.signOut();if(error)throw error;return;}
+        if(a==='pdf-open'){const url=await cloud.openFile(b.dataset.id);w.location.assign(url);return;}
+      }catch(err){notice=err.message;}render();return;
+    }
     if(a==='recommend'){const t=topics.find(x=>x.id===b.dataset.id);if(t){f={group:t.group,status:'all',search:clean(t.title)};goto('edital');}return;}
     if(a==='module'){start('practice',b.dataset.id);return;}
     if(a==='start'){start(b.dataset.mode);return;}
@@ -65,9 +117,20 @@ function mount(c,D,w,d){
     if(a==='export'){const url=w.URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));const link=d.createElement('a');link.href=url;link.download='trilha-pmpe-'+c.dateKey()+'.json';link.click();w.setTimeout(()=>w.URL.revokeObjectURL(url),1000);return;}
     save();render();if(['answer','next','prev','finish'].includes(a)){const el=d.querySelector(a==='answer'?'.feedback,.question h2':'.question h2,main h1');if(el){el.setAttribute('tabindex','-1');el.focus();}}
   });
+  root.addEventListener('submit',async e=>{
+    if(e.target.id!=='auth-form')return;e.preventDefault();if(!cloud||authBusy){notice='Serviço de login indisponível.';render();return;}
+    const form=e.target,email=form.elements.email.value.trim(),password=form.elements.password.value;authBusy=true;notice='';const submit=form.querySelector('button');if(submit)submit.disabled=true;
+    try{
+      const result=authMode==='signup'?await cloud.client.auth.signUp({email,password,options:{emailRedirectTo:w.location.origin+w.location.pathname+'#conta'}}):await cloud.client.auth.signInWithPassword({email,password});
+      if(result.error)throw result.error;
+      if(!result.data.session){notice='Verifique seu e-mail para confirmar a conta.';authMode='login';}
+    }catch(err){notice='Não foi possível autenticar: '+err.message;}
+    finally{authBusy=false;render();}
+  });
   root.addEventListener('input',e=>{if(e.target.id==='search'){f.search=e.target.value;refresh();}});
   root.addEventListener('change',async e=>{
     const el=e.target;notice='';
+    if(el.dataset.pdf){const file=el.files?.[0];if(!file||!cloud)return;try{await cloud.upload(el.dataset.pdf,file);fileIds=await cloud.listFiles();notice='PDF salvo na biblioteca privada.';}catch(err){notice='Falha ao salvar PDF: '+err.message;}render();return;}
     if(el.dataset.topic){const v=Number(el.value);if(v)s.progress[el.dataset.topic]=v;else delete s.progress[el.dataset.topic];save();refresh();d.getElementById(el.id)?.focus();return;}
     if(el.id==='group'||el.id==='status'){f[el.id]=el.value;refresh();return;}
     if(el.id==='practice-group')p.group=el.value;
@@ -80,8 +143,8 @@ function mount(c,D,w,d){
     save();render();d.getElementById(el.id)?.focus();
   });
   w.addEventListener('hashchange',()=>{notice='';render();d.getElementById('main')?.focus();});
-  function tick(){const examClock=d.getElementById('exam-clock');if(examClock&&s.quiz&&!s.quiz.finished)examClock.textContent=time(Math.max(0,Math.floor((Date.now()-s.quiz.started)/1000)));if(!s.timer)return;const t=s.timer,n=c.seconds(t);if(t.running&&((t.mode==='pomodoro'&&n>=1500)||n>=86400)){c.stop(s);save();notice='Sessão concluída e registrada.';render();return;}const clock=d.getElementById('clock');if(clock)clock.textContent=time(t.mode==='pomodoro'?1500-n:n);}
-  render();tick();w.setInterval(tick,1000);
+  function tick(){if(accountBusy)return;const examClock=d.getElementById('exam-clock');if(examClock&&s.quiz&&!s.quiz.finished)examClock.textContent=time(Math.max(0,Math.floor((Date.now()-s.quiz.started)/1000)));if(!s.timer)return;const t=s.timer,n=c.seconds(t);if(t.running&&((t.mode==='pomodoro'&&n>=1500)||n>=86400)){c.stop(s);save();notice='Sessão concluída e registrada.';render();return;}const clock=d.getElementById('clock');if(clock)clock.textContent=time(t.mode==='pomodoro'?1500-n:n);}
+  render();tick();w.setInterval(tick,1000);void initCloud();
   return {getState:()=>s,render};
 }
 mount(createCore(D),D,window,document);

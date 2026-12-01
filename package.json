@@ -3,10 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check app.js && node --check core.js && node --check data.js",
-    "test": "node --test tests/core.test.js",
+    "check": "node --check app.js && node --check core.js && node --check data.js && node --check cloud.js && node --check references.js",
+    "test": "node --test tests/*.test.js",
     "build": "npm run check && npm test && node scripts/build.js",
-    "dev": "node scripts/serve.js",
-    "test:browser": "node tests/browser.js"
+    "dev": "npm run build && node scripts/serve.js",
+    "test:browser": "node tests/browser.js",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.51.1",
+    "eslint": "9.39.1"
   }
 }

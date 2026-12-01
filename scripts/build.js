@@ -1,5 +1,11 @@
-import { mkdir,copyFile } from 'node:fs/promises';
-const files=['index.html','app.js','core.js','data.js','styles.css','favicon.svg'];
-await mkdir('dist',{recursive:true});
+import { mkdir,copyFile,writeFile } from 'node:fs/promises';
+import { build } from 'esbuild';
+const files=['index.html','app.js','core.js','data.js','styles.css','favicon.svg','cloud.js','references.js'];
+await mkdir('dist/vendor',{recursive:true});
 for(const file of files)await copyFile(file,'dist/'+file);
+const url=process.env.SUPABASE_URL||'',key=process.env.SUPABASE_PUBLISHABLE_KEY||'';
+if(Boolean(url)!==Boolean(key))throw Error('Configure SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY juntos.');
+if(url&&(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url)||!key.startsWith('sb_publishable_')))throw Error('Use a URL HTTPS do Supabase e somente a chave pública sb_publishable_.');
+await writeFile('dist/cloud-config.js','export const cloudConfig = '+JSON.stringify({url,key})+';\n');
+await build({stdin:{contents:"export { createClient } from '@supabase/supabase-js';",resolveDir:process.cwd()},bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,outfile:'dist/vendor/supabase.js'});
 console.log('Site estático gerado em dist.');

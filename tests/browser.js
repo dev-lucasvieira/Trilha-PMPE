@@ -9,7 +9,8 @@ try {
  for(const viewport of [{width:390,height:844},{width:1366,height:768}]){
   const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto('http://127.0.0.1:4173');
-  for(const [hash,title] of [['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['dados','Meus dados']]){await page.evaluate(h=>window.location.hash=h,hash);await page.getByRole('heading',{name:title,exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),hash+' overflow');}
+  for(const [hash,title] of [['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['dados','Meus dados'],['biblioteca','Biblioteca'],['conta','Minha conta']]){await page.evaluate(h=>window.location.hash=h,hash);await page.getByRole('heading',{name:title,exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),hash+' overflow');}
+  await page.goto('http://127.0.0.1:4173/#biblioteca');assert.equal(await page.locator('.resource').count(),9);
   await page.goto('http://127.0.0.1:4173/#edital');await page.locator('[data-topic]').first().selectOption('2');await page.reload();assert.equal(await page.locator('[data-topic]').first().inputValue(),'2');
   await page.locator('#search').fill('constituição');assert.ok(await page.locator('.topic').count()>0);
   await page.goto('http://127.0.0.1:4173/#questoes');await page.getByRole('button',{name:'Começar prática'}).click();await page.locator('.option').first().click();await page.locator('.feedback').waitFor();await page.reload();await page.locator('.feedback').waitFor();
