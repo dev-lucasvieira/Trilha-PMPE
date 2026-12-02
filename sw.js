@@ -1,0 +1,5 @@
+const CACHE='trilha-pmpe-__BUILD_HASH__';
+const ASSETS=["/","/index.html","/404.html","/app.js","/core.js","/data.js","/styles.css","/favicon.svg","/cloud.js","/references.js","/local-library.js","/trilha-mark.svg","/study-summaries.js","/received-materials.js","/supplemental-quizzes.js","/pdf-simulado-keys.js","/cloud-config.js","/public-pdfs.js","/vendor/supabase.js","/manifest.webmanifest","/icons/icon-192.svg","/icons/icon-512.svg","/data/questions.json","/data/supplemental-questions.json","/data/summaries.json"];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('trilha-pmpe-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const request=event.request,url=new URL(request.url);if(request.method!=='GET'||url.origin!==self.location.origin||url.search||!ASSETS.includes(url.pathname))return;event.respondWith(caches.open(CACHE).then(cache=>cache.match(request)).then(hit=>hit||fetch(request)));});

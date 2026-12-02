@@ -3,8 +3,8 @@ export function createCore(D){
   const groups=[['pt','Língua Portuguesa',['pt']],['rl','Raciocínio Lógico',['rl']],['in','Informática',['in']],['dc','Direito Constitucional',['dc']],['dh','Direitos Humanos e Legislação Extravagante',['dh']],['hp','História e Geografia de Pernambuco',['hp','co','nh','rv','rp','geo']],['extra','Redação e etapas do concurso',['rd','dp']]].map(([id,name,modules])=>({id,name,modules}));
   const statuses=['Pendente','Estudado','Revisado','Dominado'];
   const group=id=>groups.find(g=>g.modules.includes(id)).id;
-  const topics=D.flatMap(m=>m.c.map((c,i)=>({id:m.id+':'+i,module:m.id,title:c[0],body:c[1],group:group(m.id)})));
-  const questions=D.flatMap(m=>m.q.map((q,i)=>({id:m.id+':'+i,module:m.id,group:group(m.id),prompt:q[0],options:q[1],correct:q[2],explanation:q[3],advanced:!!q[4]})));
+  const topics=D.flatMap(m=>m.c.map((c,i)=>({id:m.id+':'+i,module:m.id,title:c[0],body:c[1],group:group(m.id),...c.meta})));
+  const questions=D.flatMap(m=>m.q.map((q,i)=>({id:m.id+':'+i,module:m.id,group:group(m.id),prompt:q[0],options:q[1],correct:q[2],explanation:q[3],advanced:!!q[4],...q.meta})));
   const qm=new Map(questions.map(q=>[q.id,q])),tm=new Set(topics.map(t=>t.id)),gm=new Set(groups.map(g=>g.id));
   const int=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
   const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');

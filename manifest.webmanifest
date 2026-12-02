@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Trilha PMPE",
+  "short_name": "Trilha PMPE",
+  "lang": "pt-BR",
+  "description": "Estudo independente para Soldado da PMPE",
+  "start_url": "/#dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070D17",
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
