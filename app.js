@@ -298,7 +298,7 @@ function mount(c,D,w,d){
   });
   w.addEventListener('hashchange',()=>{notice='';render();d.getElementById('main')?.focus();});
   function tick(){if(accountBusy)return;const examClock=d.getElementById('exam-clock');if(examClock&&s.quiz&&!s.quiz.finished)examClock.textContent=time(Math.max(0,Math.floor((Date.now()-s.quiz.started)/1000)));if(!s.timer)return;const t=s.timer,n=c.seconds(t);if(t.running&&((t.mode==='pomodoro'&&n>=1500)||n>=86400)){c.stop(s);save();notice='Sessão concluída e registrada.';render();return;}const clock=d.getElementById('clock');if(clock)clock.textContent=time(t.mode==='pomodoro'?1500-n:n);}
-  render();tick();w.setInterval(tick,1000);void initCloud();void libraryStorage.list().then(ids=>{localPDFs=ids;if(route==='biblioteca')render();}).catch(()=>{});
+  render();tick();w.setInterval(tick,1000);void initCloud();void libraryStorage.list().then(ids=>{localPDFs=ids;if(route==='biblioteca'||route==='pdf-quiz')render();}).catch(()=>{});
   return {getState:()=>s,render};
 }
 mount(createCore(D),D,window,document);
