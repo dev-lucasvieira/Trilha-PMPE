@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createCloud } from '../cloud.js';
+import { createCloud } from '../src/cloud/cloud.js';
 
 function fake(){
  let rows=new Map(),actor='a',forceConflict=false,forceError=false;

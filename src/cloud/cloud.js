@@ -39,4 +39,4 @@ export function createCloud(client,notify){
  async function openFile(id){if(!account)throw Error('Entre na sua conta.');const {data,error}=await client.storage.from('study-pdfs').createSignedUrl(account.id+'/'+id+'.pdf',1800);if(error)throw fail(error);return data.signedUrl;}
  return {load,save,suspend,flush,listFiles,upload,openFile,client,get revision(){return revision;},get account(){return account;},get ready(){return ready;},get conflict(){return conflict;}};
 }
-export async function connectCloud(notify){if(!cloudConfig.url||!cloudConfig.key)return null;const {createClient}=await import('./vendor/supabase.js');return createCloud(createClient(cloudConfig.url,cloudConfig.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}),notify);}
+export async function connectCloud(notify){if(!cloudConfig.url||!cloudConfig.key)return null;const {createClient}=await import('../../vendor/supabase.js');return createCloud(createClient(cloudConfig.url,cloudConfig.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}),notify);}

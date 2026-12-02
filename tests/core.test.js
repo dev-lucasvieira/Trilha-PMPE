@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { D } from "../data.js";
-import { createCore } from "../core.js";
+import { D } from "../src/data/data.js";
+import { createCore } from "../src/domain/core.js";
 function verify(c,assert){
   const s=c.fresh();assert(c.questions.length===157,'157 questões');assert(c.topics.length===71,'71 tópicos');assert(c.metrics(s).pct===0,'Progresso inicial');s.progress[c.topics[0].id]=2;assert(c.metrics(s).done===1,'Progresso por tópico');
   const old=c.normalize({xp:40,best:{pt:80},err:[c.questions[0].prompt],streak:3,day:new Date().toDateString()});assert(old.xp===40&&old.best.pt===80&&old.errors.length>=1&&c.streak(old)===3,'Migração');

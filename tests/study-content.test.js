@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { D } from "../data.js";
-import { createCore } from "../core.js";
-import { studySummaries } from "../study-summaries.js";
-import { receivedMaterials } from "../received-materials.js";
-import { supplementalQuestions } from "../supplemental-quizzes.js";
-import { pdfAnswerKeys } from "../pdf-simulado-keys.js";
+import { D } from "../src/data/data.js";
+import { createCore } from "../src/domain/core.js";
+import { studySummaries } from "../src/data/study-summaries.js";
+import { receivedMaterials } from "../src/data/received-materials.js";
+import { supplementalQuestions } from "../src/data/supplemental-quizzes.js";
+import { pdfAnswerKeys } from "../src/data/pdf-simulado-keys.js";
 
 test("Resumos e biblioteca cobrem as seis matérias e os oito PDFs únicos", () => {
   assert.equal(studySummaries.length, 6);

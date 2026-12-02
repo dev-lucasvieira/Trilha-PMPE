@@ -1,13 +1,13 @@
-import { D } from "./data.js";
-import { createCore } from "./core.js";
-import { createLocalLibrary } from "./local-library.js";
-import { cloudConfig } from "./cloud-config.js";
-import { references } from "./references.js";
-import { publicPDFs } from "./public-pdfs.js";
-import { studySummaries } from "./study-summaries.js";
-import { receivedMaterials } from "./received-materials.js";
-import { supplementalQuestions } from "./supplemental-quizzes.js";
-import { pdfAnswerKeys } from "./pdf-simulado-keys.js";
+import { D } from "../data/data.js";
+import { createCore } from "../domain/core.js";
+import { createLocalLibrary } from "../data/local-library.js";
+import { cloudConfig } from "../cloud/cloud-config.js";
+import { references } from "../data/references.js";
+import { publicPDFs } from "../data/public-pdfs.js";
+import { studySummaries } from "../data/study-summaries.js";
+import { receivedMaterials } from "../data/received-materials.js";
+import { supplementalQuestions } from "../data/supplemental-quizzes.js";
+import { pdfAnswerKeys } from "../data/pdf-simulado-keys.js";
 for (const bank of supplementalQuestions) {
   const module = D.find(item => item.id === bank.module);
   if (module) module.q.push(...bank.questions.map(question => Object.assign([...question, false],{meta:question.meta})));
@@ -209,7 +209,7 @@ function mount(c,D,w,d){
   async function initCloud(){
     if(!cloudConfig.url||!cloudConfig.key)return;
     try{
-      const {connectCloud}=await import('./cloud.js');cloud=await connectCloud(cloudStatus);
+      const {connectCloud}=await import('../cloud/cloud.js');cloud=await connectCloud(cloudStatus);
       if(!cloud)return;
       cloud.client.auth.onAuthStateChange((event,session)=>{if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='USER_UPDATED')w.setTimeout(()=>{void changeAccount(session?.user||null);},0);});
     }catch(err){cloudView={account:null,status:'error',message:err.message,ready:false};render();}

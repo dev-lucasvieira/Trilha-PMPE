@@ -64,7 +64,7 @@ A migration 20261201_study.sql habilita RLS em study_states, usa user_id como ch
 
 ## Arquitetura e contribuição de conteúdo
 
-- app.js: interface; core.js: domínio e persistência; cloud.js: Supabase; styles.css e design-dna.json: identidade visual.
+- src/ui/app.js: interface; src/domain/core.js: domínio e persistência; src/cloud/cloud.js: Supabase; src/styles/styles.css e design-dna.json: identidade visual.
 - data/: questões, questões suplementares e resumos em JSON; módulos JS adaptam os dados ao formato histórico.
 - scripts/: build e servidor local; sw.js e manifest.webmanifest: instalação e cache offline.
 
