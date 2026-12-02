@@ -16,3 +16,24 @@
 @media(max-width:649px){.sidebar{padding:14px 12px}.sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.sidebar nav a{padding:7px 5px;min-height:44px;font-size:.79rem;gap:5px;line-height:1.2}.nav-symbol{flex-basis:16px;width:16px;font-size:1rem}.sidebar nav a[aria-current]{box-shadow:none}.topline{margin-bottom:18px}.heading{margin-bottom:18px}.metric{min-height:112px}.resource-meta{white-space:normal}.library-note{padding:13px}}
 
 .library-filter{max-width:340px;margin-bottom:18px}.pdf-status{flex-basis:100%;font-size:.78rem}.resource-bottom .primary{white-space:normal}.resource-bottom .upload-label{text-decoration:none}
+
+/* Seções de estudo: leitura confortável e cartões responsivos. */
+.summary-list{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.summary-card{margin:0!important}
+.summary-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.summary-heading h2{margin:0}
+.summary-topic{border-top:1px solid var(--border);padding:12px 0}
+.summary-topic summary{cursor:pointer;font-weight:700;min-height:28px}
+.summary-body{padding:10px 2px 2px}
+.summary-body p{margin-bottom:8px}
+.summary-body ul{padding-left:20px;margin:8px 0 0}
+.summary-body li{margin:6px 0}
+.summary-sources{display:grid;gap:7px;border-top:1px solid var(--border);padding-top:14px;margin-top:12px;font-size:.87rem}
+.subject-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:18px}
+.subject-card{margin:0!important;display:flex;flex-direction:column;gap:9px}
+.subject-card h2,.subject-card p{margin:0}
+.subject-card .primary{margin-top:10px;width:100%}
+.subject-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.77rem}
+.subject-meta span{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:4px 8px}
+@media(min-width:650px){.summary-list{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1150px){.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
