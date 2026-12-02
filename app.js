@@ -109,6 +109,45 @@ function mount(c,D,w,d){
       +panel('Simulado completo','<p>Faça uma tentativa geral com 60 questões: dez de cada matéria principal. O gabarito aparece ao finalizar.</p>'+btn('Iniciar simulado completo','start','data-mode="exam"','primary'));
   }
 
+  async function loadPdfPreview(id){
+    if(pdfPreview.id===id&&pdfPreview.url)return;
+    if(pdfPreview.loading)return;
+    if(pdfPreview.url&&pdfPreview.url.startsWith('blob:'))w.URL.revokeObjectURL(pdfPreview.url);
+    pdfPreview={id,url:'',page:s.pdfQuiz?.finished?5:3,loading:true,error:''};
+    render();
+    try{
+      if(publicPDFs.includes(id))pdfPreview.url='materiais/'+id+'.pdf';
+      else if(cloudView.account&&cloudView.ready&&fileIds.includes(id+'.pdf'))pdfPreview.url=await cloud.openFile(id);
+      else if(!cloudView.account&&localPDFs.includes(id)){
+        const file=await libraryStorage.get(id);
+        if(!file)throw Error('A cópia local não foi encontrada. Volte à biblioteca e adicione seu PDF.');
+        pdfPreview.url=w.URL.createObjectURL(file);
+      }else throw Error('Não há uma cópia deste PDF disponível para este perfil. Volte à biblioteca e adicione sua cópia pessoal.');
+    }catch(err){pdfPreview.error=err.message;}
+    finally{pdfPreview.loading=false;render();}
+  }
+  function pdfQuizPage(){
+    const quiz=s.pdfQuiz;
+    if(!quiz)return header('BIBLIOTECA','Nenhum simulado aberto','Escolha um PDF na biblioteca para começar.')+panel('Abrir um simulado',btn('Voltar à biblioteca','pdf-library','','primary'));
+    const material=receivedMaterials.find(item=>item.id===quiz.id);
+    const key=pdfAnswerKeys[quiz.id]||[];
+    const letters=['A','B','C','D','E'];
+    const score=quiz.finished?(quiz.score??quiz.answers.reduce((n,a,i)=>n+(a>=0&&letters[a]===key[i]?1:0),0)):null;
+    const viewer=pdfPreview.url
+      ?'<div class="pdf-viewer-head"><div><strong>Seu PDF original</strong><small>Questões nas páginas 3 e 4 · gabarito comentado nas páginas 5 e 6</small></div><a class="upload-label" href="'+esc(pdfPreview.url)+'#page='+(quiz.finished?pdfPreview.page:3)+'" target="_blank" rel="noopener noreferrer">Abrir em outra guia</a></div><iframe class="pdf-study-frame" title="PDF do simulado '+esc(material?.title||quiz.id)+'" src="'+esc(pdfPreview.url)+'#page='+pdfPreview.page+'&zoom=page-width"></iframe>'
+      :'<div class="pdf-missing"><p>'+(pdfPreview.loading?'Abrindo sua cópia do PDF…':esc(pdfPreview.error||'O PDF ainda não foi carregado neste dispositivo.'))+'</p>'+btn('Carregar PDF','pdf-load','','primary')+' '+btn('Voltar à biblioteca','pdf-library')+'</div>';
+    const answerRows=quiz.answers.map((answer,index)=>{
+      const correct=key[index],userLetter=answer>=0?letters[answer]:'Em branco';
+      const feedback=quiz.finished?'<small class="pdf-answer-feedback">'+(userLetter===correct?'Correta':'Revisar')+' · Sua resposta: '+userLetter+' · Gabarito: '+correct+'</small>':'';
+      return '<div class="pdf-answer-row"><div class="pdf-answer-label"><strong>Questão '+String(index+1).padStart(2,'0')+'</strong><small>Consulte a página '+(index===4?4:3)+'</small></div><div class="pdf-answer-options">'+letters.map((letter,value)=>btn(letter,'pdf-answer','data-question="'+index+'" data-value="'+value+'" aria-pressed="'+(answer===value)+'" '+(quiz.finished?'disabled':'')+'','option '+(answer===value?'selected':''))).join('')+'</div>'+feedback+'</div>';
+    }).join('');
+    const actionArea=quiz.finished
+      ?'<div class="pdf-result"><p class="eyebrow">RESULTADO DA TENTATIVA</p><strong class="pdf-score">'+score+'/5</strong><p>'+Math.round(score/5*100)+'% de aproveitamento · '+Math.max(0,Math.floor((quiz.ended-quiz.started)/1000))+' segundos</p><p>O gabarito comentado original está nas páginas 5 e 6 do PDF. O visualizador foi direcionado para a página 5.</p><div class="actions">'+btn('Ver gabarito comentado','pdf-key','','primary')+btn('Refazer simulado','pdf-retry','data-id="'+quiz.id+'"')+btn('Voltar à biblioteca','pdf-library')+'</div></div>'
+      :'<div class="actions between">'+btn('Salvar e sair','pdf-library')+btn('Finalizar e corrigir','pdf-finish','','primary')+'</div>';
+    return header('SIMULADO DO PDF',material?.title||'Responder simulado','Marque as alternativas enquanto consulta o seu PDF. As respostas ficam salvas no histórico desta conta.',btn('Biblioteca','pdf-library'))
+      +'<div class="pdf-study-layout"><section class="panel pdf-viewer-panel">'+viewer+'</section><section class="panel pdf-answer-panel"><div class="pdf-answer-heading"><div><p class="eyebrow">FOLHA DE RESPOSTAS</p><h2>Marque de A a E</h2></div><span class="pdf-count">'+quiz.answers.filter(x=>x>=0).length+'/5</span></div><p class="muted">As questões 1 a 4 aparecem na página 3; a questão 5, na página 4. Você pode sair e continuar depois.</p>'+answerRows+actionArea+'</section></div>';
+  }
+
   function accountPage(){
     if(cloudView.status==='unconfigured')return header('CONTA','Minha conta','Estude no modo local enquanto o serviço de autenticação é configurado.')+panel('Sincronização em nuvem','<p>O acesso por e-mail e a biblioteca privada serão habilitados assim que o projeto Supabase estiver configurado. Seu histórico local permanece disponível.</p><a href="#dados">Gerenciar backup</a>');
     if(cloudView.account)return header('CONTA','Minha conta',cloudView.account.email||'Conta autenticada')+panel('Sincronização','<p id="cloud-detail">'+esc(accountNotice())+'</p><p class="muted">'+esc(cloudView.message)+'</p><div class="actions">'+btn('Sincronizar agora','cloud-sync','', 'primary')+btn('Recarregar da nuvem','cloud-reload')+btn('Sair','signout')+'</div><p class="fine muted">O histórico desta conta é separado do modo local. Para migrar o histórico antigo, exporte o JSON no modo local e importe após entrar.</p>');
