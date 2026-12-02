@@ -12,7 +12,7 @@ export const supplementalQuestions = [
   { module: "rl", questions: [
     ["Em uma turma de 80 candidatos, 46 estudam Português, 38 estudam Matemática e 20 estudam ambas. Quantos estudam pelo menos uma dessas matérias?", ["54", "64", "80", "84", "104"], 1, "Pela inclusão-exclusão: 46 + 38 − 20 = 64."],
     ["Em um grupo de 120 pessoas, 35 não utilizam nenhum dos dois aplicativos pesquisados. Se 55 usam o aplicativo A e 50 usam o B, quantas usam os dois?", ["15", "20", "25", "30", "35"], 1, "Pelo menos um: 120 − 35 = 85. Interseção: 55 + 50 − 85 = 20."],
-    ["De 50 policiais que participaram de pelo menos uma de duas operações, 18 participaram das duas e 22 somente da primeira. Quantos participaram somente da segunda?", ["8", "10", "12", "18", "28"], 2, "Somente segunda = 50 − 18 − 22 = 10. Alternativa correta: 10."],
+    ["De 50 policiais que participaram de pelo menos uma de duas operações, 18 participaram das duas e 22 somente da primeira. Quantos participaram somente da segunda?", ["8", "10", "12", "18", "28"], 1, "Somente segunda = 50 − 18 − 22 = 10."],
     ["Uma urna contém 4 bolas azuis e 6 verdes. Retirando uma bola ao acaso, a probabilidade de sair azul é", ["2/5", "3/5", "1/2", "1/4", "4/6"], 0, "Há 4 casos favoráveis em 10 possíveis: 4/10 = 2/5."]
   ]},
   { module: "in", questions: [
