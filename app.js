@@ -1,19 +1,42 @@
 import { D } from "./data.js";
 import { createCore } from "./core.js";
-import { references } from "./references.js";
-import { publicPDFs } from "./public-pdfs.js";
 import { createLocalLibrary } from "./local-library.js";
 import { cloudConfig } from "./cloud-config.js";
+import { references } from "./references.js";
+import { publicPDFs } from "./public-pdfs.js";
+import { studySummaries } from "./study-summaries.js";
+import { receivedMaterials } from "./received-materials.js";
+import { supplementalQuestions } from "./supplemental-quizzes.js";
+import { pdfAnswerKeys } from "./pdf-simulado-keys.js";
+for (const bank of supplementalQuestions) {
+  const module = D.find(item => item.id === bank.module);
+  if (module) module.q.push(...bank.questions.map(question => [...question, false]));
+}
+const previousLibraryItems = references.map(item => ({
+  ...item,
+  title: item.title + " · catálogo anterior",
+  questions: item.kind === "Mini simulado" ? 5 : 0,
+  filename: item.files?.join(", ") || ""
+}));
+const libraryItems = [
+  ...previousLibraryItems,
+  ...receivedMaterials.map(item => ({
+    ...item,
+    kind: item.questions ? "Mini simulado" : "Apostila complementar",
+    range: item.questions ? "Questões e gabarito: páginas 3–6" : "Material complementar"
+  }))
+];
 function mount(c,D,w,d){
   'use strict';
   const {groups,statuses,topics,questions,qm}=c,root=d.getElementById('app');
   let storage;try{storage=w.localStorage;}catch{storage=null;}
   const loaded=c.read(storage);let s=loaded.state,warning=loaded.warning,notice='',f={group:'all',status:'all',search:''},p={group:'all',limit:10},route='dashboard';
   let cloud=null,cloudView={account:null,status:cloudConfig.url?'connecting':'unconfigured',message:'',ready:false,conflict:false},fileIds=[],authMode='login',authBusy=false,accountBusy=false,accountEpoch=0,guestState=null,activeUserId=null;
+  let pdfPreview={id:null,url:'',page:3,loading:false,error:''};
   const libraryStorage=createLocalLibrary(w);let localPDFs=[],libraryFilter='all';
   const cacheKey=id=>'pmpe-account-'+id;
   const accountNotice=()=>cloudView.account?(cloudView.status==='synced'?'Sincronizado':cloudView.status==='saving'?'Salvando na nuvem':cloudView.status==='conflict'?'Conflito de sincronização':cloudView.status==='error'?'Falha de sincronização':'Conta conectada'):'Modo local';
-  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['dados','Meus dados'],['conta','Minha conta']];
+  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['pdf-quiz','Responder PDF'],['dados','Meus dados'],['conta','Minha conta']];
   const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const rich=v=>esc(v).replace(/&lt;(\/?b)&gt;/g,'<$1>').replace(/&lt;br\s*\/?&gt;/g,'<br>');
   const clean=v=>String(v).replace(/^[^\p{L}\p{N}]+/u,'');
@@ -38,13 +61,16 @@ function mount(c,D,w,d){
   }
   function dashboard(){
     const m=c.metrics(s),rank=['Recruta','Soldado','Cabo','Sargento','Subtenente','Tenente','Capitão'][Math.min(6,Math.floor(s.xp/100))];
-    return header('SEU ESTUDO','Visão geral','Acompanhe sua preparação para a PMPE.','<a class="primary" href="#edital">Continuar estudo</a>')+'<div class="metrics">'+card('Trilha concluída',m.pct+'%',m.done+' de '+m.count+' tópicos estudados')+card('Tempo registrado',duration(m.total),s.sessions.length+' sessões concluídas')+card('Meta de hoje',Math.floor(m.today/60)+' / '+s.goal+' min','Sessões salvas')+card('Taxa de acerto',m.accuracy===null?'—':m.accuracy+'%',m.correct+' / '+s.attempts.length+' respostas')+'</div><div class="dashboard-grid">'+panel('Progresso por matéria',groups.slice(0,6).map(g=>{const a=topics.filter(t=>t.group===g.id);return row(g.name,a.filter(t=>s.progress[t.id]>0).length,a.length);}).join('')+'<p class="muted fine">Cobertura dos tópicos cadastrados, não do edital integral.</p>')+'<div class="stack">'+panel('Próximos tópicos','<p class="muted">Prioridade para conteúdos pendentes.</p>'+c.recommendations(s).map(t=>'<div class="recommend"><div><strong>'+esc(clean(t.title))+'</strong><small>'+esc(name(t.group))+'</small></div>'+btn('Abrir','recommend','data-id="'+t.id+'"')+'</div>').join('')+(!c.recommendations(s).length?'<p>Todos os tópicos dominados.</p>':''))+panel('Meta diária',bar(m.today/(s.goal*60)*100,'Meta diária')+'<p>'+duration(m.today)+' de '+s.goal+' min.</p><a href="#foco">Iniciar sessão</a>')+panel('Histórico de prática','<p>'+rank+' · '+s.xp+' XP · '+c.streak(s)+' dias consecutivos</p><p>'+s.errors.length+' erros para revisar · Melhor simulado: '+s.sim+'/60</p><a href="#questoes">Praticar agora</a>')+'</div></div>';
+    return '<section class="welcome-hero"><div class="hero-top"><span class="hero-kicker">TRILHA PMPE <i></i> SUA JORNADA</span><span class="hero-status">PREPARAÇÃO EM ANDAMENTO</span></div><div class="hero-main"><div><p class="hero-overline">UM PASSO DE CADA VEZ</p><h1>Seu caminho até a aprovação começa aqui.</h1><p>Organize sua rotina, fortaleça seus conhecimentos e acompanhe cada conquista na preparação para a PMPE.</p><a class="hero-cta" href="#edital">Continuar meus estudos <span aria-hidden="true">→</span></a></div><div class="hero-emblem" aria-hidden="true"><img src="trilha-mark.svg" alt=""><span>ESTUDE<br>REVISE<br>AVANCE</span></div></div><div class="hero-progress"><div><span>EVOLUÇÃO DA TRILHA</span><strong>'+m.pct+'%</strong></div>'+bar(m.pct,'Evolução da trilha de estudos')+'<small>'+m.done+' de '+m.count+' tópicos estudados</small></div></section>'
+      +'<div class="section-intro"><div><p class="eyebrow">SEU DESEMPENHO</p><h2>Seu progresso, de perto.</h2></div><span>Dados atualizados conforme você estuda</span></div>'
+      +'<div class="metrics">'+card('Trilha concluída',m.pct+'%',m.done+' de '+m.count+' tópicos estudados')+card('Tempo registrado',duration(m.total),s.sessions.length+' sessões concluídas')+card('Meta de hoje',Math.floor(m.today/60)+' / '+s.goal+' min','Sessões salvas')+card('Taxa de acerto',m.accuracy===null?'—':m.accuracy+'%',m.correct+' / '+s.attempts.length+' respostas')+'</div>'
+      +'<div class="dashboard-grid">'+panel('Progresso por matéria',groups.slice(0,6).map(g=>{const a=topics.filter(t=>t.group===g.id);return row(g.name,a.filter(t=>s.progress[t.id]>0).length,a.length);}).join('')+'<p class="muted fine">Cobertura dos tópicos cadastrados, não do edital integral.</p>')+'<div class="stack">'+panel('Próximos passos','<p class="muted">Prioridade para conteúdos ainda não dominados.</p>'+c.recommendations(s).map(t=>'<div class="recommend"><div><strong>'+esc(clean(t.title))+'</strong><small>'+esc(name(t.group))+'</small></div>'+btn('Estudar','recommend','data-id="'+t.id+'"')+'</div>').join('')+(!c.recommendations(s).length?'<p>Todos os tópicos dominados.</p>':''))+panel('Meta diária',bar(m.today/(s.goal*60)*100,'Meta diária')+'<p>'+duration(m.today)+' de '+s.goal+' min.</p><a href="#foco">Iniciar sessão de foco →</a>')+panel('Sua caminhada','<p><strong>'+rank+'</strong> · '+s.xp+' XP · '+c.streak(s)+' dias consecutivos</p><p>'+s.errors.length+' erros para revisar · Melhor simulado: '+s.sim+'/60</p><a href="#questoes">Praticar agora →</a>')+'</div></div>';
   }
   function syllabus(){return header('ORGANIZAÇÃO','Trilha de estudo','Conteúdo organizado por disciplina. Consulte o edital oficial para confirmar a cobertura.')+'<div class="filters"><div><label for="search">Buscar tópico</label><input id="search" type="search" placeholder="Ex.: Constituição, ECA..." value="'+esc(f.search)+'"></div><div>'+select('group',groupOpts,f.group,'Matéria')+'</div><div>'+select('status',[['all','Todos'],...statuses.map((x,i)=>[i,x])],f.status,'Status')+'</div></div><div id="topics">'+topicList()+'</div>';}
   function practice(){
     const q=s.quiz;
     if(!q)return header('PRÁTICA ATIVA','Questões',questions.length+' questões de estudo. Origem oficial e banca não verificadas.')+'<div class="dashboard-grid">'+panel('Prática por matéria','<div class="form-grid"><div>'+select('practice-group',groupOpts,p.group,'Matéria')+'</div><div>'+select('practice-limit',[[5,'5 questões'],[10,'10 questões'],[20,'20 questões'],[questions.length,'Todas disponíveis']],p.limit,'Quantidade')+'</div></div>'+btn('Começar prática','start','data-mode="practice"','primary'))+panel('Simulados','<p>60 questões, 10 por matéria principal. Gabarito ao finalizar. Formato de treino, sem previsão de classificação.</p><div class="actions">'+btn('Simulado completo','start','data-mode="exam"','primary')+btn('Avançadas primeiro','start','data-mode="hard"')+'</div>')+panel('Caderno de erros','<p>'+s.errors.length+' questões pendentes. Um novo acerto retira a questão do caderno.</p>'+btn('Revisar erros','start','data-mode="errors" '+(s.errors.length?'':'disabled')))+'</div>';
-    const exam=['exam','hard'].includes(q.mode);
+    const exam=['exam','hard','subject'].includes(q.mode);
     if(q.finished){const n=q.items.filter(c.hit).length;return header('RESULTADO',n+' de '+q.items.length+' acertos',Math.round(n/q.items.length*100)+'% de aproveitamento · Tempo: '+time(Math.max(0,Math.floor(((q.ended||q.started)-q.started)/1000))),btn('Nova prática','close','','primary'))+panel('Desempenho por matéria',groups.map(g=>{const a=q.items.filter(it=>qm.get(it.id).group===g.id);return a.length?row(g.name,a.filter(c.hit).length,a.length):'';}).join(''))+panel('Revisão das respostas',q.items.map((it,i)=>{const x=qm.get(it.id);return '<details class="result"><summary>'+(c.hit(it)?'Correta':'Revisar')+' · Questão '+(i+1)+'</summary><p>'+esc(x.prompt)+'</p><p>Sua resposta: '+esc(x.options[it.answer]??'Em branco')+'</p><p>Gabarito: <strong>'+esc(x.options[x.correct])+'</strong></p><p>'+rich(x.explanation)+'</p></details>';}).join(''));}
     const it=q.items[q.index],x=qm.get(it.id),answered=it.answer!==-1,show=answered&&!exam,done=q.items.filter(i=>i.answer!==-1).length;
     return header(exam?'SIMULADO':q.mode==='errors'?'REVISÃO':'PRÁTICA',name(x.group),'Questão '+(q.index+1)+' de '+q.items.length+' · '+done+' respondidas',btn('Sair da sessão','close'))+bar(done/q.items.length*100,'Questões respondidas')+(exam?'<p class="muted exam-clock">Tempo de simulado: <strong id="exam-clock">'+time(Math.max(0,Math.floor((Date.now()-q.started)/1000)))+'</strong></p>':'')+'<section class="panel question"><h2>'+esc(x.prompt)+'</h2><div class="options">'+it.order.map((j,i)=>btn('<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(x.options[j])+'</span>','answer','data-index="'+j+'" '+(show?'disabled':'')+' aria-pressed="'+(it.answer===j)+'"','option '+(show&&j===x.correct?'correct':show&&j===it.answer?'wrong':j===it.answer?'selected':''))).join('')+'</div>'+(show?'<div class="feedback" role="status"><strong>'+(c.hit(it)?'Resposta correta':'Resposta incorreta')+'</strong><p>'+rich(x.explanation)+'</p></div>':'')+'<div class="actions between">'+(exam?btn('Anterior','prev',q.index===0?'disabled':''):'<span></span>')+(q.index===q.items.length-1?btn('Finalizar','finish',!exam&&!answered?'disabled':'','primary'):btn('Próxima','next',!exam&&!answered?'disabled':'','primary'))+'</div></section>';
@@ -53,14 +79,96 @@ function mount(c,D,w,d){
   function dataPage(){return header('PREFERÊNCIAS','Meus dados','Gerencie preferências e backups do seu histórico.')+panel('Preferências','<div class="form-grid"><div><label for="goal">Meta diária (minutos)</label><input id="goal" type="number" min="5" max="720" step="1" value="'+s.goal+'"></div><div>'+select('theme',[['system','Sistema'],['light','Claro'],['dark','Escuro']],s.theme,'Tema')+'</div></div>')+panel('Backup do histórico','<p>Exporte progresso, respostas, erros, cronômetro e sessões. Importar substitui os dados locais.</p><div class="actions">'+btn('Exportar JSON','export','','primary')+'</div><div class="upload"><label for="backup">Importar backup JSON</label><input id="backup" type="file" accept=".json,application/json"></div>')+panel('Sobre o conteúdo','<p>Banco original preservado e acrescido de exercícios autorais de Geografia. Não há certificação de banca nem garantia de atualização legislativa. Confira o edital e as normas oficiais vigentes.</p>');}
 
   function library(){
-    const visible=references.filter(r=>libraryFilter==='all'||r.group===libraryFilter);
+    const visible=libraryItems.filter(r=>libraryFilter==='all'||r.group===libraryFilter);
     const controls=r=>{
-      if(publicPDFs.includes(r.id))return '<a class="primary" href="materiais/'+r.id+'.pdf" download="'+r.id+'.pdf">Baixar PDF</a><a class="upload-label" href="materiais/'+r.id+'.pdf" target="_blank" rel="noopener noreferrer">Ler PDF</a>';
-      const local=localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf');
-      return (local?btn('Baixar PDF','local-pdf','data-id="'+r.id+'"','primary')+btn('Remover cópia local','local-remove','data-id="'+r.id+'"'):'')+(!local&&remote?btn('Abrir cópia da nuvem','pdf-open','data-id="'+r.id+'"','primary'):'')+'<label class="upload-label" for="pdf-'+r.id+'">'+(local?'Trocar arquivo':'Selecionar PDF')+'</label><input class="sr-only" id="pdf-'+r.id+'" data-pdf="'+r.id+'" type="file" accept="application/pdf,.pdf">'+(!local&&!remote?'<small class="pdf-status">Arquivo ainda não publicado. Você pode adicionar sua cópia sem login.</small>':'');
+      const local=!cloudView.account&&localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf'),published=publicPDFs.includes(r.id);
+      const hasCopy=local||remote||published;
+      const completed=(s.pdfAttempts||[]).filter(a=>a.id===r.id).slice(-1)[0];
+      const quizButton=pdfAnswerKeys[r.id]&&hasCopy?btn('Responder no site','pdf-start','data-id="'+r.id+'"','primary'):'';
+      const copyButton=local?btn('Baixar minha cópia','local-pdf','data-id="'+r.id+'"'):'';
+      const publicLinks=published?'<a class="upload-label" href="materiais/'+r.id+'.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF</a>':'';
+      const upload='<label class="upload-label" for="pdf-'+r.id+'">'+(hasCopy?'Trocar minha cópia':'Adicionar minha cópia')+'</label><input class="sr-only" id="pdf-'+r.id+'" data-pdf="'+r.id+'" type="file" accept="application/pdf,.pdf">';
+      const location=remote?'PDF privado salvo na sua conta.':local?'PDF salvo neste navegador.':published?'PDF autorizado disponível no site.':'Ainda não há uma cópia vinculada a este perfil.';
+      const note=r.questions?'<small class="pdf-status">5 questões · consulte as páginas '+esc(r.questionPages||'3–4')+'; gabarito comentado nas páginas '+esc(r.answerPages||'5–6')+'. '+location+'</small>':'<small class="pdf-status">Material de consulta. '+location+'</small>';
+      const last=completed?'<small class="pdf-status">Última tentativa: '+completed.score+'/5 · '+esc(completed.day)+'</small>':'';
+      return quizButton+publicLinks+copyButton+upload+note+last;
     };
-    return header('MATERIAIS','Biblioteca','9 referências organizadas por disciplina. Acesso sem conta.')+'<div class="library-note"><strong>Acesso livre</strong><p>Materiais publicados ficam disponíveis para todos. Arquivos que você adicionar ficam no navegador. O login serve para sincronizar seu progresso.</p></div><div class="library-filter">'+select('library-filter',[['all','Todas as disciplinas'],...groups.filter(g=>references.some(r=>r.group===g.id)).map(g=>[g.id,g.name])],libraryFilter,'Filtrar por matéria')+'</div><div class="library-grid">'+visible.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range)+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+controls(r)+'</div></article>').join('')+'</div>';
+    return header('MATERIAIS','Biblioteca','Abra os simulados recebidos, responda no site e acompanhe suas tentativas.')
+      +'<div class="library-note"><strong>Como funciona</strong><p>Os arquivos que você enviou ao ChatGPT não são automaticamente instalados no site. Os PDFs da HD Cursos indicam uso pessoal e vedam o repasse a terceiros; por isso, o site guarda apenas seu gabarito de respostas. Cada estudante adiciona sua própria cópia uma única vez. Com login e Supabase, ela fica privada na conta e pode ser usada em outros dispositivos; sem login, permanece neste navegador.</p></div>'
+      +'<div class="library-filter">'+select('library-filter',[['all','Todas as disciplinas'],...groups.filter(g=>libraryItems.some(r=>r.group===g.id)).map(g=>[g.id,g.name])],libraryFilter,'Filtrar por matéria')+'</div>'
+      +'<div class="library-grid">'+visible.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(r.subject||name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range||'Material complementar')+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+controls(r)+'</div></article>').join('')+'</div>';
   }
+  function summaryPage(){
+    return header('MATERIAL DE REVISÃO','Resumos','Conteúdo organizado por disciplina, com pontos de atenção e links para fontes de referência.')
+      +'<div class="summary-list">'+studySummaries.map(subject=>'<section class="panel summary-card"><div class="summary-heading"><div><p class="eyebrow">'+esc(name(subject.id))+'</p><h2>'+esc(subject.title)+'</h2></div><a href="#simulados">Praticar matéria</a></div><p>'+esc(subject.intro)+'</p>'+subject.topics.map(topic=>'<details class="summary-topic"><summary>'+esc(topic.title)+'</summary><div class="summary-body"><p>'+esc(topic.body)+'</p><ul>'+topic.points.map(point=>'<li>'+esc(point)+'</li>').join('')+'</ul></div></details>').join('')+'<div class="summary-sources"><strong>Fontes para aprofundamento</strong>'+subject.sources.map(source=>'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.label)+'</a>').join('')+'</div></section>').join('')+'</div>';
+  }
+  function subjectSimulations(){
+    return header('TREINO DIRECIONADO','Simulados por matéria','Escolha uma disciplina para iniciar uma tentativa sem mostrar o gabarito antes da finalização.')
+      +'<div class="subject-grid">'+groups.slice(0,6).map(group=>{const count=questions.filter(question=>question.group===group.id).length;return '<section class="panel subject-card"><p class="eyebrow">SIMULADO POR DISCIPLINA</p><h2>'+esc(group.name)+'</h2><p>'+count+' questões disponíveis no banco atual.</p><div class="subject-meta"><span>Respostas liberadas ao finalizar</span><span>Registro no seu histórico</span></div>'+btn('Iniciar simulado','subject-sim','data-group="'+group.id+'"','primary')+'</section>';}).join('')+'</div>'
+      +panel('Estrutura da prova de Soldado','<p>O Edital nº 001/2026 prevê 60 questões objetivas: 10 para cada uma das seis disciplinas, além de redação valendo 40 pontos. Confira o edital e suas retificações no portal oficial.</p><a href="https://www.institutoaocp.org.br/concursos/status/inscricoes-abertas" target="_blank" rel="noopener noreferrer">Consultar o Instituto AOCP</a>')
+      +panel('Simulado completo','<p>Faça uma tentativa geral com 60 questões: dez de cada matéria principal. O gabarito aparece ao finalizar.</p>'+btn('Iniciar simulado completo','start','data-mode="exam"','primary'));
+  }
+
+  async function loadPdfPreview(id){
+    if(pdfPreview.id===id&&pdfPreview.url)return;
+    if(pdfPreview.loading)return;
+    if(pdfPreview.url&&pdfPreview.url.startsWith('blob:'))w.URL.revokeObjectURL(pdfPreview.url);
+    pdfPreview={id,url:'',page:s.pdfQuiz?.finished?5:3,loading:true,error:''};
+    render();
+    try{
+      if(publicPDFs.includes(id))pdfPreview.url='materiais/'+id+'.pdf';
+      else if(cloudView.account&&cloudView.ready&&fileIds.includes(id+'.pdf'))pdfPreview.url=await cloud.openFile(id);
+      else if(!cloudView.account&&localPDFs.includes(id)){
+        const file=await libraryStorage.get(id);
+        if(!file)throw Error('A cópia local não foi encontrada. Volte à biblioteca e adicione seu PDF.');
+        pdfPreview.url=w.URL.createObjectURL(file);
+      }else throw Error('Não há uma cópia deste PDF disponível para este perfil. Volte à biblioteca e adicione sua cópia pessoal.');
+    }catch(err){pdfPreview.error=err.message;}
+    finally{pdfPreview.loading=false;render();}
+  }
+  function pdfQuizPage(){
+    const quiz=s.pdfQuiz;
+    if(!quiz)return header('BIBLIOTECA','Nenhum simulado aberto','Escolha um PDF na biblioteca para começar.')+panel('Abrir um simulado',btn('Voltar à biblioteca','pdf-library','','primary'));
+    const material=receivedMaterials.find(item=>item.id===quiz.id);
+    const key=pdfAnswerKeys[quiz.id]||[];
+    const letters=['A','B','C','D','E'];
+    const score=quiz.finished?(quiz.score??quiz.answers.reduce((n,a,i)=>n+(a>=0&&letters[a]===key[i]?1:0),0)):null;
+    const viewer=pdfPreview.url
+      ?'<div class="pdf-viewer-head"><div><strong>Seu PDF original</strong><small>Questões nas páginas 3 e 4 · gabarito comentado nas páginas 5 e 6</small></div><a class="upload-label" href="'+esc(pdfPreview.url)+'#page='+(quiz.finished?pdfPreview.page:3)+'" target="_blank" rel="noopener noreferrer">Abrir em outra guia</a></div><iframe class="pdf-study-frame" title="PDF do simulado '+esc(material?.title||quiz.id)+'" src="'+esc(pdfPreview.url)+'#page='+pdfPreview.page+'&zoom=page-width"></iframe>'
+      :'<div class="pdf-missing"><p>'+(pdfPreview.loading?'Abrindo sua cópia do PDF…':esc(pdfPreview.error||'O PDF ainda não foi carregado neste dispositivo.'))+'</p>'+btn('Carregar PDF','pdf-load','','primary')+' '+btn('Voltar à biblioteca','pdf-library')+'</div>';
+    const answerRows=quiz.answers.map((answer,index)=>{
+      const correct=key[index],userLetter=answer>=0?letters[answer]:'Em branco';
+      const feedback=quiz.finished?'<small class="pdf-answer-feedback">'+(userLetter===correct?'Correta':'Revisar')+' · Sua resposta: '+userLetter+' · Gabarito: '+correct+'</small>':'';
+      return '<div class="pdf-answer-row"><div class="pdf-answer-label"><strong>Questão '+String(index+1).padStart(2,'0')+'</strong><small>Consulte a página '+(index===4?4:3)+'</small></div><div class="pdf-answer-options">'+letters.map((letter,value)=>btn(letter,'pdf-answer','data-question="'+index+'" data-value="'+value+'" aria-pressed="'+(answer===value)+'" '+(quiz.finished?'disabled':'')+'','option '+(answer===value?'selected':''))).join('')+'</div>'+feedback+'</div>';
+    }).join('');
+    const actionArea=quiz.finished
+      ?'<div class="pdf-result"><p class="eyebrow">RESULTADO DA TENTATIVA</p><strong class="pdf-score">'+score+'/5</strong><p>'+Math.round(score/5*100)+'% de aproveitamento · '+Math.max(0,Math.floor((quiz.ended-quiz.started)/1000))+' segundos</p><p>O gabarito comentado original está nas páginas 5 e 6 do PDF. O visualizador foi direcionado para a página 5.</p><div class="actions">'+btn('Ver gabarito comentado','pdf-key','','primary')+btn('Refazer simulado','pdf-retry','data-id="'+quiz.id+'"')+btn('Voltar à biblioteca','pdf-library')+'</div></div>'
+      :'<div class="actions between">'+btn('Salvar e sair','pdf-library')+btn('Finalizar e corrigir','pdf-finish','','primary')+'</div>';
+    return header('SIMULADO DO PDF',material?.title||'Responder simulado','Marque as alternativas enquanto consulta o seu PDF. As respostas ficam salvas no histórico desta conta.',btn('Biblioteca','pdf-library'))
+      +'<div class="pdf-study-layout"><section class="panel pdf-viewer-panel">'+viewer+'</section><section class="panel pdf-answer-panel"><div class="pdf-answer-heading"><div><p class="eyebrow">FOLHA DE RESPOSTAS</p><h2>Marque de A a E</h2></div><span class="pdf-count">'+quiz.answers.filter(x=>x>=0).length+'/5</span></div><p class="muted">As questões 1 a 4 aparecem na página 3; a questão 5, na página 4. Você pode sair e continuar depois.</p>'+answerRows+actionArea+'</section></div>';
+  }
+
+  function startPdfQuiz(id){
+    if(!pdfAnswerKeys[id]){notice='Este material não possui um gabarito de simulado cadastrado.';render();return;}
+    const local=!cloudView.account&&localPDFs.includes(id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(id+'.pdf'),published=publicPDFs.includes(id);
+    if(!local&&!remote&&!published){notice='Adicione sua cópia pessoal deste PDF na biblioteca uma única vez para começar.';goto('biblioteca');return;}
+    if(s.pdfQuiz&&!s.pdfQuiz.finished&&s.pdfQuiz.id!==id&&!w.confirm('Você tem uma tentativa em andamento. Deseja iniciar outro PDF? A tentativa atual continuará salva.'))return;
+    if(s.pdfQuiz&&!s.pdfQuiz.finished&&s.pdfQuiz.id===id&&!w.confirm('Recomeçar este simulado? A tentativa em andamento será substituída.'))return;
+    s.pdfQuiz={id,answers:[-1,-1,-1,-1,-1],started:Date.now(),finished:false,ended:null,score:null};
+    pdfPreview={id:null,url:'',page:3,loading:false,error:''};
+    save();goto('pdf-quiz');void loadPdfPreview(id);
+  }
+  function finishPdfQuiz(){
+    const quiz=s.pdfQuiz;if(!quiz||quiz.finished)return;
+    if(quiz.answers.some(answer=>answer<0)&&!w.confirm('Existem questões em branco. Deseja finalizar mesmo assim?'))return;
+    const key=pdfAnswerKeys[quiz.id]||[],letters=['A','B','C','D','E'];
+    const score=quiz.answers.reduce((total,answer,index)=>total+(answer>=0&&letters[answer]===key[index]?1:0),0);
+    const ended=Date.now();quiz.finished=true;quiz.ended=ended;quiz.score=score;
+    s.pdfAttempts.push({id:quiz.id,answers:quiz.answers.slice(),score,day:c.dateKey(),seconds:Math.max(0,Math.min(86400,Math.floor((ended-quiz.started)/1000)))});
+    s.pdfAttempts=s.pdfAttempts.slice(-100);
+    pdfPreview.page=5;save();render();
+  }
+
   function accountPage(){
     if(cloudView.status==='unconfigured')return header('CONTA','Minha conta','Estude no modo local enquanto o serviço de autenticação é configurado.')+panel('Sincronização em nuvem','<p>O acesso por e-mail e a biblioteca privada serão habilitados assim que o projeto Supabase estiver configurado. Seu histórico local permanece disponível.</p><a href="#dados">Gerenciar backup</a>');
     if(cloudView.account)return header('CONTA','Minha conta',cloudView.account.email||'Conta autenticada')+panel('Sincronização','<p id="cloud-detail">'+esc(accountNotice())+'</p><p class="muted">'+esc(cloudView.message)+'</p><div class="actions">'+btn('Sincronizar agora','cloud-sync','', 'primary')+btn('Recarregar da nuvem','cloud-reload')+btn('Sair','signout')+'</div><p class="fine muted">O histórico desta conta é separado do modo local. Para migrar o histórico antigo, exporte o JSON no modo local e importe após entrar.</p>');
@@ -97,8 +205,9 @@ function mount(c,D,w,d){
 
   function render(){
     route=w.location.hash.slice(1);if(!routes.some(r=>r[0]===route))route='dashboard';theme();
-    root.innerHTML='<aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">TP</span><span>Trilha PMPE<small>Preparação para soldado</small></span></a><nav aria-label="Navegação principal">'+routes.map(([id,n])=>'<a href="#'+id+'" '+(route===id?'aria-current="page"':'')+'><span class="nav-symbol" aria-hidden="true">'+({dashboard:'▦',edital:'▤',questoes:'◉',foco:'◷',biblioteca:'▱',dados:'⚙',conta:'○'}[id])+'</span>'+n+'</a>').join('')+'</nav><div class="sidebar-foot"><span class="status-dot"></span><span id="cloud-label">'+esc(accountNotice())+'</span></div></aside><main id="main" tabindex="-1"><div class="topline"><span>PMPE / Área de estudo</span><a href="#conta">'+(cloudView.account?'Minha conta':'Entrar')+'</a></div><div id="warning" role="alert" class="notice" '+(warning?'':'hidden')+'>'+esc(warning)+'</div><div id="notice" role="status" class="notice" '+(notice?'':'hidden')+'>'+esc(notice)+'</div>'+(accountBusy?'<section class="panel"><h1>Carregando seu histórico</h1><p>Conectando à sua conta.</p></section>':route==='dashboard'?dashboard():route==='edital'?syllabus():route==='questoes'?practice():route==='foco'?focus():route==='biblioteca'?library():route==='conta'?accountPage():dataPage())+'</main>';
+    root.innerHTML='<aside class="sidebar"><a class="brand" href="#dashboard"><img class="brand-emblem" src="trilha-mark.svg" alt=""><span class="brand-name">TRILHA PMPE<small>ESTUDE · REVISE · AVANCE</small></span></a><nav aria-label="Navegação principal">'+routes.filter(([id])=>id!=='pdf-quiz').map(([id,n])=>'<a href="#'+id+'" '+(route===id?'aria-current="page"':'')+'><span class="nav-symbol" aria-hidden="true">'+({dashboard:'▦',edital:'▤',questoes:'◉',foco:'◷',biblioteca:'▱',resumos:'▤',simulados:'◉',dados:'⚙',conta:'○'}[id])+'</span>'+n+'</a>').join('')+'</nav><div class="sidebar-foot"><span class="status-dot"></span><span id="cloud-label">'+esc(accountNotice())+'</span></div></aside><main id="main" tabindex="-1"><div class="topline"><span>PMPE / Área de estudo</span><a href="#conta">'+(cloudView.account?'Minha conta':'Entrar')+'</a></div><div id="warning" role="alert" class="notice" '+(warning?'':'hidden')+'>'+esc(warning)+'</div><div id="notice" role="status" class="notice" '+(notice?'':'hidden')+'>'+esc(notice)+'</div>'+(accountBusy?'<section class="panel"><h1>Carregando seu histórico</h1><p>Conectando à sua conta.</p></section>':route==='dashboard'?dashboard():route==='edital'?syllabus():route==='questoes'?practice():route==='foco'?focus():route==='biblioteca'?library():route==='resumos'?summaryPage():route==='simulados'?subjectSimulations():route==='pdf-quiz'?pdfQuizPage():route==='conta'?accountPage():dataPage())+'</main>';
     if(s.timer)for(const id of ['timer-group','timer-mode']){const el=d.getElementById(id);if(el)el.disabled=true;}
+    if(route==='pdf-quiz'&&s.pdfQuiz&&pdfPreview.id!==s.pdfQuiz.id&&!pdfPreview.loading)void loadPdfPreview(s.pdfQuiz.id);
   }
   function refresh(){const el=d.getElementById('topics');if(el)el.innerHTML=topicList();}
   function start(mode,module){const next=c.makeQuiz(mode,module||(mode==='errors'?'all':p.group),mode==='errors'||module?questions.length:p.limit,s.errors);if(!next){notice='Nenhuma questão disponível para este filtro.';render();return;}if(s.quiz&&!s.quiz.finished&&!w.confirm('Substituir a prática em andamento?'))return;s.quiz=next;save();goto('questoes');}
@@ -116,12 +225,24 @@ function mount(c,D,w,d){
       if(!cloud)return;try{
         if(a==='cloud-sync'){if(!cloud.ready)throw Error('Conta ainda não carregada.');cloud.save(s);const ok=await cloud.flush();if(ok){try{storage?.setItem(cacheKey(cloudView.account.id),JSON.stringify({state:s,dirty:false,revision:cloud.revision}));}catch{/* No local storage. */}}notice=ok?'Histórico sincronizado.':'Sincronização pendente. Exporte um backup.';}
         if(a==='cloud-reload'){if(!w.confirm('Substituir a cópia local pelo histórico da nuvem? Exporte um backup antes de continuar.'))return;await cloud.flush();await changeAccount(cloudView.account,true);return;}
-        if(a==='signout'){const synced=await cloud.flush();if(!synced&&!w.confirm('Há alterações não sincronizadas. Exporte um backup antes de sair. Sair mesmo assim?'))return;if(synced&&cloudView.ready){try{storage?.removeItem(cacheKey(cloudView.account.id));}catch{/* No local storage. */}}const {error}=await cloud.client.auth.signOut();if(error)throw error;return;}
+        if(a==='signout'){const synced=await cloud.flush();if(!synced&&!w.confirm('Há alterações não sincronizadas. Exporte um backup antes de sair. Sair mesmo assim?'))return;/* Mantém o cache isolado desta conta para permitir revisão ao entrar novamente. */const {error}=await cloud.client.auth.signOut();if(error)throw error;return;}
         if(a==='pdf-open'){const url=await cloud.openFile(b.dataset.id);w.location.assign(url);return;}
       }catch(err){notice=err.message;}render();return;
     }
+    if(a==='pdf-start'){startPdfQuiz(b.dataset.id);return;}
+    if(a==='pdf-library'){goto('biblioteca');return;}
+    if(a==='pdf-load'){if(s.pdfQuiz)void loadPdfPreview(s.pdfQuiz.id);return;}
+    if(a==='pdf-answer'){
+      const quiz=s.pdfQuiz,index=Number(b.dataset.question),value=Number(b.dataset.value);
+      if(quiz&&!quiz.finished&&Number.isInteger(index)&&index>=0&&index<5&&Number.isInteger(value)&&value>=0&&value<5){quiz.answers[index]=value;save();render();}
+      return;
+    }
+    if(a==='pdf-finish'){finishPdfQuiz();return;}
+    if(a==='pdf-key'){pdfPreview.page=5;render();return;}
+    if(a==='pdf-retry'){startPdfQuiz(b.dataset.id);return;}
     if(a==='recommend'){const t=topics.find(x=>x.id===b.dataset.id);if(t){f={group:t.group,status:'all',search:clean(t.title)};goto('edital');}return;}
     if(a==='module'){start('practice',b.dataset.id);return;}
+    if(a==='subject-sim'){start('subject',b.dataset.group);return;}
     if(a==='start'){start(b.dataset.mode);return;}
     if(a==='close'){if(s.quiz&&!s.quiz.finished&&!w.confirm('Encerrar sessão? Respostas já registradas serão mantidas.'))return;s.quiz=null;}
     if(a==='answer')c.answer(s,Number(b.dataset.index));
@@ -147,7 +268,23 @@ function mount(c,D,w,d){
   root.addEventListener('change',async e=>{
     const el=e.target;notice='';
     if(el.id==='library-filter'){libraryFilter=el.value;render();d.getElementById(el.id)?.focus();return;}
-    if(el.dataset.pdf){const file=el.files?.[0];if(!file)return;try{await libraryStorage.put(el.dataset.pdf,file);localPDFs=await libraryStorage.list();notice='PDF salvo neste navegador.';}catch(err){notice='Falha ao salvar PDF: '+err.message;}render();return;}
+    if(el.dataset.pdf){
+      const file=el.files?.[0];if(!file)return;
+      try{
+        if(cloudView.account){
+          if(!cloudView.ready||!cloud)throw Error('Aguarde a conexão da sua conta e tente novamente.');
+          await cloud.upload(el.dataset.pdf,file);
+          fileIds=await cloud.listFiles();
+          notice='Sua cópia pessoal foi salva no espaço privado desta conta. Você já pode responder ao simulado.';
+        }else{
+          await libraryStorage.put(el.dataset.pdf,file);
+          localPDFs=await libraryStorage.list();
+          notice='Sua cópia pessoal foi salva neste navegador. Entre na conta para acessá-la em outros dispositivos.';
+        }
+        if(s.pdfQuiz?.id===el.dataset.pdf&&!s.pdfQuiz.finished)pdfPreview={id:null,url:'',page:3,loading:false,error:''};
+      }catch(err){notice='Não foi possível salvar o PDF: '+err.message;}
+      render();return;
+    }
     if(el.dataset.topic){const v=Number(el.value);if(v)s.progress[el.dataset.topic]=v;else delete s.progress[el.dataset.topic];save();refresh();d.getElementById(el.id)?.focus();return;}
     if(el.id==='group'||el.id==='status'){f[el.id]=el.value;refresh();return;}
     if(el.id==='practice-group')p.group=el.value;
@@ -161,7 +298,7 @@ function mount(c,D,w,d){
   });
   w.addEventListener('hashchange',()=>{notice='';render();d.getElementById('main')?.focus();});
   function tick(){if(accountBusy)return;const examClock=d.getElementById('exam-clock');if(examClock&&s.quiz&&!s.quiz.finished)examClock.textContent=time(Math.max(0,Math.floor((Date.now()-s.quiz.started)/1000)));if(!s.timer)return;const t=s.timer,n=c.seconds(t);if(t.running&&((t.mode==='pomodoro'&&n>=1500)||n>=86400)){c.stop(s);save();notice='Sessão concluída e registrada.';render();return;}const clock=d.getElementById('clock');if(clock)clock.textContent=time(t.mode==='pomodoro'?1500-n:n);}
-  render();tick();w.setInterval(tick,1000);void initCloud();void libraryStorage.list().then(ids=>{localPDFs=ids;if(route==='biblioteca')render();}).catch(()=>{});
+  render();tick();w.setInterval(tick,1000);void initCloud();void libraryStorage.list().then(ids=>{localPDFs=ids;if(route==='pdf-quiz'&&s.pdfQuiz&&!pdfPreview.url){pdfPreview={id:null,url:'',page:s.pdfQuiz.finished?5:3,loading:false,error:''};}if(route==='biblioteca'||route==='pdf-quiz')render();}).catch(()=>{});
   return {getState:()=>s,render};
 }
 mount(createCore(D),D,window,document);

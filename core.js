@@ -10,7 +10,7 @@ export function createCore(D){
   const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   const day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
   const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-  const fresh=()=>({version:2,progress:{},attempts:[],sessions:[],errors:[],xp:0,best:{},sim:0,goal:60,theme:'system',timer:null,group:'pt',mode:'pomodoro',quiz:null,legacyStreak:0,legacyDay:''});
+  const fresh=()=>({version:2,progress:{},attempts:[],sessions:[],errors:[],xp:0,best:{},sim:0,goal:60,theme:'system',timer:null,group:'pt',mode:'pomodoro',quiz:null,pdfQuiz:null,pdfAttempts:[],legacyStreak:0,legacyDay:''});
   function normalize(v){
     if(!obj(v))throw Error('Formato inválido.');
     if(v.version!==undefined&&v.version!==2)throw Error('Versão incompatível.');
@@ -32,8 +32,16 @@ export function createCore(D){
     if(legacy&&int(v.streak,0,36500)&&typeof v.day==='string'){const d=new Date(v.day);if(!Number.isNaN(d.valueOf())){s.legacyStreak=v.streak;s.legacyDay=dateKey(d);}}
     if(!legacy&&int(v.legacyStreak,0,36500)&&day(v.legacyDay)){s.legacyStreak=v.legacyStreak;s.legacyDay=v.legacyDay;}
     if(obj(v.timer)&&gm.has(v.timer.group)&&['pomodoro','free'].includes(v.timer.mode)&&int(v.timer.started,1,Date.now())&&int(v.timer.elapsed,0,86400)&&typeof v.timer.running==='boolean')s.timer={group:v.timer.group,mode:v.timer.mode,started:v.timer.started,elapsed:v.timer.elapsed,running:v.timer.running};
-    if(obj(v.quiz)&&Array.isArray(v.quiz.items)&&v.quiz.items.length&&v.quiz.items.length<=questions.length&&['practice','exam','errors','hard'].includes(v.quiz.mode)&&int(v.quiz.index,0,v.quiz.items.length-1)&&v.quiz.items.every(it=>obj(it)&&qm.has(it.id)&&Array.isArray(it.order)&&it.order.length===qm.get(it.id).options.length&&new Set(it.order).size===it.order.length&&it.order.every(i=>int(i,0,it.order.length-1))&&int(it.answer,-1,it.order.length-1))&&new Set(v.quiz.items.map(x=>x.id)).size===v.quiz.items.length)
+    if(obj(v.quiz)&&Array.isArray(v.quiz.items)&&v.quiz.items.length&&v.quiz.items.length<=questions.length&&['practice','exam','errors','hard','subject'].includes(v.quiz.mode)&&int(v.quiz.index,0,v.quiz.items.length-1)&&v.quiz.items.every(it=>obj(it)&&qm.has(it.id)&&Array.isArray(it.order)&&it.order.length===qm.get(it.id).options.length&&new Set(it.order).size===it.order.length&&it.order.every(i=>int(i,0,it.order.length-1))&&int(it.answer,-1,it.order.length-1))&&new Set(v.quiz.items.map(x=>x.id)).size===v.quiz.items.length)
       s.quiz={mode:v.quiz.mode,index:v.quiz.index,items:v.quiz.items.map(it=>({id:it.id,order:it.order.slice(),answer:it.answer})),finished:v.quiz.finished===true,ended:int(v.quiz.ended,1,Date.now())?v.quiz.ended:null,started:int(v.quiz.started,1,Date.now())?v.quiz.started:Date.now()};
+    const validPdfId=id=>typeof id==='string'&&/^[a-z0-9-]{1,80}$/.test(id);
+    const validPdfAnswers=a=>Array.isArray(a)&&a.length===5&&a.every(x=>int(x,-1,4));
+    if(Array.isArray(v.pdfAttempts))s.pdfAttempts=v.pdfAttempts.filter(a=>obj(a)&&validPdfId(a.id)&&validPdfAnswers(a.answers)&&int(a.score,0,5)&&day(a.day)&&int(a.seconds,0,86400)).slice(-100).map(a=>({id:a.id,answers:a.answers.slice(),score:a.score,day:a.day,seconds:a.seconds}));
+    if(obj(v.pdfQuiz)&&validPdfId(v.pdfQuiz.id)&&validPdfAnswers(v.pdfQuiz.answers)&&int(v.pdfQuiz.started,1,Date.now())&&typeof v.pdfQuiz.finished==='boolean'){
+      const ended=int(v.pdfQuiz.ended,1,Date.now())?v.pdfQuiz.ended:null;
+      const score=v.pdfQuiz.finished&&int(v.pdfQuiz.score,0,5)?v.pdfQuiz.score:null;
+      s.pdfQuiz={id:v.pdfQuiz.id,answers:v.pdfQuiz.answers.slice(),started:v.pdfQuiz.started,finished:v.pdfQuiz.finished&&!!ended,ended,score};
+    }
     return s;
   }
   function read(storage){try{const raw=storage.getItem('pmpe-v2');if(raw)return {state:normalize(JSON.parse(raw)),warning:''};const legacy=storage.getItem('pmpe');return {state:legacy?normalize(JSON.parse(legacy)):fresh(),warning:''};}catch{return {state:fresh(),warning:'Não foi possível ler o histórico local. Exporte um backup para preservar novos dados.'};}}
@@ -43,13 +51,13 @@ export function createCore(D){
     let pool=questions.filter(q=>group==='all'||q.group===group||q.module===group);
     if(mode==='errors')pool=pool.filter(q=>errors.includes(q.id));
     if(mode==='exam'||mode==='hard')pool=groups.slice(0,6).flatMap(g=>{const p=shuffle(questions.filter(q=>q.group===g.id));return (mode==='hard'?[...p.filter(q=>q.advanced),...p.filter(q=>!q.advanced)]:p).slice(0,10);});
-    else pool=shuffle(pool).slice(0,limit);
+    else pool=shuffle(pool).slice(0,mode==='subject'?Math.min(limit,10):limit);
     return pool.length?{mode,index:0,items:pool.map(q=>({id:q.id,order:shuffle(q.options.map((_,i)=>i)),answer:-1})),finished:false,started:Date.now(),ended:null}:null;
   }
   const hit=it=>it.answer===qm.get(it.id).correct;
   function record(s,it,points){const correct=hit(it);s.attempts.push({id:it.id,correct,day:dateKey()});if(correct){s.xp=Math.min(Number.MAX_SAFE_INTEGER,s.xp+points);s.errors=s.errors.filter(x=>x!==it.id);}else if(!s.errors.includes(it.id))s.errors.push(it.id);}
-  function answer(s,i){const q=s.quiz;if(!q||q.finished)return false;const it=q.items[q.index];if(!int(i,0,it.order.length-1))return false;const exam=q.mode==='exam'||q.mode==='hard';if(!exam&&it.answer!==-1)return false;it.answer=i;if(!exam)record(s,it,10);return true;}
-  function finish(s){const q=s.quiz;if(!q||q.finished)return false;const exam=q.mode==='exam'||q.mode==='hard';if(exam){q.items.forEach(it=>record(s,it,2));s.sim=Math.max(s.sim,q.items.filter(hit).length);}else{if(q.items.some(it=>it.answer<0))return false;for(const m of D){const a=q.items.filter(it=>qm.get(it.id).module===m.id);if(a.length&&a.length===m.q.length)s.best[m.id]=Math.max(s.best[m.id]||0,Math.round(a.filter(hit).length/a.length*100));}}q.finished=true;q.ended=Date.now();return true;}
+  function answer(s,i){const q=s.quiz;if(!q||q.finished)return false;const it=q.items[q.index];if(!int(i,0,it.order.length-1))return false;const exam=q.mode==='exam'||q.mode==='hard'||q.mode==='subject';if(!exam&&it.answer!==-1)return false;it.answer=i;if(!exam)record(s,it,10);return true;}
+  function finish(s){const q=s.quiz;if(!q||q.finished)return false;const exam=q.mode==='exam'||q.mode==='hard'||q.mode==='subject';if(exam){q.items.forEach(it=>record(s,it,2));s.sim=Math.max(s.sim,q.items.filter(hit).length);}else{if(q.items.some(it=>it.answer<0))return false;for(const m of D){const a=q.items.filter(it=>qm.get(it.id).module===m.id);if(a.length&&a.length===m.q.length)s.best[m.id]=Math.max(s.best[m.id]||0,Math.round(a.filter(hit).length/a.length*100));}}q.finished=true;q.ended=Date.now();return true;}
   function seconds(t,now=Date.now()){return t?Math.max(0,Math.min(t.mode==='pomodoro'?1500:86400,t.elapsed+(t.running?Math.floor((now-t.started)/1000):0))):0;}
   function stop(s,now=Date.now()){if(!s.timer)return false;const n=seconds(s.timer,now);if(n>0)s.sessions.push({group:s.timer.group,day:dateKey(new Date(now)),seconds:n});s.timer=null;return n>0;}
   function metrics(s,key=dateKey()){const core=topics.filter(t=>t.group!=='extra'),done=core.filter(t=>s.progress[t.id]>0).length,total=s.sessions.reduce((n,x)=>n+x.seconds,0),today=s.sessions.filter(x=>x.day===key).reduce((n,x)=>n+x.seconds,0),correct=s.attempts.filter(a=>a.correct).length;return {done,count:core.length,pct:Math.round(done/core.length*100),total,today,correct,accuracy:s.attempts.length?Math.round(correct/s.attempts.length*100):null};}
