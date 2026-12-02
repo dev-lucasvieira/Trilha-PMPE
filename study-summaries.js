@@ -73,7 +73,7 @@ export const studySummaries = [
       { label: "Lei nº 7.716/1989 — texto compilado", url: "https://www.planalto.gov.br/ccivil_03/leis/l7716compilado.htm" },
       { label: "Lei nº 9.605/1998 — crimes ambientais", url: "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm" },
       { label: "Lei nº 13.869/2019 — abuso de autoridade", url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm" },
-      { label: "Lei nº 6.783/1974 — texto atualizado na ALEPE", url: "https://legis.alepe.pe.gov.br/texto.aspx?id=1032&tipo=TEXTOATUALIZADO" }
+      { label: "Lei nº 6.783/1974 — texto atualizado na ALEPE", url: "https://www.pm.pe.gov.br/estatutos/" }
     ]
   }
 ];
