@@ -1,9 +1,19 @@
 import { D } from "./data.js";
 import { createCore } from "./core.js";
-import { references } from "./references.js";
-import { publicPDFs } from "./public-pdfs.js";
 import { createLocalLibrary } from "./local-library.js";
 import { cloudConfig } from "./cloud-config.js";
+import { studySummaries } from "./study-summaries.js";
+import { receivedMaterials } from "./received-materials.js";
+import { supplementalQuestions } from "./supplemental-quizzes.js";
+for (const bank of supplementalQuestions) {
+  const module = D.find(item => item.id === bank.module);
+  if (module) module.q.push(...bank.questions.map(question => [...question, false]));
+}
+const libraryItems = receivedMaterials.map(item => ({
+  ...item,
+  kind: item.questions ? "Mini simulado" : "Apostila complementar",
+  range: item.questions ? "Questões e gabarito: páginas 3–6" : "Material complementar"
+}));
 function mount(c,D,w,d){
   'use strict';
   const {groups,statuses,topics,questions,qm}=c,root=d.getElementById('app');
@@ -13,7 +23,7 @@ function mount(c,D,w,d){
   const libraryStorage=createLocalLibrary(w);let localPDFs=[],libraryFilter='all';
   const cacheKey=id=>'pmpe-account-'+id;
   const accountNotice=()=>cloudView.account?(cloudView.status==='synced'?'Sincronizado':cloudView.status==='saving'?'Salvando na nuvem':cloudView.status==='conflict'?'Conflito de sincronização':cloudView.status==='error'?'Falha de sincronização':'Conta conectada'):'Modo local';
-  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['dados','Meus dados'],['conta','Minha conta']];
+  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['dados','Meus dados'],['conta','Minha conta']];
   const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const rich=v=>esc(v).replace(/&lt;(\/?b)&gt;/g,'<$1>').replace(/&lt;br\s*\/?&gt;/g,'<br>');
   const clean=v=>String(v).replace(/^[^\p{L}\p{N}]+/u,'');
@@ -53,7 +63,7 @@ function mount(c,D,w,d){
   function dataPage(){return header('PREFERÊNCIAS','Meus dados','Gerencie preferências e backups do seu histórico.')+panel('Preferências','<div class="form-grid"><div><label for="goal">Meta diária (minutos)</label><input id="goal" type="number" min="5" max="720" step="1" value="'+s.goal+'"></div><div>'+select('theme',[['system','Sistema'],['light','Claro'],['dark','Escuro']],s.theme,'Tema')+'</div></div>')+panel('Backup do histórico','<p>Exporte progresso, respostas, erros, cronômetro e sessões. Importar substitui os dados locais.</p><div class="actions">'+btn('Exportar JSON','export','','primary')+'</div><div class="upload"><label for="backup">Importar backup JSON</label><input id="backup" type="file" accept=".json,application/json"></div>')+panel('Sobre o conteúdo','<p>Banco original preservado e acrescido de exercícios autorais de Geografia. Não há certificação de banca nem garantia de atualização legislativa. Confira o edital e as normas oficiais vigentes.</p>');}
 
   function library(){
-    const visible=references.filter(r=>libraryFilter==='all'||r.group===libraryFilter);
+    const visible=libraryItems.filter(r=>libraryFilter==='all'||r.group===libraryFilter);
     const controls=r=>{
       const local=localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf');
       return (local?btn('Baixar cópia local','local-pdf','data-id="'+r.id+'"','primary')+btn('Remover cópia local','local-remove','data-id="'+r.id+'"'):'')
@@ -109,7 +119,7 @@ function mount(c,D,w,d){
 
   function render(){
     route=w.location.hash.slice(1);if(!routes.some(r=>r[0]===route))route='dashboard';theme();
-    root.innerHTML='<aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">TP</span><span>Trilha PMPE<small>Preparação para soldado</small></span></a><nav aria-label="Navegação principal">'+routes.map(([id,n])=>'<a href="#'+id+'" '+(route===id?'aria-current="page"':'')+'><span class="nav-symbol" aria-hidden="true">'+({dashboard:'▦',edital:'▤',questoes:'◉',foco:'◷',biblioteca:'▱',dados:'⚙',conta:'○'}[id])+'</span>'+n+'</a>').join('')+'</nav><div class="sidebar-foot"><span class="status-dot"></span><span id="cloud-label">'+esc(accountNotice())+'</span></div></aside><main id="main" tabindex="-1"><div class="topline"><span>PMPE / Área de estudo</span><a href="#conta">'+(cloudView.account?'Minha conta':'Entrar')+'</a></div><div id="warning" role="alert" class="notice" '+(warning?'':'hidden')+'>'+esc(warning)+'</div><div id="notice" role="status" class="notice" '+(notice?'':'hidden')+'>'+esc(notice)+'</div>'+(accountBusy?'<section class="panel"><h1>Carregando seu histórico</h1><p>Conectando à sua conta.</p></section>':route==='dashboard'?dashboard():route==='edital'?syllabus():route==='questoes'?practice():route==='foco'?focus():route==='biblioteca'?library():route==='resumos'?summaryPage():route==='simulados'?subjectSimulations():route==='conta'?accountPage():dataPage())+'</main>';
+    root.innerHTML='<aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">TP</span><span>Trilha PMPE<small>Preparação para soldado</small></span></a><nav aria-label="Navegação principal">'+routes.map(([id,n])=>'<a href="#'+id+'" '+(route===id?'aria-current="page"':'')+'><span class="nav-symbol" aria-hidden="true">'+({dashboard:'▦',edital:'▤',questoes:'◉',foco:'◷',biblioteca:'▱',resumos:'▤',simulados:'◉',dados:'⚙',conta:'○'}[id])+'</span>'+n+'</a>').join('')+'</nav><div class="sidebar-foot"><span class="status-dot"></span><span id="cloud-label">'+esc(accountNotice())+'</span></div></aside><main id="main" tabindex="-1"><div class="topline"><span>PMPE / Área de estudo</span><a href="#conta">'+(cloudView.account?'Minha conta':'Entrar')+'</a></div><div id="warning" role="alert" class="notice" '+(warning?'':'hidden')+'>'+esc(warning)+'</div><div id="notice" role="status" class="notice" '+(notice?'':'hidden')+'>'+esc(notice)+'</div>'+(accountBusy?'<section class="panel"><h1>Carregando seu histórico</h1><p>Conectando à sua conta.</p></section>':route==='dashboard'?dashboard():route==='edital'?syllabus():route==='questoes'?practice():route==='foco'?focus():route==='biblioteca'?library():route==='resumos'?summaryPage():route==='simulados'?subjectSimulations():route==='conta'?accountPage():dataPage())+'</main>';
     if(s.timer)for(const id of ['timer-group','timer-mode']){const el=d.getElementById(id);if(el)el.disabled=true;}
   }
   function refresh(){const el=d.getElementById('topics');if(el)el.innerHTML=topicList();}
