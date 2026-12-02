@@ -43,7 +43,7 @@ export function createCore(D){
     let pool=questions.filter(q=>group==='all'||q.group===group||q.module===group);
     if(mode==='errors')pool=pool.filter(q=>errors.includes(q.id));
     if(mode==='exam'||mode==='hard')pool=groups.slice(0,6).flatMap(g=>{const p=shuffle(questions.filter(q=>q.group===g.id));return (mode==='hard'?[...p.filter(q=>q.advanced),...p.filter(q=>!q.advanced)]:p).slice(0,10);});
-    else pool=shuffle(pool).slice(0,limit);
+    else pool=shuffle(pool).slice(0,mode==='subject'?Math.min(limit,10):limit);
     return pool.length?{mode,index:0,items:pool.map(q=>({id:q.id,order:shuffle(q.options.map((_,i)=>i)),answer:-1})),finished:false,started:Date.now(),ended:null}:null;
   }
   const hit=it=>it.answer===qm.get(it.id).correct;
