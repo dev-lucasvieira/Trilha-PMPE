@@ -49,3 +49,11 @@ A trilha e os resumos são apoio ao estudo, não uma reprodução certificada do
 Confira sempre o edital, suas retificações, comunicados e legislação consolidada diretamente nos canais oficiais, em especial no [Instituto AOCP](https://www.institutoaocp.org.br/) e na [Polícia Militar de Pernambuco](https://www.pm.pe.gov.br/estatutos/).
 
 O projeto é independente e não possui vínculo institucional com a PMPE, o Governo de Pernambuco ou o Instituto AOCP.
+
+## Licença e segurança
+
+O código original do software é disponibilizado sob a licença MIT (LICENSE), sujeito aos direitos dos respectivos autores. A licença não concede direitos sobre PDFs, questões, marcas, símbolos ou outros conteúdos de terceiros; estes permanecem sujeitos às respectivas licenças e autorizações. Consulte SECURITY.md para reportar vulnerabilidades.
+
+### Auditoria de configuração
+
+A migration 20261201_study.sql habilita RLS em study_states, usa user_id como chave primária (já indexada), restringe leitura, inserção e atualização a auth.uid() e utiliza RPC SECURITY INVOKER com validação de identidade. O bucket study-pdfs é privado, com políticas de leitura, inserção, atualização e exclusão limitadas à pasta do usuário. A configuração de build rejeita chaves que não começam com sb_publishable_. Esta revisão é estática; confirme as políticas efetivas e o isolamento entre duas contas de teste no projeto Supabase antes de considerar a auditoria de produção concluída. A CSP permite estilos inline necessários ao cronômetro e às barras de progresso e frames blob necessários ao leitor de PDF.

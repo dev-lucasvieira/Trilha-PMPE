@@ -33,7 +33,7 @@ try {
   await page.goto('http://127.0.0.1:4173/#questoes');await page.getByRole('button',{name:'Começar prática'}).click();await page.locator('.option').first().click();await page.locator('.feedback').waitFor();await page.reload();await page.locator('.feedback').waitFor();
   await page.goto('http://127.0.0.1:4173/#foco');await page.getByRole('button',{name:'Iniciar missão',exact:true}).click();await page.waitForTimeout(1200);await page.reload();await page.getByRole('button',{name:'Concluir sessão'}).click();assert.ok(await page.locator('.recommend').count()>0);
   await page.goto('http://127.0.0.1:4173/#dados');const download=page.waitForEvent('download');await page.getByRole('button',{name:'Exportar JSON'}).click();assert.ok((await download).suggestedFilename().endsWith('.json'));
-  assert.deepEqual(errors,[]);await page.close();
+  assert.deepEqual(errors,[]);assert.ok(await page.locator('.institutional-footer').innerText().then(x=>x.includes('sem vínculo oficial')));const missing=await page.goto('http://127.0.0.1:4173/endereco-inexistente');assert.equal(missing.status(),404);await page.getByRole('heading',{name:'Página não encontrada'}).waitFor();await page.close();
  }
  console.log('Navegação, persistência e overflow: 360, 390, 960 e 1366 px.');
 }finally{if(browser)await browser.close();server.kill();}
