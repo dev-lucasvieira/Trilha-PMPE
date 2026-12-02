@@ -8,7 +8,8 @@
     "build": "npm run check && npm test && node scripts/build.js",
     "dev": "npm run build && node scripts/serve.js",
     "test:browser": "node tests/browser.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "build:production": "npm run check && npm test && node scripts/build.js --production"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.2"

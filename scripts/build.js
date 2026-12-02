@@ -15,7 +15,11 @@ for(const {id} of references){
  await copyFile(filename,'dist/materiais/'+id+'.pdf');publicPDFs.push(id);
 }
 await writeFile('dist/public-pdfs.js','export const publicPDFs = '+JSON.stringify(publicPDFs)+';\n');
-const url=process.env.SUPABASE_URL||'',key=process.env.SUPABASE_PUBLISHABLE_KEY||'';
+// Public client credentials only. RLS controls access; never use a service-role key.
+const production=process.argv.includes('--production')||process.env.VERCEL_ENV==='production';
+const envUrl=process.env.SUPABASE_URL||'',envKey=process.env.SUPABASE_PUBLISHABLE_KEY||'';
+const fallback=production&&!envUrl&&!envKey;
+const url=fallback?"https://ggnhrhrkcpztwoubpbmx.supabase.co":envUrl,key=fallback?"sb_publishable_8MN2scR4zsJn0sP9Zq847w_mYsedsL6":envKey;
 if(Boolean(url)!==Boolean(key))throw Error('Configure SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY juntos.');
 if(url&&(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url)||!key.startsWith('sb_publishable_')))throw Error('Use a URL HTTPS do Supabase e somente a chave pública sb_publishable_.');
 await writeFile('dist/cloud-config.js','export const cloudConfig = '+JSON.stringify({url,key})+';\n');
