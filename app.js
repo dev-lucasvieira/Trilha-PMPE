@@ -31,7 +31,8 @@ function mount(c,D,w,d){
   const {groups,statuses,topics,questions,qm}=c,root=d.getElementById('app');
   let storage;try{storage=w.localStorage;}catch{storage=null;}
   const loaded=c.read(storage);let s=loaded.state,warning=loaded.warning,notice='',f={group:'all',status:'all',search:''},p={group:'all',limit:10},route='dashboard';
-  let cloud=null,cloudView={account:null,status:cloudConfig.url?'connecting':'unconfigured',message:'',ready:false,conflict:false},fileIds=[],authMode='login',authBusy=false,accountBusy=false,accountEpoch=0,guestState=null,activeUserId=null;\n  let pdfPreview={id:null,url:'',page:3,loading:false,error:''};
+  let cloud=null,cloudView={account:null,status:cloudConfig.url?'connecting':'unconfigured',message:'',ready:false,conflict:false},fileIds=[],authMode='login',authBusy=false,accountBusy=false,accountEpoch=0,guestState=null,activeUserId=null;
+  let pdfPreview={id:null,url:'',page:3,loading:false,error:''};
   const libraryStorage=createLocalLibrary(w);let localPDFs=[],libraryFilter='all';
   const cacheKey=id=>'pmpe-account-'+id;
   const accountNotice=()=>cloudView.account?(cloudView.status==='synced'?'Sincronizado':cloudView.status==='saving'?'Salvando na nuvem':cloudView.status==='conflict'?'Conflito de sincronização':cloudView.status==='error'?'Falha de sincronização':'Conta conectada'):'Modo local';
