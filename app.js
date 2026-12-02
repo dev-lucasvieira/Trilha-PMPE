@@ -7,6 +7,7 @@ import { publicPDFs } from "./public-pdfs.js";
 import { studySummaries } from "./study-summaries.js";
 import { receivedMaterials } from "./received-materials.js";
 import { supplementalQuestions } from "./supplemental-quizzes.js";
+import { pdfAnswerKeys } from "./pdf-simulado-keys.js";
 for (const bank of supplementalQuestions) {
   const module = D.find(item => item.id === bank.module);
   if (module) module.q.push(...bank.questions.map(question => [...question, false]));
@@ -30,11 +31,11 @@ function mount(c,D,w,d){
   const {groups,statuses,topics,questions,qm}=c,root=d.getElementById('app');
   let storage;try{storage=w.localStorage;}catch{storage=null;}
   const loaded=c.read(storage);let s=loaded.state,warning=loaded.warning,notice='',f={group:'all',status:'all',search:''},p={group:'all',limit:10},route='dashboard';
-  let cloud=null,cloudView={account:null,status:cloudConfig.url?'connecting':'unconfigured',message:'',ready:false,conflict:false},fileIds=[],authMode='login',authBusy=false,accountBusy=false,accountEpoch=0,guestState=null,activeUserId=null;
+  let cloud=null,cloudView={account:null,status:cloudConfig.url?'connecting':'unconfigured',message:'',ready:false,conflict:false},fileIds=[],authMode='login',authBusy=false,accountBusy=false,accountEpoch=0,guestState=null,activeUserId=null;\n  let pdfPreview={id:null,url:'',page:3,loading:false,error:''};
   const libraryStorage=createLocalLibrary(w);let localPDFs=[],libraryFilter='all';
   const cacheKey=id=>'pmpe-account-'+id;
   const accountNotice=()=>cloudView.account?(cloudView.status==='synced'?'Sincronizado':cloudView.status==='saving'?'Salvando na nuvem':cloudView.status==='conflict'?'Conflito de sincronização':cloudView.status==='error'?'Falha de sincronização':'Conta conectada'):'Modo local';
-  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['dados','Meus dados'],['conta','Minha conta']];
+  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['pdf-quiz','Responder PDF'],['dados','Meus dados'],['conta','Minha conta']];
   const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const rich=v=>esc(v).replace(/&lt;(\/?b)&gt;/g,'<$1>').replace(/&lt;br\s*\/?&gt;/g,'<br>');
   const clean=v=>String(v).replace(/^[^\p{L}\p{N}]+/u,'');
