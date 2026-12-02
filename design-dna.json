@@ -1,0 +1,437 @@
+{
+  "meta": {
+    "name": "Trilha PMPE",
+    "description": "Centro de preparação institucional, leitura prolongada e precisão operacional",
+    "source_references": [
+      "https://github.com/zanwei/design-dna",
+      "Descrição de direção de arte do usuário",
+      "Identidade existente no commit 40145d51cafbfe5c0ab9cc186958885c7e9958b5"
+    ],
+    "created_at": "2026-12-02"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "complementary",
+      "primary": {
+        "hex": "#070D17",
+        "role": "estrutura"
+      },
+      "secondary": {
+        "hex": "#121E33",
+        "role": "superfície elevada"
+      },
+      "accent": {
+        "hex": "#D4AF37",
+        "role": "ação principal e domínio"
+      },
+      "neutral": {
+        "scale": [
+          "#F8FAFC",
+          "#E2E8F0",
+          "#94A3B8",
+          "#475569",
+          "#263854",
+          "#121E33",
+          "#0D1626",
+          "#070D17"
+        ],
+        "usage": "Texto claro sobre azul-noite; inversão no tema claro"
+      },
+      "semantic": {
+        "success": "#34D399",
+        "warning": "#D4AF37",
+        "error": "#FB7185",
+        "info": "#93C5FD"
+      },
+      "surface": {
+        "background": "#070D17",
+        "card": "#0D1626",
+        "elevated": "#121E33"
+      },
+      "contrast_strategy": "WCAG AA para texto; dourado escuro no tema claro",
+      "themes": {
+        "dark": {
+          "bg": "#070D17",
+          "surface": "#0D1626",
+          "raised": "#121E33",
+          "text": "#F8FAFC",
+          "muted": "#94A3B8",
+          "border": "#263854",
+          "accent": "#D4AF37",
+          "link": "#E5C35D",
+          "good": "#34D399",
+          "bad": "#FB7185",
+          "info": "#93C5FD",
+          "soft": "#16243B",
+          "track": "#1A273D",
+          "goldSoft": "#302817"
+        },
+        "light": {
+          "bg": "#E2E8F0",
+          "surface": "#F8FAFC",
+          "raised": "#EEF2F7",
+          "text": "#0B1526",
+          "muted": "#475569",
+          "border": "#CBD5E1",
+          "accent": "#D4AF37",
+          "link": "#795810",
+          "good": "#065F46",
+          "bad": "#B91C1C",
+          "info": "#1D4ED8",
+          "soft": "#DBE4EF",
+          "track": "#CBD5E1",
+          "goldSoft": "#EEE2C0"
+        }
+      }
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "36px",
+          "weight": 800,
+          "line_height": 1.12,
+          "tracking": "-.03em"
+        },
+        "heading_1": {
+          "size": "26px",
+          "weight": 750,
+          "line_height": 1.2,
+          "tracking": "-.02em"
+        },
+        "heading_2": {
+          "size": "18px",
+          "weight": 700,
+          "line_height": 1.35,
+          "tracking": "-.01em"
+        },
+        "heading_3": {
+          "size": "16px",
+          "weight": 650,
+          "line_height": 1.4,
+          "tracking": "0"
+        },
+        "body": {
+          "size": "15px",
+          "weight": 400,
+          "line_height": 1.65,
+          "tracking": "0"
+        },
+        "body_small": {
+          "size": "13px",
+          "weight": 400,
+          "line_height": 1.5,
+          "tracking": "0"
+        },
+        "caption": {
+          "size": "12px",
+          "weight": 500,
+          "line_height": 1.5,
+          "tracking": "0"
+        },
+        "overline": {
+          "size": "11px",
+          "weight": 700,
+          "line_height": 1.4,
+          "tracking": ".12em"
+        }
+      },
+      "font_families": {
+        "heading": "system-ui, sans-serif",
+        "body": "system-ui, sans-serif",
+        "mono": "ui-monospace, Consolas, monospace"
+      },
+      "font_style_notes": "Sans de sistema; mono apenas para dados"
+    },
+    "spacing": {
+      "base_unit": 4,
+      "scale": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        40,
+        48
+      ],
+      "content_density": "comfortable",
+      "section_rhythm": "24px entre seções, 16px internos"
+    },
+    "layout": {
+      "grid_system": "CSS grid flexível",
+      "max_content_width": "1260px",
+      "columns": "4 métricas desktop, 2 mobile",
+      "gutter": "16–24px",
+      "breakpoints": [
+        390,
+        650,
+        1024,
+        1366
+      ],
+      "alignment_tendency": "strict grid"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "4px",
+        "medium": "6px",
+        "large": "8px",
+        "pill": "4px"
+      },
+      "border_usage": "1px, acento 3px",
+      "divider_style": "1px sólido"
+    },
+    "elevation": {
+      "shadow_style": "none",
+      "levels": {
+        "low": "none",
+        "medium": "none",
+        "high": "none"
+      },
+      "depth_cues": "contraste de superfície"
+    },
+    "iconography": {
+      "style": "contorno",
+      "stroke_weight": 1.7,
+      "size_scale": [
+        16,
+        20,
+        24
+      ],
+      "preferred_set": "SVG existente"
+    },
+    "motion": {
+      "easing": "ease-out",
+      "duration_scale": {
+        "micro": "120ms",
+        "normal": "180ms",
+        "macro": "240ms"
+      },
+      "entrance_pattern": "sem animação de entrada",
+      "exit_pattern": "imediata",
+      "philosophy": "minimal functional"
+    },
+    "components": {
+      "button_style": "dourado primário, secundário aço",
+      "input_style": "borda seca, foco visível",
+      "card_style": "superfícies opacas e cantos 8px",
+      "navigation_pattern": "cinco destinos, lateral desktop e inferior mobile",
+      "modal_style": "cabeçalho institucional, leitura 15px",
+      "list_style": "linhas com divisores",
+      "component_notes": "Uma ação principal por contexto; estados semânticos explícitos"
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": [
+        "sério",
+        "preciso",
+        "concentrado"
+      ],
+      "visual_metaphor": "centro de preparação",
+      "era_influence": "instrumentação contemporânea",
+      "genre": "editorial técnico",
+      "personality_traits": [
+        "disciplinado",
+        "objetivo"
+      ],
+      "adjectives": [
+        "sóbrio",
+        "institucional"
+      ]
+    },
+    "visual_language": {
+      "complexity": "moderate",
+      "ornamentation": "subtle accents",
+      "whitespace_usage": "ritmo regular",
+      "visual_weight_distribution": "ênfase em tarefa e dados",
+      "focal_strategy": "single hero element",
+      "contrast_level": "high",
+      "texture_usage": "grade estática apenas em cabeçalhos"
+    },
+    "composition": {
+      "hierarchy_method": "typographic hierarchy",
+      "balance_type": "asymmetric",
+      "flow_direction": "vertical",
+      "grouping_strategy": "por tarefa",
+      "negative_space_role": "separar decisões"
+    },
+    "imagery": {
+      "photo_treatment": "sem fotos",
+      "illustration_style": "brasão existente",
+      "graphic_elements": "SVG e barras",
+      "pattern_usage": "grade discreta",
+      "image_shape": "original"
+    },
+    "interaction_feel": {
+      "feedback_style": "borda e texto semântico",
+      "hover_behavior": "mudança de borda",
+      "transition_personality": "snappy",
+      "loading_style": "estado existente",
+      "microinteraction_density": "low"
+    },
+    "brand_voice_in_ui": {
+      "tone": "objetivo",
+      "formality": "profissional",
+      "cta_style": "direct imperative",
+      "empty_state_approach": "orientar próxima ação",
+      "error_tone": "claro e factual"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "subtle-accent",
+      "performance_tier": "lightweight",
+      "fallback_strategy": "superfície estática e movimento reduzido",
+      "primary_technology": "CSS only"
+    },
+    "background_effects": {
+      "type": "static-grid",
+      "description": "grade institucional estática",
+      "technology": "CSS",
+      "params": {
+        "color_palette": [
+          "#D4AF37",
+          "#0D1626"
+        ],
+        "speed": 0,
+        "density": "32px",
+        "opacity": 0.06,
+        "blend_mode": "normal"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": 0,
+        "depth_range": 0,
+        "speed_curve": "none"
+      },
+      "scroll_triggered_animations": {
+        "enabled": false,
+        "trigger_points": [],
+        "animation_type": "none",
+        "scrub_behavior": "none"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "não utilizado"
+      }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "texto estático",
+      "technology": "CSS",
+      "params": {
+        "split_strategy": "none",
+        "animation_per_unit": "none",
+        "stagger": 0,
+        "effect_style": "none"
+      }
+    },
+    "image_effects": {
+      "type": "none",
+      "description": "brasão original estático",
+      "technology": "CSS",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "none"
+      }
+    },
+    "composite_notes": "Sem efeitos pesados; respeitar prefers-reduced-motion.",
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "não utilizado",
+      "technology": "none",
+      "params": {
+        "count": "none",
+        "shape": "none",
+        "size_range": "none",
+        "movement_pattern": "none",
+        "color_behavior": "none",
+        "interaction": "none",
+        "spawn_area": "none"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "não utilizado",
+      "technology": "none",
+      "params": {
+        "renderer": "none",
+        "lighting": "none",
+        "camera": "none",
+        "materials": "none",
+        "geometry": "none",
+        "post_processing": "none",
+        "interaction_model": "none"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "não utilizado",
+      "technology": "none",
+      "params": {
+        "uniforms": "none",
+        "vertex_manipulation": "none",
+        "fragment_output": "none",
+        "noise_type": "none",
+        "distortion": "none"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "não utilizado",
+      "technology": "none",
+      "params": {
+        "shape": "none",
+        "size": "none",
+        "blend_mode": "none",
+        "trail": "none",
+        "interaction_zone": "none"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "não utilizado",
+      "technology": "none",
+      "params": {
+        "draw_method": "none",
+        "animation_loop": "none",
+        "color_scheme": "none",
+        "responsiveness": "none",
+        "interaction": "none"
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "none",
+      "description": "não utilizado",
+      "technology": "none",
+      "params": {
+        "animation_method": "none",
+        "path_morphing": "none",
+        "stroke_animation": "none",
+        "filter_effects": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "none",
+      "params": {
+        "blur_radius": 0,
+        "transparency": 0,
+        "border_treatment": "none",
+        "shadow_type": "none",
+        "light_source_angle": 0
+      }
+    }
+  }
+}
