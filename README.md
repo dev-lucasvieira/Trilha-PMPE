@@ -1,23 +1,47 @@
 # Trilha PMPE
 
-Aplicação estática de preparação para o concurso. Módulos ES, armazenamento local e Supabase opcional, com SDK empacotado localmente.
+Plataforma independente de apoio à preparação para o concurso de Soldado da Polícia Militar de Pernambuco. O projeto usa módulos ES, banco local, Supabase opcional e interface responsiva.
 
-- `npm run dev`: servidor em http://127.0.0.1:4173
-- `npm run build`: validação sintática, testes unitários e geração de `dist/`
-- `npm test`: regras de progresso, persistência, migração, questões e cronômetro
-- `npm install` e `npx playwright install chromium`, depois `npm run test:browser`: navegação, persistência e overflow em 390 e 1366 px.
+## Executar
 
-O banco anterior foi preservado; Geografia inclui exercícios autorais. Não é reprodução certificada de prova oficial. Verifique o edital e a legislação atual. A cobertura representa os tópicos cadastrados, não a totalidade do edital. XP, melhores resultados e erros antigos são migrados; não havia histórico de tentativas e tempo. Backups JSON v2 são portáveis. O cronômetro usa tempo de parede; sessões são atribuídas ao dia de encerramento. Histórico local, sem sincronização na nuvem.
+- `npm install`
+- `npm run dev`: inicia a aplicação local em `http://127.0.0.1:4173`
+- `npm run build`: verifica sintaxe, executa testes e gera `dist/`
+- `npm test`: executa os testes unitários
+- `npm run lint`: executa o ESLint
+- `npx playwright install chromium` e `npm run test:browser`: testes de navegação em 390 e 1366 px
 
-## Conta e Supabase
+## Áreas do site
 
-1. Crie um projeto dedicado no Supabase e execute `supabase/migrations/20261201_study.sql` pelo SQL Editor ou CLI.
-2. Em Authentication, habilite e-mail/senha, mantenha confirmação de e-mail e configure Site URL e Redirect URLs para `https://trilha-pmpe.vercel.app` (e localhost para desenvolvimento).
-3. Na Vercel, defina `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` (somente `sb_publishable_`, nunca service role/secret). O build insere apenas a chave pública no cliente.
-4. Instale dependências com `npm install`; execute `npm run build`, `npm run lint`, `npx playwright install chromium` e `npm run test:browser`.
+- **Visão geral:** progresso, tempo de estudo, acertos, erros e metas.
+- **Trilha de estudo:** tópicos e acompanhamento por disciplina.
+- **Questões:** prática, simulado completo e caderno de erros.
+- **Simulados:** tentativas separadas por cada uma das seis matérias principais e um simulado geral.
+- **Resumos:** revisões autorais, com links para legislação e fontes de referência.
+- **Biblioteca:** catálogo dos oito materiais únicos recebidos nesta etapa (um dos nove uploads era duplicado), com cópias no IndexedDB do navegador ou em armazenamento privado por conta.
+- **Cronômetro e dados:** sessões, preferências, exportação e importação de backup.
 
-Sem configuração, continua funcionando em modo local. O histórico por conta usa uma linha JSONB versionada por usuário, com RLS e sincronização otimista, sem sobrescrever silenciosamente mudanças de outro dispositivo. Antes de entrar, exporte o histórico antigo para migrar manualmente por importação. A biblioteca cataloga nove referências únicas (dez arquivos recebidos; uma duplicata). Os PDFs integrais não são republicados: cada aluno associa uma cópia autorizada ao bucket privado, com acesso restrito à própria conta. Não há revisão jurídica integral do material. A autenticação e as políticas ainda precisam de teste no projeto Supabase real.
+As questões extras deste upgrade são autorais e foram escritas a partir dos temas dos materiais recebidos; não reproduzem integralmente as questões comerciais dos PDFs. Os nove uploads incluíram dois arquivos de Informática 13 com SHA-256 idêntico, por isso o catálogo mantém uma única entrada.
 
-## Biblioteca sem login
+## Materiais PDF e direitos de distribuição
 
-Materiais públicos autorizados: copie os PDFs para `public/materiais/<id>.pdf` usando os IDs de `references.js`. O build valida os arquivos e gera o catálogo de downloads automaticamente. A biblioteca também permite associar e baixar cópias locais via IndexedDB sem autenticação. Confirme o direito de redistribuição dos materiais de terceiros antes de publicá-los.
+Os PDFs de terceiros não são versionados nem publicados no repositório automaticamente. Cada estudante pode anexar a própria cópia na Biblioteca. Sem login, o arquivo fica no armazenamento local do navegador (IndexedDB). Com Supabase configurado e conta autenticada, também é enviado para o bucket privado `study-pdfs`, dentro da pasta exclusiva do usuário. Isso evita publicar material protegido sem autorização expressa de redistribuição.
+
+Para disponibilizar um PDF publicamente, o mantenedor deve confirmar os direitos de distribuição e adicioná-lo intencionalmente em `public/materiais/<id>.pdf`; o processo de build valida e copia apenas os arquivos autorizados.
+
+## Conta, cache e sincronização
+
+1. Crie um projeto Supabase dedicado e execute `supabase/migrations/20261201_study.sql`.
+2. Habilite autenticação por e-mail e senha e configure Site URL / Redirect URLs para o domínio da aplicação e localhost.
+3. Na Vercel, defina `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` (somente a chave pública `sb_publishable_`, nunca service role/secret).
+4. Faça `npm run build` e publique a pasta `dist/`.
+
+O progresso de cada usuário tem uma cópia local isolada por ID de conta e sincronização via Supabase com controle de revisão para evitar sobrescrever alterações de outro dispositivo. O cache local de cada conta é mantido ao sair, para que o usuário possa voltar a revisar seu histórico ao entrar novamente. Faça backups JSON antes de operações de importação ou recuperação de conflito.
+
+## Conteúdo e atualização
+
+A trilha e os resumos são apoio ao estudo, não uma reprodução certificada do edital nem orientação jurídica. A apostila complementar recebida contém referências desatualizadas, entre elas a Lei nº 4.898/1965 (revogada pela Lei nº 13.869/2019) e o Estatuto dos Policiais Militares de Goiás; o site apresenta aviso para conferir a legislação vigente e utilizar o Estatuto de Pernambuco (Lei nº 6.783/1974).
+
+Confira sempre o edital, suas retificações, comunicados e legislação consolidada diretamente nos canais oficiais, em especial no [Instituto AOCP](https://www.institutoaocp.org.br/) e na [Polícia Militar de Pernambuco](https://www.pm.pe.gov.br/estatutos/).
+
+O projeto é independente e não possui vínculo institucional com a PMPE, o Governo de Pernambuco ou o Instituto AOCP.
