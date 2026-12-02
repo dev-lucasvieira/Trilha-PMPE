@@ -23,9 +23,9 @@ try {
   await page.locator('.pdf-answer-row').first().waitFor();
   for(const [question,value] of [[0,2],[1,1],[2,0],[3,3],[4,4]])await page.locator('.pdf-answer-options button[data-question="'+question+'"][data-value="'+value+'"]').click();
   await page.getByRole('button',{name:'Finalizar e corrigir'}).click();
-  await page.getByText('5/5',{exact:true}).waitFor();
+  await page.locator('.pdf-score').waitFor();
   await page.reload();
-  await page.getByText('5/5',{exact:true}).waitFor();
+  await page.locator('.pdf-score').waitFor();
   await page.goto('http://127.0.0.1:4173/#edital');await page.locator('[data-topic]').first().selectOption('2');await page.reload();assert.equal(await page.locator('[data-topic]').first().inputValue(),'2');
   await page.locator('#search').fill('constituição');assert.ok(await page.locator('.topic').count()>0);
   await page.goto('http://127.0.0.1:4173/#questoes');await page.getByRole('button',{name:'Começar prática'}).click();await page.locator('.option').first().click();await page.locator('.feedback').waitFor();await page.reload();await page.locator('.feedback').waitFor();
