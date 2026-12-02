@@ -1,7 +1,7 @@
 import { mkdir,copyFile,writeFile,readFile,rm } from 'node:fs/promises';
 import { build } from 'esbuild';
 import { references } from '../references.js';
-const files=['index.html','app.js','core.js','data.js','styles.css','favicon.svg','cloud.js','references.js','local-library.js','study-summaries.js','received-materials.js','supplemental-quizzes.js'];
+const files=['index.html','app.js','core.js','data.js','styles.css','favicon.svg','cloud.js','references.js','local-library.js','trilha-mark.svg','study-summaries.js','received-materials.js','supplemental-quizzes.js'];
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist/vendor',{recursive:true});
 await mkdir('dist/materiais',{recursive:true});
