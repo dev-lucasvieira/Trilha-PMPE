@@ -2,6 +2,8 @@ import { D } from "./data.js";
 import { createCore } from "./core.js";
 import { createLocalLibrary } from "./local-library.js";
 import { cloudConfig } from "./cloud-config.js";
+import { references } from "./references.js";
+import { publicPDFs } from "./public-pdfs.js";
 import { studySummaries } from "./study-summaries.js";
 import { receivedMaterials } from "./received-materials.js";
 import { supplementalQuestions } from "./supplemental-quizzes.js";
@@ -9,11 +11,20 @@ for (const bank of supplementalQuestions) {
   const module = D.find(item => item.id === bank.module);
   if (module) module.q.push(...bank.questions.map(question => [...question, false]));
 }
-const libraryItems = receivedMaterials.map(item => ({
+const previousLibraryItems = references.map(item => ({
   ...item,
-  kind: item.questions ? "Mini simulado" : "Apostila complementar",
-  range: item.questions ? "Questões e gabarito: páginas 3–6" : "Material complementar"
+  title: item.title + " · catálogo anterior",
+  questions: item.kind === "Mini simulado" ? 5 : 0,
+  filename: item.files?.join(", ") || ""
 }));
+const libraryItems = [
+  ...previousLibraryItems,
+  ...receivedMaterials.map(item => ({
+    ...item,
+    kind: item.questions ? "Mini simulado" : "Apostila complementar",
+    range: item.questions ? "Questões e gabarito: páginas 3–6" : "Material complementar"
+  }))
+];
 function mount(c,D,w,d){
   'use strict';
   const {groups,statuses,topics,questions,qm}=c,root=d.getElementById('app');
@@ -65,13 +76,14 @@ function mount(c,D,w,d){
   function library(){
     const visible=libraryItems.filter(r=>libraryFilter==='all'||r.group===libraryFilter);
     const controls=r=>{
+      if(publicPDFs.includes(r.id))return '<a class="primary" href="materiais/'+r.id+'.pdf" download="'+r.id+'.pdf">Baixar PDF</a><a class="upload-label" href="materiais/'+r.id+'.pdf" target="_blank" rel="noopener noreferrer">Ler PDF</a>';
       const local=localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf');
       return (local?btn('Baixar cópia local','local-pdf','data-id="'+r.id+'"','primary')+btn('Remover cópia local','local-remove','data-id="'+r.id+'"'):'')
         +(remote?btn('Abrir cópia privada','pdf-open','data-id="'+r.id+'"','primary'):'')
         +'<label class="upload-label" for="pdf-'+r.id+'">'+(local||remote?'Trocar PDF':'Anexar PDF')+'</label><input class="sr-only" id="pdf-'+r.id+'" data-pdf="'+r.id+'" type="file" accept="application/pdf,.pdf">'
         +'<small class="pdf-status">'+(remote?'Cópia privada vinculada à sua conta.':local?'Salvo neste navegador.':cloudView.account?'Anexe sua cópia para guardar na conta.':'Anexe uma cópia para guardar neste navegador; entre para sincronizar na conta.')+'</small>';
     };
-    return header('MATERIAIS','Biblioteca','Materiais enviados e organizados por disciplina. Anexe uma cópia para acessar dentro do site.')+'<div class="library-note"><strong>Biblioteca pessoal</strong><p>Os arquivos não são publicados no repositório. Sem login, ficam no navegador atual; com Supabase configurado, uma cópia pode ser guardada no espaço privado da sua conta e acessada em outros dispositivos. Cada usuário precisa anexar uma cópia própria.</p></div><div class="library-filter">'+select('library-filter',[['all','Todas as disciplinas'],...groups.filter(g=>libraryItems.some(r=>r.group===g.id)).map(g=>[g.id,g.name])],libraryFilter,'Filtrar por matéria')+'</div><div class="library-grid">'+visible.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range)+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+controls(r)+'</div></article>').join('')+'</div>';
+    return header('MATERIAIS','Biblioteca','Materiais enviados e catálogo anterior, organizados por disciplina.')+'<div class="library-note"><strong>Biblioteca pessoal</strong><p>Os PDFs que não estão publicados ficam no navegador atual ou, com Supabase configurado, no espaço privado da conta. Cada usuário pode anexar sua própria cópia. Arquivos públicos só aparecem quando foram incluídos com autorização em public/materiais.</p></div><div class="library-filter">'+select('library-filter',[['all','Todas as disciplinas'],...groups.filter(g=>libraryItems.some(r=>r.group===g.id)).map(g=>[g.id,g.name])],libraryFilter,'Filtrar por matéria')+'</div><div class="library-grid">'+visible.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range)+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+controls(r)+'</div></article>').join('')+'</div>';
   }
   function summaryPage(){
     return header('MATERIAL DE REVISÃO','Resumos','Conteúdo organizado por disciplina, com pontos de atenção e links para fontes de referência.')
