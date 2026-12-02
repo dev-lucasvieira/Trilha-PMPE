@@ -80,7 +80,8 @@ function mount(c,D,w,d){
   function subjectSimulations(){
     return header('TREINO DIRECIONADO','Simulados por matéria','Escolha uma disciplina para iniciar uma tentativa sem mostrar o gabarito antes da finalização.')
       +'<div class="subject-grid">'+groups.slice(0,6).map(group=>{const count=questions.filter(question=>question.group===group.id).length;return '<section class="panel subject-card"><p class="eyebrow">SIMULADO POR DISCIPLINA</p><h2>'+esc(group.name)+'</h2><p>'+count+' questões disponíveis no banco atual.</p><div class="subject-meta"><span>Respostas liberadas ao finalizar</span><span>Registro no seu histórico</span></div>'+btn('Iniciar simulado','subject-sim','data-group="'+group.id+'"','primary')+'</section>';}).join('')+'</div>'
-      +panel('Simulado completo','<p>Faça uma tentativa geral com questões das matérias principais, no formato de prova de treino.</p>'+btn('Iniciar simulado completo','start','data-mode="exam"','primary'));
+      +panel('Estrutura da prova de Soldado','<p>O Edital nº 001/2026 prevê 60 questões objetivas: 10 para cada uma das seis disciplinas, além de redação valendo 40 pontos. Confira o edital e suas retificações no portal oficial.</p><a href="https://www.institutoaocp.org.br/concursos/status/inscricoes-abertas" target="_blank" rel="noopener noreferrer">Consultar o Instituto AOCP</a>')
+      +panel('Simulado completo','<p>Faça uma tentativa geral com 60 questões: dez de cada matéria principal. O gabarito aparece ao finalizar.</p>'+btn('Iniciar simulado completo','start','data-mode="exam"','primary'));
   }
 
   function accountPage(){
