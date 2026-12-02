@@ -9,7 +9,7 @@ try {
  for(const viewport of [{width:390,height:844},{width:1366,height:768}]){
   const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto('http://127.0.0.1:4173');
-  for(const [hash,title] of [['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['dados','Meus dados'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['conta','Minha conta']]){await page.evaluate(h=>window.location.hash=h,hash);await page.getByRole('heading',{name:title,exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),hash+' overflow');}
+  for(const [hash,title] of [['dashboard','Seu caminho até a aprovação começa aqui.'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['dados','Meus dados'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['conta','Minha conta']]){await page.evaluate(h=>window.location.hash=h,hash);await page.getByRole('heading',{name:title,exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),hash+' overflow');}
   await page.goto('http://127.0.0.1:4173/#biblioteca');assert.equal(await page.locator('.resource').count(),17);
   assert.equal(await page.getByText('Conectar conta para salvar PDF').count(),0);
   await page.locator('#library-filter').selectOption('in');assert.equal(await page.locator('.resource').count(),4);
