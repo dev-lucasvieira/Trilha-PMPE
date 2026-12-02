@@ -194,3 +194,38 @@ progress::-webkit-progress-value{background:linear-gradient(90deg,var(--accent),
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Folha de respostas vinculada ao PDF pessoal do estudante. */
+.pdf-study-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;align-items:start}
+.pdf-viewer-panel,.pdf-answer-panel{margin:0!important;min-width:0}
+.pdf-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pdf-viewer-head strong,.pdf-viewer-head small{display:block}
+.pdf-viewer-head small{margin-top:3px}
+.pdf-study-frame{display:block;width:100%;height:min(76vh,900px);min-height:600px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.pdf-missing{display:grid;gap:12px;align-content:center;min-height:280px;text-align:center}
+.pdf-answer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.pdf-answer-heading h2{margin:0}
+.pdf-count{display:inline-grid;place-items:center;min-width:48px;min-height:38px;border-radius:10px;background:var(--soft);color:var(--accent);font-weight:850}
+.pdf-answer-row{display:grid;grid-template-columns:1fr;gap:9px;padding:14px 0;border-top:1px solid var(--border)}
+.pdf-answer-label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pdf-answer-label strong{font-size:.95rem}
+.pdf-answer-label small{font-size:.76rem}
+.pdf-answer-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pdf-answer-options .option{min-width:0;min-height:42px;padding:7px;border-radius:9px;font-weight:850}
+.pdf-answer-options .option.selected{border-color:var(--gold);background:var(--goldSoft);color:var(--text);box-shadow:inset 0 0 0 1px var(--gold)}
+.pdf-answer-options .option:disabled{opacity:1}
+.pdf-answer-feedback{display:block;padding:8px 10px;border-radius:8px;background:var(--soft);color:var(--text);font-size:.81rem;font-weight:700}
+.pdf-result{margin-top:18px;border-top:2px solid var(--gold);padding-top:18px}
+.pdf-result p{margin:5px 0 12px}
+.pdf-score{display:block;font-size:2.6rem;letter-spacing:-.06em;line-height:1.1}
+.pdf-result .actions{gap:8px}
+.pdf-status{line-height:1.45}
+@media(max-width:900px){
+  .pdf-study-layout{grid-template-columns:minmax(0,1fr)}
+  .pdf-study-frame{height:62vh;min-height:420px}
+}
+@media(max-width:620px){
+  .pdf-study-frame{height:55vh;min-height:360px}
+  .pdf-answer-row{padding:12px 0}
+  .pdf-viewer-head .upload-label{width:100%}
+}
