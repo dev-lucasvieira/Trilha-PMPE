@@ -9,11 +9,23 @@ try {
  for(const viewport of [{width:390,height:844},{width:1366,height:768}]){
   const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto('http://127.0.0.1:4173');
-  for(const [hash,title] of [['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['dados','Meus dados'],['biblioteca','Biblioteca'],['conta','Minha conta']]){await page.evaluate(h=>window.location.hash=h,hash);await page.getByRole('heading',{name:title,exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),hash+' overflow');}
-  await page.goto('http://127.0.0.1:4173/#biblioteca');assert.equal(await page.locator('.resource').count(),9);
+  for(const [hash,title] of [['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['dados','Meus dados'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['conta','Minha conta']]){await page.evaluate(h=>window.location.hash=h,hash);await page.getByRole('heading',{name:title,exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),hash+' overflow');}
+  await page.goto('http://127.0.0.1:4173/#biblioteca');assert.equal(await page.locator('.resource').count(),17);
   assert.equal(await page.getByText('Conectar conta para salvar PDF').count(),0);
-  await page.locator('#library-filter').selectOption('in');assert.equal(await page.locator('.resource').count(),2);
-  await page.locator('[data-pdf]').first().setInputFiles({name:'referencia.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\nTeste de biblioteca\n%%EOF')});await page.getByRole('button',{name:'Baixar PDF',exact:true}).waitFor();await page.reload();await page.getByRole('button',{name:'Baixar PDF',exact:true}).waitFor();const pdfDownload=page.waitForEvent('download');await page.getByRole('button',{name:'Baixar PDF',exact:true}).click();assert.ok((await pdfDownload).suggestedFilename().endsWith('.pdf'));
+  await page.locator('#library-filter').selectOption('in');assert.equal(await page.locator('.resource').count(),4);
+  await page.locator('[data-pdf]').first().setInputFiles({name:'referencia.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\nTeste de biblioteca\n%%EOF')});await page.getByRole('button',{name:'Baixar minha cópia',exact:true}).waitFor();await page.reload();await page.getByRole('button',{name:'Baixar minha cópia',exact:true}).waitFor();const pdfDownload=page.waitForEvent('download');await page.getByRole('button',{name:'Baixar minha cópia',exact:true}).click();assert.ok((await pdfDownload).suggestedFilename().endsWith('.pdf'));
+  await page.goto('http://127.0.0.1:4173/#biblioteca');
+  await page.locator('#library-filter').selectOption('in');
+  const validPdf=Buffer.from('%PDF-1.4\\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<<>>/Contents 4 0 R>>endobj\\n4 0 obj<</Length 0>>stream\\n\\nendstream endobj\\ntrailer<</Root 1 0 R>>\\n%%EOF');
+  await page.locator('[data-pdf="in-windows-13"]').setInputFiles({name:'informatica13.pdf',mimeType:'application/pdf',buffer:validPdf});
+  await page.getByRole('button',{name:'Responder no site',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Responder no site',exact:true}).click();
+  await page.locator('.pdf-answer-row').first().waitFor();
+  for(const [question,value] of [[0,2],[1,1],[2,0],[3,3],[4,4]])await page.locator('.pdf-answer-options button[data-question="'+question+'"][data-value="'+value+'"]').click();
+  await page.getByRole('button',{name:'Finalizar e corrigir'}).click();
+  await page.getByText('5/5',{exact:true}).waitFor();
+  await page.reload();
+  await page.getByText('5/5',{exact:true}).waitFor();
   await page.goto('http://127.0.0.1:4173/#edital');await page.locator('[data-topic]').first().selectOption('2');await page.reload();assert.equal(await page.locator('[data-topic]').first().inputValue(),'2');
   await page.locator('#search').fill('constituição');assert.ok(await page.locator('.topic').count()>0);
   await page.goto('http://127.0.0.1:4173/#questoes');await page.getByRole('button',{name:'Começar prática'}).click();await page.locator('.option').first().click();await page.locator('.feedback').waitFor();await page.reload();await page.locator('.feedback').waitFor();
