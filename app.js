@@ -81,7 +81,7 @@ function mount(c,D,w,d){
   function library(){
     const visible=libraryItems.filter(r=>libraryFilter==='all'||r.group===libraryFilter);
     const controls=r=>{
-      const local=localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf'),published=publicPDFs.includes(r.id);
+      const local=!cloudView.account&&localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf'),published=publicPDFs.includes(r.id);
       const hasCopy=local||remote||published;
       const completed=(s.pdfAttempts||[]).filter(a=>a.id===r.id).slice(-1)[0];
       const quizButton=pdfAnswerKeys[r.id]&&hasCopy?btn('Responder no site','pdf-start','data-id="'+r.id+'"','primary'):'';
@@ -271,13 +271,18 @@ function mount(c,D,w,d){
     if(el.dataset.pdf){
       const file=el.files?.[0];if(!file)return;
       try{
-        await libraryStorage.put(el.dataset.pdf,file);
-        localPDFs=await libraryStorage.list();
-        if(cloudView.account&&cloudView.ready){
-          try{await cloud.upload(el.dataset.pdf,file);fileIds=await cloud.listFiles();notice='PDF salvo neste navegador e na biblioteca privada da sua conta.';}
-          catch(err){notice='PDF salvo neste navegador, mas não foi sincronizado com a conta: '+err.message;}
-        }else notice='PDF salvo neste navegador. Entre na conta para guardar uma cópia privada na nuvem.';
-      }catch(err){notice='Falha ao salvar PDF: '+err.message;}
+        if(cloudView.account){
+          if(!cloudView.ready||!cloud)throw Error('Aguarde a conexão da sua conta e tente novamente.');
+          await cloud.upload(el.dataset.pdf,file);
+          fileIds=await cloud.listFiles();
+          notice='Sua cópia pessoal foi salva no espaço privado desta conta. Você já pode responder ao simulado.';
+        }else{
+          await libraryStorage.put(el.dataset.pdf,file);
+          localPDFs=await libraryStorage.list();
+          notice='Sua cópia pessoal foi salva neste navegador. Entre na conta para acessá-la em outros dispositivos.';
+        }
+        if(s.pdfQuiz?.id===el.dataset.pdf&&!s.pdfQuiz.finished)pdfPreview={id:null,url:'',page:3,loading:false,error:''};
+      }catch(err){notice='Não foi possível salvar o PDF: '+err.message;}
       render();return;
     }
     if(el.dataset.topic){const v=Number(el.value);if(v)s.progress[el.dataset.topic]=v;else delete s.progress[el.dataset.topic];save();refresh();d.getElementById(el.id)?.focus();return;}
