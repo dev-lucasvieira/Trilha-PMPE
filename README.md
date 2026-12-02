@@ -11,6 +11,10 @@ Plataforma independente de apoio à preparação para o concurso de Soldado da P
 - `npm run lint`: executa o ESLint
 - `npx playwright install chromium` e `npm run test:browser`: testes de navegação em 390 e 1366 px
 
+## Identidade visual
+
+A identidade visual própria usa azul-marinho (disciplina e confiança), verde (crescimento) e dourado (conquistas). O símbolo representa uma trilha dentro de um escudo abstrato, sem reproduzir o brasão oficial da PMPE. O lema visual é **Estude · Revise · Avance**.
+
 ## Áreas do site
 
 - **Visão geral:** progresso, tempo de estudo, acertos, erros e metas.
