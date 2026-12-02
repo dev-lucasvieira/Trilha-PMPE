@@ -269,3 +269,26 @@ progress::-webkit-progress-value{background:var(--accent)}
 .auth-switch button{background:transparent;border:0;color:var(--accent);padding:8px 4px;min-height:44px;font-weight:650}
 .auth-switch button:hover{text-decoration:underline}
 @media(max-width:760px){.auth-layout{grid-template-columns:minmax(0,1fr);max-width:480px;margin:20px auto}.auth-intro{padding:24px}.auth-intro img{width:40px;height:40px}.auth-brand{margin-bottom:12px}.auth-intro h2{font-size:1.5rem}.auth-intro ul{display:none}.auth-intro>a{margin-top:8px}.auth-layout .auth-card{padding:24px}}
+
+/* Navegação e hierarquia das páginas de estudo. */
+.sidebar .brand{font-weight:700;letter-spacing:.015em}
+.sidebar .brand-name small{font-weight:500;letter-spacing:.07em}
+.sidebar nav{gap:20px}
+.nav-group{display:flex;flex-direction:column;gap:3px;min-width:0}
+.nav-group-label{padding:0 10px 5px;color:#9aadb9;font-size:.73rem;font-weight:600}
+.sidebar nav a{gap:11px;min-height:42px;padding:9px 10px;border-radius:6px;font-size:.9rem;font-weight:500}
+.sidebar nav .nav-symbol{display:block;width:19px;height:19px;flex:0 0 19px;color:#9fb2bf}
+.sidebar nav a[aria-current]{background:#203747;color:#fff;box-shadow:inset 2px 0 var(--gold);font-weight:600}
+.sidebar nav a[aria-current] .nav-symbol{color:var(--gold)}
+.sidebar-foot{padding:14px 10px 0;border-top:1px solid #304454}
+.status-dot{box-shadow:none}
+.topline{letter-spacing:0;font-size:.85rem;font-weight:500}
+.heading{padding-bottom:18px;border-bottom:1px solid var(--border)}
+.heading h1{font-size:clamp(1.65rem,2.6vw,2.15rem);margin-bottom:8px}
+.heading .eyebrow{display:none}
+.heading p{line-height:1.6}
+.section-intro h2,.panel h2{font-weight:650;letter-spacing:-.01em}
+.section-intro .eyebrow{display:none}
+.subject-meta span{border-radius:4px;background:transparent}
+@media(min-width:1024px){.sidebar{padding:24px 16px;overflow-y:auto}.sidebar nav{margin:28px 0 20px}.sidebar-foot{flex-shrink:0}}
+@media(max-width:1023px){.sidebar nav{gap:14px;align-items:center}.nav-group{flex-direction:row;flex-shrink:0;gap:4px}.nav-group+.nav-group{border-left:1px solid #304454;padding-left:12px}.nav-group-label{display:none}.sidebar nav a{font-size:.82rem;min-height:44px}.sidebar nav a[aria-current]{box-shadow:inset 0 -2px var(--gold)}.sidebar-foot{border:0;padding:4px 0 0}}
