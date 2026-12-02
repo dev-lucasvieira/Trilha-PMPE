@@ -22,14 +22,14 @@ A identidade visual própria usa azul-marinho (disciplina e confiança), verde (
 - **Questões:** prática, simulado completo e caderno de erros.
 - **Simulados:** tentativas separadas por cada uma das seis matérias principais e um simulado geral.
 - **Resumos:** revisões autorais, com links para legislação e fontes de referência.
-- **Biblioteca:** catálogo anterior preservado e oito materiais únicos recebidos nesta etapa (um dos nove uploads era duplicado), com cópias no IndexedDB do navegador ou em armazenamento privado por conta.
+- **Biblioteca:** catálogo anterior preservado e oito materiais únicos recebidos nesta etapa (um dos nove uploads era duplicado). Os sete mini simulados abrem em um leitor do PDF pessoal acompanhado de folha de respostas A–E, correção pelo gabarito e histórico de tentativas; a apostila fica como consulta.
 - **Cronômetro e dados:** sessões, preferências, exportação e importação de backup.
 
 As questões extras deste upgrade são autorais e foram escritas a partir dos temas dos materiais recebidos; não reproduzem integralmente as questões comerciais dos PDFs. Os nove uploads incluíram dois arquivos de Informática 13 com SHA-256 idêntico, por isso o catálogo mantém uma única entrada.
 
 ## Materiais PDF e direitos de distribuição
 
-Os PDFs de terceiros não são versionados nem publicados no repositório automaticamente. Cada estudante pode anexar a própria cópia na Biblioteca. Sem login, o arquivo fica no armazenamento local do navegador (IndexedDB). Com Supabase configurado e conta autenticada, também é enviado para o bucket privado `study-pdfs`, dentro da pasta exclusiva do usuário. Isso evita publicar material protegido sem autorização expressa de redistribuição.
+Os PDFs de terceiros não são versionados nem publicados no repositório automaticamente. Os rodapés dos materiais HD Cursos informam uso pessoal e vedam repasse a terceiros e distribuição em grupos. Cada estudante deve anexar sua própria cópia na Biblioteca. Sem login, o arquivo fica no IndexedDB do navegador. Com Supabase configurado e conta autenticada, é enviado para o bucket privado `study-pdfs`, dentro da pasta exclusiva do usuário. O site armazena somente as letras de resposta e os gabaritos objetivos; o enunciado e o comentário permanecem no PDF pessoal, evitando republicar material protegido.
 
 Para disponibilizar um PDF publicamente, o mantenedor deve confirmar os direitos de distribuição e adicioná-lo intencionalmente em `public/materiais/<id>.pdf`; o processo de build valida e copia apenas os arquivos autorizados.
 
@@ -40,7 +40,7 @@ Para disponibilizar um PDF publicamente, o mantenedor deve confirmar os direitos
 3. Na Vercel, defina `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` (somente a chave pública `sb_publishable_`, nunca service role/secret).
 4. Faça `npm run build` e publique a pasta `dist/`.
 
-O progresso de cada usuário tem uma cópia local isolada por ID de conta e sincronização via Supabase com controle de revisão para evitar sobrescrever alterações de outro dispositivo. O cache local de cada conta é mantido ao sair, para que o usuário possa voltar a revisar seu histórico ao entrar novamente. Faça backups JSON antes de operações de importação ou recuperação de conflito.
+O progresso, as respostas dos PDFs e as tentativas de cada usuário têm uma cópia local isolada por ID de conta e sincronização via Supabase com controle de revisão para evitar sobrescrever alterações de outro dispositivo. O cache local de cada conta é mantido ao sair, para que o usuário possa voltar a revisar seu histórico ao entrar novamente. Faça backups JSON antes de operações de importação ou recuperação de conflito.
 
 ## Conteúdo e atualização
 
