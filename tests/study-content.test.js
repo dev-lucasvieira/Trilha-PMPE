@@ -5,6 +5,7 @@ import { createCore } from "../core.js";
 import { studySummaries } from "../study-summaries.js";
 import { receivedMaterials } from "../received-materials.js";
 import { supplementalQuestions } from "../supplemental-quizzes.js";
+import { pdfAnswerKeys } from "../pdf-simulado-keys.js";
 
 test("Resumos e biblioteca cobrem as seis matérias e os oito PDFs únicos", () => {
   assert.equal(studySummaries.length, 6);
@@ -13,6 +14,18 @@ test("Resumos e biblioteca cobrem as seis matérias e os oito PDFs únicos", () 
   assert.equal(new Set(receivedMaterials.map(x => x.id)).size, receivedMaterials.length);
   assert.ok(receivedMaterials.every(x => x.filename.toLowerCase().endsWith(".pdf")));
   assert.ok(receivedMaterials.every(x => x.scope && x.title && x.group));
+});
+
+test("Gabaritos dos sete simulados PDF possuem cinco letras válidas", () => {
+  const simulations = receivedMaterials.filter(x => x.answerKey);
+  assert.equal(simulations.length, 7);
+  assert.equal(Object.keys(pdfAnswerKeys).length, 7);
+  for (const item of simulations) {
+    assert.equal(pdfAnswerKeys[item.id]?.length, 5, item.id);
+    assert.ok(pdfAnswerKeys[item.id].every(letter => ["A", "B", "C", "D", "E"].includes(letter)));
+    assert.equal(item.questions, 5);
+  }
+  assert.equal(receivedMaterials.find(x => x.id === "dh-apostila-01").answerKey, undefined);
 });
 
 test("Questões suplementares têm alternativas e gabaritos válidos", () => {
@@ -49,4 +62,21 @@ test("Simulado por matéria sorteia até dez questões e persiste o modo", () =>
     assert.equal(restored.quiz.mode, "subject");
     assert.equal(restored.quiz.items.length, quiz.items.length);
   }
+});
+
+test("Respostas do PDF são preservadas no histórico por conta e no cache local", () => {
+  const core = createCore(D);
+  const state = core.fresh();
+  state.pdfQuiz = { id: "in-windows-13", answers: [2, 1, 0, 3, 4], started: Date.now(), finished: false, ended: null, score: null };
+  state.pdfAttempts.push({ id: "in-windows-13", answers: [2, 1, 0, 3, 4], score: 5, day: core.dateKey(), seconds: 84 });
+  const restored = core.normalize(JSON.parse(JSON.stringify(state)));
+  assert.deepEqual(restored.pdfQuiz.answers, [2, 1, 0, 3, 4]);
+  assert.equal(restored.pdfQuiz.finished, false);
+  assert.equal(restored.pdfAttempts[0].score, 5);
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  assert.ok(core.write(storage, restored));
+  const fromCache = core.read(storage).state;
+  assert.deepEqual(fromCache.pdfQuiz.answers, [2, 1, 0, 3, 4]);
+  assert.equal(fromCache.pdfAttempts.length, 1);
 });
