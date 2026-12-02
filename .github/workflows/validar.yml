@@ -1,7 +1,7 @@
 name: Validar Trilha PMPE
 on:
   push:
-    branches: [main]
+    branches: [main, 'validacao/**']
   pull_request:
     branches: [main]
   workflow_dispatch:

@@ -1,3 +1,4 @@
+import { normalizeEssays } from './redacao-state.js';
 export function createCore(D){
   'use strict';
   const groups=[['pt','Língua Portuguesa',['pt']],['rl','Raciocínio Lógico',['rl']],['in','Informática',['in']],['dc','Direito Constitucional',['dc']],['dh','Direitos Humanos e Legislação Extravagante',['dh']],['hp','História e Geografia de Pernambuco',['hp','co','nh','rv','rp','geo']],['extra','Redação e etapas do concurso',['rd','dp']]].map(([id,name,modules])=>({id,name,modules}));
@@ -10,7 +11,7 @@ export function createCore(D){
   const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   const day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
   const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-  const fresh=()=>({version:2,progress:{},attempts:[],sessions:[],errors:[],xp:0,best:{},sim:0,goal:60,theme:'system',timer:null,group:'pt',mode:'pomodoro',quiz:null,pdfQuiz:null,pdfAttempts:[],legacyStreak:0,legacyDay:''});
+  const fresh=()=>({version:2,progress:{},attempts:[],sessions:[],errors:[],xp:0,best:{},sim:0,goal:60,theme:'system',timer:null,group:'pt',mode:'pomodoro',quiz:null,pdfQuiz:null,pdfAttempts:[],essays:normalizeEssays(null),legacyStreak:0,legacyDay:''});
   function normalize(v){
     if(!obj(v))throw Error('Formato inválido.');
     if(v.version!==undefined&&v.version!==2)throw Error('Versão incompatível.');
@@ -42,6 +43,7 @@ export function createCore(D){
       const score=v.pdfQuiz.finished&&int(v.pdfQuiz.score,0,5)?v.pdfQuiz.score:null;
       s.pdfQuiz={id:v.pdfQuiz.id,answers:v.pdfQuiz.answers.slice(),started:v.pdfQuiz.started,finished:v.pdfQuiz.finished&&!!ended,ended,score};
     }
+    s.essays=normalizeEssays(v.essays);
     return s;
   }
   function read(storage){try{const raw=storage.getItem('pmpe-v2');if(raw)return {state:normalize(JSON.parse(raw)),warning:''};const legacy=storage.getItem('pmpe');return {state:legacy?normalize(JSON.parse(legacy)):fresh(),warning:''};}catch{return {state:fresh(),warning:'Não foi possível ler o histórico local. Exporte um backup para preservar novos dados.'};}}

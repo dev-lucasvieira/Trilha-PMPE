@@ -1,0 +1,236 @@
+[
+  {
+    "id": "prevencao",
+    "titulo": "Segurança pública preventiva e participação comunitária",
+    "eixo_tematico": "Prevenção e cidadania",
+    "textos_motivadores": [
+      "A prevenção de violências envolve a identificação de riscos, a articulação entre instituições e o diálogo com comunidades.",
+      "Políticas de segurança podem combinar presença territorial, proteção social e planejamento. Discuta possibilidades e limites da atuação preventiva."
+    ],
+    "palavras_chave": [
+      "segurança",
+      "prevenção",
+      "comunidade",
+      "policiamento",
+      "violência",
+      "território",
+      "cidadania",
+      "planejamento"
+    ],
+    "radicais": [
+      "prevenc",
+      "prevent",
+      "comunit",
+      "polici",
+      "violent",
+      "territor"
+    ],
+    "fonte": "Proposta autoral de treino da Trilha PMPE; não é tema oficial de prova.",
+    "ultima_revisao": null
+  },
+  {
+    "id": "violencia-domestica",
+    "titulo": "Enfrentamento à violência doméstica e proteção das vítimas",
+    "eixo_tematico": "Direitos e proteção social",
+    "textos_motivadores": [
+      "A violência no ambiente doméstico pode assumir formas físicas, psicológicas, sexuais, patrimoniais e morais. A proteção exige escuta e encaminhamento adequado.",
+      "A integração entre serviços de segurança, saúde, assistência e justiça é um dos caminhos para prevenir revitimização e ampliar o acesso à proteção."
+    ],
+    "palavras_chave": [
+      "violência",
+      "doméstica",
+      "vítimas",
+      "proteção",
+      "mulher",
+      "denúncia",
+      "acolhimento",
+      "prevenção"
+    ],
+    "radicais": [
+      "domestic",
+      "vitim",
+      "protec",
+      "mulher",
+      "denunci",
+      "acolh"
+    ],
+    "fonte": "Proposta autoral de treino da Trilha PMPE; não é tema oficial de prova.",
+    "ultima_revisao": null
+  },
+  {
+    "id": "tecnologia",
+    "titulo": "Tecnologia, policiamento inteligente e proteção de direitos",
+    "eixo_tematico": "Inovação e responsabilidade",
+    "textos_motivadores": [
+      "Ferramentas digitais podem auxiliar a organização de informações e o planejamento do policiamento. A qualidade dos dados influencia as decisões.",
+      "O uso de tecnologia na segurança pública também suscita questões de privacidade, transparência e responsabilidade. Analise como conciliar eficiência e direitos."
+    ],
+    "palavras_chave": [
+      "tecnologia",
+      "policiamento",
+      "dados",
+      "privacidade",
+      "direitos",
+      "transparência",
+      "eficiência",
+      "monitoramento"
+    ],
+    "radicais": [
+      "tecnolog",
+      "polici",
+      "privacid",
+      "transparent",
+      "eficien",
+      "monitor"
+    ],
+    "fonte": "Proposta autoral de treino da Trilha PMPE; não é tema oficial de prova.",
+    "ultima_revisao": null
+  },
+  {
+    "id": "ressocializacao",
+    "titulo": "Desafios da ressocialização e da reintegração social",
+    "eixo_tematico": "Sistema prisional",
+    "textos_motivadores": [
+      "A reintegração social de pessoas que cumprem ou cumpriram pena envolve acesso a educação, trabalho e redes de apoio.",
+      "A segurança pública também depende de estratégias que reduzam a reincidência e respeitem a dignidade humana. Discuta os obstáculos à ressocialização."
+    ],
+    "palavras_chave": [
+      "ressocialização",
+      "reintegração",
+      "prisional",
+      "educação",
+      "trabalho",
+      "reincidência",
+      "dignidade",
+      "direitos"
+    ],
+    "radicais": [
+      "ressocial",
+      "reintegr",
+      "prision",
+      "educa",
+      "reincid",
+      "dign"
+    ],
+    "fonte": "Proposta autoral de treino da Trilha PMPE; não é tema oficial de prova.",
+    "ultima_revisao": null
+  },
+  {
+    "id": "etica",
+    "titulo": "Ética policial, uso responsável da autoridade e direitos humanos",
+    "eixo_tematico": "Ética e direitos humanos",
+    "textos_motivadores": [
+      "A atuação policial exige decisões responsáveis, respeito às normas e tratamento digno das pessoas, inclusive em situações de tensão.",
+      "Formação continuada, supervisão e transparência contribuem para uma cultura institucional de responsabilidade. Examine os desafios de conciliar autoridade e direitos."
+    ],
+    "palavras_chave": [
+      "ética",
+      "policial",
+      "autoridade",
+      "direitos humanos",
+      "responsabilidade",
+      "formação",
+      "dignidade",
+      "legalidade"
+    ],
+    "radicais": [
+      "etic",
+      "polici",
+      "autoridad",
+      "responsab",
+      "formac",
+      "legalid"
+    ],
+    "fonte": "Proposta autoral de treino da Trilha PMPE; não é tema oficial de prova.",
+    "ultima_revisao": null
+  },
+  {
+    "id": "ciberneticos",
+    "titulo": "Prevenção de crimes cibernéticos e cidadania digital",
+    "eixo_tematico": "Segurança digital",
+    "textos_motivadores": [
+      "Fraudes e outras práticas ilícitas no ambiente digital podem atingir pessoas e instituições. Informação e hábitos de segurança são importantes para a prevenção.",
+      "A atuação do poder público envolve educação digital, investigação dentro da lei e cooperação entre instituições. Discuta como ampliar a proteção no ambiente virtual."
+    ],
+    "palavras_chave": [
+      "crimes cibernéticos",
+      "digital",
+      "fraude",
+      "dados",
+      "prevenção",
+      "investigação",
+      "cidadania",
+      "proteção"
+    ],
+    "radicais": [
+      "cibernet",
+      "digit",
+      "fraud",
+      "prevenc",
+      "investig",
+      "protec"
+    ],
+    "fonte": "Proposta autoral de treino da Trilha PMPE; não é tema oficial de prova.",
+    "ultima_revisao": null
+  },
+  {
+    "id": "juventude",
+    "titulo": "Juventude, oportunidades e prevenção da violência urbana",
+    "eixo_tematico": "Inclusão e segurança",
+    "textos_motivadores": [
+      "A exposição de jovens a contextos de violência envolve fatores sociais, territoriais e institucionais. Não há uma causa única.",
+      "Educação, oportunidades, convivência comunitária e proteção de direitos podem integrar estratégias preventivas. Discuta o papel das políticas públicas e da sociedade."
+    ],
+    "palavras_chave": [
+      "juventude",
+      "jovens",
+      "violência",
+      "educação",
+      "oportunidades",
+      "inclusão",
+      "comunidade",
+      "prevenção"
+    ],
+    "radicais": [
+      "jov",
+      "juvent",
+      "violent",
+      "educa",
+      "oportun",
+      "inclus",
+      "prevenc"
+    ],
+    "fonte": "Proposta autoral de treino da Trilha PMPE; não é tema oficial de prova.",
+    "ultima_revisao": null
+  },
+  {
+    "id": "mobilidade",
+    "titulo": "Mobilidade urbana e segurança viária em Pernambuco",
+    "eixo_tematico": "Trânsito e responsabilidade coletiva",
+    "textos_motivadores": [
+      "A segurança viária depende de infraestrutura, educação, fiscalização e comportamento responsável de quem utiliza as vias.",
+      "Pedestres, ciclistas, motociclistas e motoristas têm necessidades distintas de proteção. Discuta medidas que favoreçam deslocamentos seguros e acessíveis."
+    ],
+    "palavras_chave": [
+      "mobilidade",
+      "trânsito",
+      "segurança viária",
+      "fiscalização",
+      "educação",
+      "pedestres",
+      "infraestrutura",
+      "acessibilidade"
+    ],
+    "radicais": [
+      "mobilid",
+      "transit",
+      "viari",
+      "fiscaliz",
+      "educa",
+      "pedestr",
+      "acessib"
+    ],
+    "fonte": "Proposta autoral de treino da Trilha PMPE; não é tema oficial de prova.",
+    "ultima_revisao": null
+  }
+]

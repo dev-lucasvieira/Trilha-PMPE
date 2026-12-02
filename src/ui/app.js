@@ -8,6 +8,7 @@ import { studySummaries } from "../data/study-summaries.js";
 import { receivedMaterials } from "../data/received-materials.js";
 import { supplementalQuestions } from "../data/supplemental-quizzes.js";
 import { pdfAnswerKeys } from "../data/pdf-simulado-keys.js";
+import { createEssayLab } from "./redacao.js";
 for (const bank of supplementalQuestions) {
   const module = D.find(item => item.id === bank.module);
   if (module) module.q.push(...bank.questions.map(question => Object.assign([...question, false],{meta:question.meta})));
@@ -38,14 +39,14 @@ function mount(c,D,w,d){
   const libraryStorage=createLocalLibrary(w);let localPDFs=[],libraryFilter='all';
   const cacheKey=id=>'pmpe-account-'+id;
   const accountNotice=()=>cloudView.account?(cloudView.status==='synced'?'Sincronizado':cloudView.status==='saving'?'Salvando na nuvem':cloudView.status==='conflict'?'Conflito de sincronização':cloudView.status==='error'?'Falha de sincronização':'Conta conectada'):'Modo local';
-  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['pdf-quiz','Responder PDF'],['dados','Meus dados'],['conta','Minha conta']];
+  const routes=[['dashboard','Visão geral'],['edital','Trilha de estudo'],['questoes','Questões'],['foco','Cronômetro'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Simulados'],['redacao','Redação'],['pdf-quiz','Responder PDF'],['dados','Meus dados'],['conta','Minha conta']];
   const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const rich=v=>esc(v).replace(/&lt;(\/?b)&gt;/g,'<$1>').replace(/&lt;br\s*\/?&gt;/g,'<br>');
   const clean=v=>String(v).replace(/^[^\p{L}\p{N}]+/u,'');
   const name=id=>groups.find(g=>g.id===id)?.name||'Todas as matérias';
   const time=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':');
   const duration=n=>Math.floor(n/3600)+'h '+Math.floor(n/60)%60+'min';
-  const save=()=>{if(cloudView.account){try{const key=cacheKey(cloudView.account.id);const previous=JSON.parse(storage.getItem(key)||'null');storage.setItem(key,JSON.stringify({state:s,dirty:true,revision:cloud?.conflict?previous?.revision??null:cloud?.revision??null}));}catch{warning='Armazenamento indisponível. Exporte um backup.';}cloud?.save(s);}else if(!c.write(storage,s))warning='Armazenamento indisponível. Exporte um backup.';const e=d.getElementById('warning');if(e){e.textContent=warning;e.hidden=!warning;}};
+  const save=(localOnly=false)=>{if(cloudView.account){try{const key=cacheKey(cloudView.account.id);const previous=JSON.parse(storage.getItem(key)||'null');storage.setItem(key,JSON.stringify({state:s,dirty:true,revision:cloud?.conflict?previous?.revision??null:cloud?.revision??null}));}catch{warning='Armazenamento indisponível. Exporte um backup.';}if(!localOnly)cloud?.save(s);}else if(!c.write(storage,s))warning='Armazenamento indisponível. Exporte um backup.';const e=d.getElementById('warning');if(e){e.textContent=warning;e.hidden=!warning;}};
   const theme=()=>{if(s.theme==='system')delete d.documentElement.dataset.theme;else d.documentElement.dataset.theme=s.theme;};
   const btn=(label,action,attrs='',cls='')=>'<button type="button" class="'+cls+'" data-action="'+action+'" '+attrs+'>'+label+'</button>';
   const select=(id,opts,value,label)=>'<label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(value)===String(v)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';
@@ -55,6 +56,7 @@ function mount(c,D,w,d){
   const header=(k,t,desc,action='')=>{const id=activeRoute(),m=c.metrics(s),result=k==='RESULTADO',subtitle=result||action?desc:({edital:'Organize e revise os conteúdos do edital.',questoes:'Treine por disciplina e acompanhe seu desempenho.',foco:'Registre seu tempo de estudo.',conta:'Perfil, preferências e histórico.'}[id]||desc),status=id==='edital'?m.pct+'% estudado':id==='questoes'?s.attempts.length+' respostas':id==='foco'?Math.floor(m.today/60)+' / '+s.goal+' min':cloudView.account?'Conta conectada':'Modo local';return '<header class="heading section-banner '+(result?'result-banner':'')+'">'+studyIcon(id,'gold')+'<div class="section-banner-copy"><h1>'+esc(t)+'</h1><p>'+esc(subtitle)+'</p></div><div class="section-banner-end"><span class="section-status">'+esc(status)+'</span>'+action+'</div></header>';};
   const goto=r=>{if(w.location.hash!=='#'+r)w.location.hash=r;else render();};
   const panel=(title,body)=>'<section class="panel"><h2 class="panel-title">'+studyIcon(/Backup|Sincronização/.test(title)?'dados':/Meta|sessões|Preferências/.test(title)?'foco':/Simulado|Prática|erros|Desempenho/.test(title)?'questoes':/conteúdo|tópicos/.test(title)?'edital':'conta',/Meta|sessões/.test(title)?'green':'blue')+'<span>'+title+'</span></h2>'+body+'</section>';
+  const essays=createEssayLab({win:w,doc:d,readState:()=>s,save,render,notify:message=>{notice=message;},header});
   const row=(label,n,total)=>'<div class="progress-row"><div><span>'+esc(label)+'</span><strong>'+n+'/'+total+'</strong></div>'+bar(n/total*100,label)+'</div>';
   const openSubjects=new Set();
   const studyBlocks=[['Conhecimentos gerais',['pt','rl','in','hp']],['Conhecimentos específicos',['dc','dh']],['Etapas complementares',['extra']]];
@@ -217,13 +219,13 @@ function mount(c,D,w,d){
 
   const navIcons={"dashboard":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>","edital":"<path d=\"M4 6h5l3 3h8M4 12h5l3 3h8M4 18h5\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/>","questoes":"<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"m7 9 2 2 4-4m-6 9h10\"/>","foco":"<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l3 2M9 2h6\"/>","biblioteca":"<path d=\"M3 5h4v15H3zM9 5h4v15H9zM15 6l4-1 4 14-4 1z\"/>","resumos":"<path d=\"M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8\"/>","simulados":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V2h6v2M9 10h6M9 14h6M9 18h4\"/>","dados":"<path d=\"M4 3v17h17M8 16v-4m5 4V8m5 8V5\"/>","conta":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/>"};
   const mainNav=[['dashboard','Início','Início'],['edital','Edital & Trilha','Edital'],['questoes','Questões & Simulados','Questões'],['foco','Foco & Cronômetro','Foco'],['conta','Conta','Conta']];
-  const activeRoute=()=>['biblioteca','resumos'].includes(route)?'edital':['simulados','pdf-quiz'].includes(route)?'questoes':route==='dados'?'conta':route;
+  const activeRoute=()=>['biblioteca','resumos'].includes(route)?'edital':['simulados','pdf-quiz','redacao'].includes(route)?'questoes':route==='dados'?'conta':route;
   function navigation(){return mainNav.map(([id,label,short])=>'<a href="#'+id+'" '+(activeRoute()===id?'aria-current="page"':'')+' aria-label="'+esc(label)+'"><svg class="nav-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+navIcons[id]+'</svg><span class="desktop-label">'+esc(label)+'</span><span class="mobile-label">'+short+'</span></a>').join('');}
   const tabs=(items)=>'<div class="page-tabs" role="tablist" aria-label="Seções">'+items.map(([id,label])=>'<a id="tab-'+id+'" role="tab" href="#'+id+'" aria-controls="section-panel" aria-selected="'+(route===id)+'" tabindex="'+(route===id?0:-1)+'" '+(route===id?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
   const tabPanel=body=>'<div id="section-panel" role="tabpanel" aria-labelledby="tab-'+route+'">'+body+'</div>';
   function pageContent(){
     if(['edital','biblioteca','resumos'].includes(route))return tabs([['edital','Trilha'],['biblioteca','Materiais'],['resumos','Resumos']])+tabPanel(route==='edital'?syllabus():route==='biblioteca'?library():summaryPage());
-    if(['questoes','simulados'].includes(route))return tabs([['questoes','Prática'],['simulados','Simulados']])+tabPanel(route==='questoes'?practice():subjectSimulations());
+    if(['questoes','simulados','redacao'].includes(route))return tabs([['questoes','Prática'],['simulados','Simulados'],['redacao','Redação']])+tabPanel(route==='questoes'?practice():route==='simulados'?subjectSimulations():essays.page());
     if(route==='conta'||route==='dados')return '<div class="account-page"><div class="account-profile">'+accountPage()+'</div><div class="account-settings">'+dataPage()+'</div></div>';
     return route==='dashboard'?dashboard():route==='foco'?focus():pdfQuizPage();
   }
@@ -239,6 +241,7 @@ function mount(c,D,w,d){
   function start(mode,module){const next=c.makeQuiz(mode,module||(mode==='errors'?'all':p.group),mode==='errors'||module?questions.length:p.limit,s.errors);if(!next){notice='Nenhuma questão disponível para este filtro.';render();return;}if(s.quiz&&!s.quiz.finished&&!w.confirm('Substituir a prática em andamento?'))return;s.quiz=next;save();goto('questoes');}
   root.addEventListener('click',async e=>{
     const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;notice='';
+    if(essays.click(a,b.dataset.id))return;
     if(a==='local-pdf'||a==='local-remove'){
       try{
         if(a==='local-remove'){await libraryStorage.remove(b.dataset.id);localPDFs=await libraryStorage.list();notice='Cópia local removida.';render();return;}
@@ -293,9 +296,10 @@ function mount(c,D,w,d){
     }catch(err){notice='Não foi possível autenticar: '+err.message;}
     finally{authBusy=false;render();}
   });
-  root.addEventListener('input',e=>{if(e.target.id==='search'){f.search=e.target.value;refresh();}});
+  root.addEventListener('input',e=>{if(essays.input(e.target))return;if(e.target.id==='search'){f.search=e.target.value;refresh();}});
   root.addEventListener('change',async e=>{
     const el=e.target;notice='';
+    if(essays.change(el))return;
     if(el.id==='library-filter'){libraryFilter=el.value;render();d.getElementById(el.id)?.focus();return;}
     if(el.dataset.pdf){
       const file=el.files?.[0];if(!file)return;
@@ -326,8 +330,8 @@ function mount(c,D,w,d){
     if(el.id==='backup'){const file=el.files?.[0];if(!file)return;d.getElementById('backup-name').textContent=file.name;try{if(file.size>20*1024*1024)throw Error('Arquivo maior que 20 MB.');const next=c.normalize(JSON.parse(await file.text()));if(!w.confirm('Substituir todo o histórico pelo backup?')){el.value='';d.getElementById('backup-name').textContent='Nenhum arquivo selecionado';return;}s=next;notice='Backup importado: '+file.name;}catch(err){notice='Não foi possível importar: '+err.message;render();return;}}
     save();render();d.getElementById(el.id)?.focus();
   });
-  w.addEventListener('hashchange',()=>{notice='';render();if(pendingTabFocus){pendingTabFocus=false;d.querySelector('[role="tab"][aria-selected="true"]')?.focus();}else d.getElementById('main')?.focus();});
-  function tick(){if(accountBusy)return;const examClock=d.getElementById('exam-clock');if(examClock&&s.quiz&&!s.quiz.finished)examClock.textContent=time(Math.max(0,Math.floor((Date.now()-s.quiz.started)/1000)));if(!s.timer)return;const t=s.timer,n=c.seconds(t);if(t.running&&((t.mode==='pomodoro'&&n>=1500)||n>=86400)){c.stop(s);save();notice='Sessão concluída e registrada.';render();return;}const clock=d.getElementById('clock');if(clock)clock.textContent=time(t.mode==='pomodoro'?1500-n:n);const dial=d.getElementById('timer-dial');if(dial)dial.style.setProperty('--elapsed',(t.mode==='pomodoro'?Math.min(100,n/15):0)+'%');}
+  w.addEventListener('hashchange',()=>{essays.flush();notice='';render();if(pendingTabFocus){pendingTabFocus=false;d.querySelector('[role="tab"][aria-selected="true"]')?.focus();}else d.getElementById('main')?.focus();});
+  function tick(){if(accountBusy)return;essays.tick();const examClock=d.getElementById('exam-clock');if(examClock&&s.quiz&&!s.quiz.finished)examClock.textContent=time(Math.max(0,Math.floor((Date.now()-s.quiz.started)/1000)));if(!s.timer)return;const t=s.timer,n=c.seconds(t);if(t.running&&((t.mode==='pomodoro'&&n>=1500)||n>=86400)){c.stop(s);save();notice='Sessão concluída e registrada.';render();return;}const clock=d.getElementById('clock');if(clock)clock.textContent=time(t.mode==='pomodoro'?1500-n:n);const dial=d.getElementById('timer-dial');if(dial)dial.style.setProperty('--elapsed',(t.mode==='pomodoro'?Math.min(100,n/15):0)+'%');}
   render();tick();w.setInterval(tick,1000);void initCloud();void libraryStorage.list().then(ids=>{localPDFs=ids;if(route==='pdf-quiz'&&s.pdfQuiz&&!pdfPreview.url){pdfPreview={id:null,url:'',page:s.pdfQuiz.finished?5:3,loading:false,error:''};}if(route==='biblioteca'||route==='pdf-quiz')render();}).catch(()=>{});
   return {getState:()=>s,render};
 }
