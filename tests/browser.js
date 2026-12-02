@@ -35,7 +35,7 @@ try {
   await page.goto('http://127.0.0.1:4173/#dados');const download=page.waitForEvent('download');await page.getByRole('button',{name:'Exportar JSON'}).click();assert.ok((await download).suggestedFilename().endsWith('.json'));
   await page.evaluate(()=>window.navigator.serviceWorker.ready.then(()=>true));await page.waitForFunction(()=>Boolean(window.navigator.serviceWorker.controller));
   assert.ok(await page.evaluate(async()=>{const response=await fetch('/data/questions.json');return response.ok&&Array.isArray(await response.json());}));
-  await page.context().setOffline(true);await page.goto('http://127.0.0.1:4173/#resumos');await page.reload();await page.getByRole('heading',{name:'Resumos',exact:true}).waitFor();await page.goto('http://127.0.0.1:4173/#questoes');await page.getByRole('heading',{name:'Questões & Simulados',exact:true}).waitFor();await page.context().setOffline(false);
+  await page.context().setOffline(true);await page.goto('http://127.0.0.1:4173/#resumos');await page.reload();await page.getByRole('heading',{name:'Resumos',exact:true}).waitFor();await page.goto('http://127.0.0.1:4173/#questoes');await page.locator('.question .feedback').waitFor();await page.reload();await page.locator('.question .feedback').waitFor();await page.context().setOffline(false);
   assert.deepEqual(errors,[]);assert.ok(await page.locator('.institutional-footer').innerText().then(x=>x.includes('sem vínculo oficial')));const missing=await page.goto('http://127.0.0.1:4173/endereco-inexistente');assert.equal(missing.status(),404);await page.getByRole('heading',{name:'Página não encontrada'}).waitFor();await page.close();
  }
  console.log('Navegação, persistência e overflow: 360, 390, 960 e 1366 px.');
