@@ -18,7 +18,7 @@ Plataforma independente de apoio à preparação para o concurso de Soldado da P
 - **Questões:** prática, simulado completo e caderno de erros.
 - **Simulados:** tentativas separadas por cada uma das seis matérias principais e um simulado geral.
 - **Resumos:** revisões autorais, com links para legislação e fontes de referência.
-- **Biblioteca:** catálogo dos oito materiais únicos recebidos nesta etapa (um dos nove uploads era duplicado), com cópias no IndexedDB do navegador ou em armazenamento privado por conta.
+- **Biblioteca:** catálogo anterior preservado e oito materiais únicos recebidos nesta etapa (um dos nove uploads era duplicado), com cópias no IndexedDB do navegador ou em armazenamento privado por conta.
 - **Cronômetro e dados:** sessões, preferências, exportação e importação de backup.
 
 As questões extras deste upgrade são autorais e foram escritas a partir dos temas dos materiais recebidos; não reproduzem integralmente as questões comerciais dos PDFs. Os nove uploads incluíram dois arquivos de Informática 13 com SHA-256 idêntico, por isso o catálogo mantém uma única entrada.
