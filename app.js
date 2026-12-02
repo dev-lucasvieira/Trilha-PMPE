@@ -148,6 +148,27 @@ function mount(c,D,w,d){
       +'<div class="pdf-study-layout"><section class="panel pdf-viewer-panel">'+viewer+'</section><section class="panel pdf-answer-panel"><div class="pdf-answer-heading"><div><p class="eyebrow">FOLHA DE RESPOSTAS</p><h2>Marque de A a E</h2></div><span class="pdf-count">'+quiz.answers.filter(x=>x>=0).length+'/5</span></div><p class="muted">As questões 1 a 4 aparecem na página 3; a questão 5, na página 4. Você pode sair e continuar depois.</p>'+answerRows+actionArea+'</section></div>';
   }
 
+  function startPdfQuiz(id){
+    if(!pdfAnswerKeys[id]){notice='Este material não possui um gabarito de simulado cadastrado.';render();return;}
+    const local=!cloudView.account&&localPDFs.includes(id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(id+'.pdf'),published=publicPDFs.includes(id);
+    if(!local&&!remote&&!published){notice='Adicione sua cópia pessoal deste PDF na biblioteca uma única vez para começar.';goto('biblioteca');return;}
+    if(s.pdfQuiz&&!s.pdfQuiz.finished&&s.pdfQuiz.id!==id&&!w.confirm('Você tem uma tentativa em andamento. Deseja iniciar outro PDF? A tentativa atual continuará salva.'))return;
+    if(s.pdfQuiz&&!s.pdfQuiz.finished&&s.pdfQuiz.id===id&&!w.confirm('Recomeçar este simulado? A tentativa em andamento será substituída.'))return;
+    s.pdfQuiz={id,answers:[-1,-1,-1,-1,-1],started:Date.now(),finished:false,ended:null,score:null};
+    pdfPreview={id:null,url:'',page:3,loading:false,error:''};
+    save();goto('pdf-quiz');void loadPdfPreview(id);
+  }
+  function finishPdfQuiz(){
+    const quiz=s.pdfQuiz;if(!quiz||quiz.finished)return;
+    if(quiz.answers.some(answer=>answer<0)&&!w.confirm('Existem questões em branco. Deseja finalizar mesmo assim?'))return;
+    const key=pdfAnswerKeys[quiz.id]||[],letters=['A','B','C','D','E'];
+    const score=quiz.answers.reduce((total,answer,index)=>total+(answer>=0&&letters[answer]===key[index]?1:0),0);
+    const ended=Date.now();quiz.finished=true;quiz.ended=ended;quiz.score=score;
+    s.pdfAttempts.push({id:quiz.id,answers:quiz.answers.slice(),score,day:c.dateKey(),seconds:Math.max(0,Math.min(86400,Math.floor((ended-quiz.started)/1000)))});
+    s.pdfAttempts=s.pdfAttempts.slice(-100);
+    pdfPreview.page=5;save();render();
+  }
+
   function accountPage(){
     if(cloudView.status==='unconfigured')return header('CONTA','Minha conta','Estude no modo local enquanto o serviço de autenticação é configurado.')+panel('Sincronização em nuvem','<p>O acesso por e-mail e a biblioteca privada serão habilitados assim que o projeto Supabase estiver configurado. Seu histórico local permanece disponível.</p><a href="#dados">Gerenciar backup</a>');
     if(cloudView.account)return header('CONTA','Minha conta',cloudView.account.email||'Conta autenticada')+panel('Sincronização','<p id="cloud-detail">'+esc(accountNotice())+'</p><p class="muted">'+esc(cloudView.message)+'</p><div class="actions">'+btn('Sincronizar agora','cloud-sync','', 'primary')+btn('Recarregar da nuvem','cloud-reload')+btn('Sair','signout')+'</div><p class="fine muted">O histórico desta conta é separado do modo local. Para migrar o histórico antigo, exporte o JSON no modo local e importe após entrar.</p>');
@@ -208,6 +229,17 @@ function mount(c,D,w,d){
         if(a==='pdf-open'){const url=await cloud.openFile(b.dataset.id);w.location.assign(url);return;}
       }catch(err){notice=err.message;}render();return;
     }
+    if(a==='pdf-start'){startPdfQuiz(b.dataset.id);return;}
+    if(a==='pdf-library'){goto('biblioteca');return;}
+    if(a==='pdf-load'){if(s.pdfQuiz)void loadPdfPreview(s.pdfQuiz.id);return;}
+    if(a==='pdf-answer'){
+      const quiz=s.pdfQuiz,index=Number(b.dataset.question),value=Number(b.dataset.value);
+      if(quiz&&!quiz.finished&&Number.isInteger(index)&&index>=0&&index<5&&Number.isInteger(value)&&value>=0&&value<5){quiz.answers[index]=value;save();render();}
+      return;
+    }
+    if(a==='pdf-finish'){finishPdfQuiz();return;}
+    if(a==='pdf-key'){pdfPreview.page=5;render();return;}
+    if(a==='pdf-retry'){startPdfQuiz(b.dataset.id);return;}
     if(a==='recommend'){const t=topics.find(x=>x.id===b.dataset.id);if(t){f={group:t.group,status:'all',search:clean(t.title)};goto('edital');}return;}
     if(a==='module'){start('practice',b.dataset.id);return;}
     if(a==='subject-sim'){start('subject',b.dataset.group);return;}
