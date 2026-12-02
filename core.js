@@ -10,7 +10,7 @@ export function createCore(D){
   const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   const day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
   const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-  const fresh=()=>({version:2,progress:{},attempts:[],sessions:[],errors:[],xp:0,best:{},sim:0,goal:60,theme:'system',timer:null,group:'pt',mode:'pomodoro',quiz:null,legacyStreak:0,legacyDay:''});
+  const fresh=()=>({version:2,progress:{},attempts:[],sessions:[],errors:[],xp:0,best:{},sim:0,goal:60,theme:'system',timer:null,group:'pt',mode:'pomodoro',quiz:null,pdfQuiz:null,pdfAttempts:[],legacyStreak:0,legacyDay:''});
   function normalize(v){
     if(!obj(v))throw Error('Formato inválido.');
     if(v.version!==undefined&&v.version!==2)throw Error('Versão incompatível.');
@@ -34,6 +34,14 @@ export function createCore(D){
     if(obj(v.timer)&&gm.has(v.timer.group)&&['pomodoro','free'].includes(v.timer.mode)&&int(v.timer.started,1,Date.now())&&int(v.timer.elapsed,0,86400)&&typeof v.timer.running==='boolean')s.timer={group:v.timer.group,mode:v.timer.mode,started:v.timer.started,elapsed:v.timer.elapsed,running:v.timer.running};
     if(obj(v.quiz)&&Array.isArray(v.quiz.items)&&v.quiz.items.length&&v.quiz.items.length<=questions.length&&['practice','exam','errors','hard','subject'].includes(v.quiz.mode)&&int(v.quiz.index,0,v.quiz.items.length-1)&&v.quiz.items.every(it=>obj(it)&&qm.has(it.id)&&Array.isArray(it.order)&&it.order.length===qm.get(it.id).options.length&&new Set(it.order).size===it.order.length&&it.order.every(i=>int(i,0,it.order.length-1))&&int(it.answer,-1,it.order.length-1))&&new Set(v.quiz.items.map(x=>x.id)).size===v.quiz.items.length)
       s.quiz={mode:v.quiz.mode,index:v.quiz.index,items:v.quiz.items.map(it=>({id:it.id,order:it.order.slice(),answer:it.answer})),finished:v.quiz.finished===true,ended:int(v.quiz.ended,1,Date.now())?v.quiz.ended:null,started:int(v.quiz.started,1,Date.now())?v.quiz.started:Date.now()};
+    const validPdfId=id=>typeof id==='string'&&/^[a-z0-9-]{1,80}$/.test(id);
+    const validPdfAnswers=a=>Array.isArray(a)&&a.length===5&&a.every(x=>int(x,-1,4));
+    if(Array.isArray(v.pdfAttempts))s.pdfAttempts=v.pdfAttempts.filter(a=>obj(a)&&validPdfId(a.id)&&validPdfAnswers(a.answers)&&int(a.score,0,5)&&day(a.day)&&int(a.seconds,0,86400)).slice(-100).map(a=>({id:a.id,answers:a.answers.slice(),score:a.score,day:a.day,seconds:a.seconds}));
+    if(obj(v.pdfQuiz)&&validPdfId(v.pdfQuiz.id)&&validPdfAnswers(v.pdfQuiz.answers)&&int(v.pdfQuiz.started,1,Date.now())&&typeof v.pdfQuiz.finished==='boolean'){
+      const ended=int(v.pdfQuiz.ended,1,Date.now())?v.pdfQuiz.ended:null;
+      const score=v.pdfQuiz.finished&&int(v.pdfQuiz.score,0,5)?v.pdfQuiz.score:null;
+      s.pdfQuiz={id:v.pdfQuiz.id,answers:v.pdfQuiz.answers.slice(),started:v.pdfQuiz.started,finished:v.pdfQuiz.finished&&!!ended,ended,score};
+    }
     return s;
   }
   function read(storage){try{const raw=storage.getItem('pmpe-v2');if(raw)return {state:normalize(JSON.parse(raw)),warning:''};const legacy=storage.getItem('pmpe');return {state:legacy?normalize(JSON.parse(legacy)):fresh(),warning:''};}catch{return {state:fresh(),warning:'Não foi possível ler o histórico local. Exporte um backup para preservar novos dados.'};}}
