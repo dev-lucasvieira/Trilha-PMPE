@@ -81,14 +81,22 @@ function mount(c,D,w,d){
   function library(){
     const visible=libraryItems.filter(r=>libraryFilter==='all'||r.group===libraryFilter);
     const controls=r=>{
-      if(publicPDFs.includes(r.id))return '<a class="primary" href="materiais/'+r.id+'.pdf" download="'+r.id+'.pdf">Baixar PDF</a><a class="upload-label" href="materiais/'+r.id+'.pdf" target="_blank" rel="noopener noreferrer">Ler PDF</a>';
-      const local=localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf');
-      return (local?btn('Baixar cópia local','local-pdf','data-id="'+r.id+'"','primary')+btn('Remover cópia local','local-remove','data-id="'+r.id+'"'):'')
-        +(remote?btn('Abrir cópia privada','pdf-open','data-id="'+r.id+'"','primary'):'')
-        +'<label class="upload-label" for="pdf-'+r.id+'">'+(local||remote?'Trocar PDF':'Anexar PDF')+'</label><input class="sr-only" id="pdf-'+r.id+'" data-pdf="'+r.id+'" type="file" accept="application/pdf,.pdf">'
-        +'<small class="pdf-status">'+(remote?'Cópia privada vinculada à sua conta.':local?'Salvo neste navegador.':cloudView.account?'Anexe sua cópia para guardar na conta.':'Anexe uma cópia para guardar neste navegador; entre para sincronizar na conta.')+'</small>';
+      const local=localPDFs.includes(r.id),remote=cloudView.account&&cloudView.ready&&fileIds.includes(r.id+'.pdf'),published=publicPDFs.includes(r.id);
+      const hasCopy=local||remote||published;
+      const completed=(s.pdfAttempts||[]).filter(a=>a.id===r.id).slice(-1)[0];
+      const quizButton=pdfAnswerKeys[r.id]&&hasCopy?btn('Responder no site','pdf-start','data-id="'+r.id+'"','primary'):'';
+      const copyButton=local?btn('Baixar minha cópia','local-pdf','data-id="'+r.id+'"'):'';
+      const publicLinks=published?'<a class="upload-label" href="materiais/'+r.id+'.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF</a>':'';
+      const upload='<label class="upload-label" for="pdf-'+r.id+'">'+(hasCopy?'Trocar minha cópia':'Adicionar minha cópia')+'</label><input class="sr-only" id="pdf-'+r.id+'" data-pdf="'+r.id+'" type="file" accept="application/pdf,.pdf">';
+      const location=remote?'PDF privado salvo na sua conta.':local?'PDF salvo neste navegador.':published?'PDF autorizado disponível no site.':'Ainda não há uma cópia vinculada a este perfil.';
+      const note=r.questions?'<small class="pdf-status">5 questões · consulte as páginas '+esc(r.questionPages||'3–4')+'; gabarito comentado nas páginas '+esc(r.answerPages||'5–6')+'. '+location+'</small>':'<small class="pdf-status">Material de consulta. '+location+'</small>';
+      const last=completed?'<small class="pdf-status">Última tentativa: '+completed.score+'/5 · '+esc(completed.day)+'</small>':'';
+      return quizButton+publicLinks+copyButton+upload+note+last;
     };
-    return header('MATERIAIS','Biblioteca','Materiais enviados e catálogo anterior, organizados por disciplina.')+'<div class="library-note"><strong>Biblioteca pessoal</strong><p>Os PDFs que não estão publicados ficam no navegador atual ou, com Supabase configurado, no espaço privado da conta. Cada usuário pode anexar sua própria cópia. Arquivos públicos só aparecem quando foram incluídos com autorização em public/materiais.</p></div><div class="library-filter">'+select('library-filter',[['all','Todas as disciplinas'],...groups.filter(g=>libraryItems.some(r=>r.group===g.id)).map(g=>[g.id,g.name])],libraryFilter,'Filtrar por matéria')+'</div><div class="library-grid">'+visible.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range)+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+controls(r)+'</div></article>').join('')+'</div>';
+    return header('MATERIAIS','Biblioteca','Abra os simulados recebidos, responda no site e acompanhe suas tentativas.')
+      +'<div class="library-note"><strong>Como funciona</strong><p>Os arquivos que você enviou ao ChatGPT não são automaticamente instalados no site. Os PDFs da HD Cursos indicam uso pessoal e vedam o repasse a terceiros; por isso, o site guarda apenas seu gabarito de respostas. Cada estudante adiciona sua própria cópia uma única vez. Com login e Supabase, ela fica privada na conta e pode ser usada em outros dispositivos; sem login, permanece neste navegador.</p></div>'
+      +'<div class="library-filter">'+select('library-filter',[['all','Todas as disciplinas'],...groups.filter(g=>libraryItems.some(r=>r.group===g.id)).map(g=>[g.id,g.name])],libraryFilter,'Filtrar por matéria')+'</div>'
+      +'<div class="library-grid">'+visible.map(r=>'<article class="panel resource"><div class="resource-top"><span class="document-icon" aria-hidden="true">PDF</span><span class="resource-meta">'+esc(r.kind)+' · '+r.pages+' páginas</span></div><small>'+esc(r.subject||name(r.group))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.scope)+'</p><p class="fine muted">'+esc(r.source)+' · '+esc(r.range||'Material complementar')+'</p>'+(r.warning?'<p class="resource-warning">'+esc(r.warning)+'</p>':'')+'<div class="resource-bottom">'+controls(r)+'</div></article>').join('')+'</div>';
   }
   function summaryPage(){
     return header('MATERIAL DE REVISÃO','Resumos','Conteúdo organizado por disciplina, com pontos de atenção e links para fontes de referência.')
