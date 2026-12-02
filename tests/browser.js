@@ -16,7 +16,7 @@ try {
   await page.locator('[data-pdf]').first().setInputFiles({name:'referencia.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\nTeste de biblioteca\n%%EOF')});await page.getByRole('button',{name:'Baixar minha cópia',exact:true}).waitFor();await page.reload();await page.getByRole('button',{name:'Baixar minha cópia',exact:true}).waitFor();const pdfDownload=page.waitForEvent('download');await page.getByRole('button',{name:'Baixar minha cópia',exact:true}).click();assert.ok((await pdfDownload).suggestedFilename().endsWith('.pdf'));
   await page.goto('http://127.0.0.1:4173/#biblioteca');
   await page.locator('#library-filter').selectOption('in');
-  const validPdf=Buffer.from('%PDF-1.4\\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<<>>/Contents 4 0 R>>endobj\\n4 0 obj<</Length 0>>stream\\n\\nendstream endobj\\ntrailer<</Root 1 0 R>>\\n%%EOF');
+  const validPdf=Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<<>>/Contents 4 0 R>>endobj\n4 0 obj<</Length 0>>stream\n\nendstream endobj\ntrailer<</Root 1 0 R>>\n%%EOF');
   await page.locator('[data-pdf="in-windows-13"]').setInputFiles({name:'informatica13.pdf',mimeType:'application/pdf',buffer:validPdf});
   await page.getByRole('button',{name:'Responder no site',exact:true}).waitFor();
   await page.getByRole('button',{name:'Responder no site',exact:true}).click();
