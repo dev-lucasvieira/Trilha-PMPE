@@ -14,7 +14,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const clients=await self.clients.matchAll({type:'window'});
  for(const client of clients){
   const url=new URL(client.url);
-  if(url.hash==='#redacao')await client.navigate(client.url).catch(()=>{});
+  if(url.hash==='#redacao')void client.navigate(client.url).catch(()=>{});
  }
 })()));
 self.addEventListener('fetch',event=>{

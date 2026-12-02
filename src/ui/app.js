@@ -339,5 +339,5 @@ mount(createCore(D),D,window,document);
 
 if('serviceWorker' in window.navigator){
  const serviceWorker=window.navigator.serviceWorker;
- serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{});
+ serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(registration=>window.navigator.onLine?registration.update():undefined).catch(()=>{});
 }
