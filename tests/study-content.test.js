@@ -9,6 +9,9 @@ import { pdfAnswerKeys } from "../src/data/pdf-simulado-keys.js";
 
 test("Resumos e biblioteca cobrem as seis matérias e os oito PDFs únicos", () => {
   assert.equal(studySummaries.length, 6);
+  const counts = Object.fromEntries(studySummaries.map(item => [item.id, item.topics.length]));
+  assert.deepEqual(counts, { pt: 18, hp: 8, rl: 4, in: 7, dc: 6, dh: 18 });
+  assert.ok(studySummaries.every(subject => subject.topics.every(topic => topic.ultima_revisao === "28/12/2026" && topic.revisao_pendente === false)));
   assert.deepEqual(new Set(studySummaries.map(x => x.id)), new Set(["pt", "hp", "rl", "in", "dc", "dh"]));
   assert.equal(receivedMaterials.length, 8);
   assert.equal(new Set(receivedMaterials.map(x => x.id)).size, receivedMaterials.length);
@@ -31,17 +34,17 @@ test("Gabaritos dos sete simulados PDF possuem cinco letras válidas", () => {
 test("Questões suplementares têm alternativas e gabaritos válidos", () => {
   assert.deepEqual(new Set(supplementalQuestions.map(x => x.module)), new Set(["pt", "hp", "rl", "in", "dc", "dh"]));
   for (const bank of supplementalQuestions) {
-    assert.ok(bank.questions.length >= 3);
+    assert.ok(bank.questions.length >= 11);
     for (const [prompt, options, correct, explanation] of bank.questions) {
       assert.ok(prompt.length > 15);
-      assert.ok(options.length >= 4);
+      assert.equal(options.length, 5);
       assert.ok(Number.isInteger(correct) && correct >= 0 && correct < options.length);
       assert.ok(explanation.length > 10);
     }
   }
 });
 
-test("Simulado por matéria sorteia até dez questões e persiste o modo", () => {
+test("Tópicos do edital e conteúdo complementar ficam separados; simulado completo tem 60 questões", () => {\n  assert.equal(D.find(module => module.id === "pt").c.length, 18);\n  assert.equal(D.find(module => module.id === "in").c.length, 7);\n  assert.equal(D.find(module => module.id === "dc").c.length, 6);\n  const core = createCore(D);\n  assert.ok(core.groups.find(group => group.id === "extra").modules.includes("geo"));\n  assert.ok(!core.groups.find(group => group.id === "hp").modules.includes("geo"));\n  const quiz = core.makeQuiz("exam");\n  assert.equal(quiz.items.length, 60);\n  for (const group of core.groups.slice(0, 6)) assert.equal(quiz.items.filter(item => core.qm.get(item.id).group === group.id).length, 10);\n});\n\ntest("Simulado por matéria sorteia até dez questões e persiste o modo", () => {
   const data = D.map(module => ({
     ...module,
     c: module.c.map(topic => topic.slice()),

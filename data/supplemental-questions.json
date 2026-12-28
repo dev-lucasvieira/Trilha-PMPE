@@ -52,6 +52,150 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": false
+      },
+      {
+        "id": "pt:17",
+        "enunciado": "Ao interpretar um texto, uma inferência adequada é aquela que",
+        "alternativas": [
+          "repete necessariamente uma frase literal do texto.",
+          "decorre de pistas textuais e não acrescenta fatos sem apoio.",
+          "substitui a opinião do autor pelo conhecimento pessoal do leitor.",
+          "dispensa a leitura do contexto e do título.",
+          "considera verdadeira qualquer informação externa relacionada ao tema."
+        ],
+        "correta": 1,
+        "explicacao": "A inferência amplia o que está explícito, mas precisa ser autorizada por pistas do texto e pelo contexto.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "pt:18",
+        "enunciado": "Na frase “Embora estivesse cansado, o candidato revisou o conteúdo”, a conjunção destacada expressa",
+        "alternativas": [
+          "causa.",
+          "consequência.",
+          "concessão.",
+          "finalidade.",
+          "conclusão."
+        ],
+        "correta": 2,
+        "explicacao": "“Embora” introduz concessão: apresenta uma circunstância que poderia impedir a ação, mas não a impede.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "pt:19",
+        "enunciado": "Assinale a alternativa em que ocorre personificação.",
+        "alternativas": [
+          "O candidato correu como um atleta.",
+          "A sala ficou silenciosa durante a prova.",
+          "O relógio marcou oito horas.",
+          "A esperança sorriu para quem persistiu.",
+          "A aprovação foi uma luz no caminho."
+        ],
+        "correta": 3,
+        "explicacao": "Personificação atribui característica ou ação humana a algo não humano: a esperança é apresentada como alguém que sorri.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "pt:20",
+        "enunciado": "Em qual alternativa a pontuação está adequada à norma-padrão?",
+        "alternativas": [
+          "Os candidatos, chegaram cedo ao local.",
+          "A comissão divulgou, o resultado ontem.",
+          "Depois da revisão, os alunos resolveram novas questões.",
+          "O fiscal explicou as regras, e entregou os cartões, aos candidatos.",
+          "O edital, publicado em setembro estabelece as datas."
+        ],
+        "correta": 2,
+        "explicacao": "A vírgula separa corretamente a expressão adverbial deslocada “Depois da revisão”. Não se separam sujeito e verbo ou verbo e complemento.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "pt:21",
+        "enunciado": "Na frase “O livro que consultei estava atualizado”, o termo “que” é",
+        "alternativas": [
+          "conjunção integrante.",
+          "pronome relativo, retomando “livro”.",
+          "conjunção causal.",
+          "partícula apassivadora.",
+          "pronome indefinido."
+        ],
+        "correta": 1,
+        "explicacao": "“Que” retoma o antecedente “livro” e introduz oração adjetiva; é pronome relativo.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "pt:22",
+        "enunciado": "A expressão “a equipe obedeceu às orientações” apresenta crase porque",
+        "alternativas": [
+          "todo plural feminino exige acento grave.",
+          "o verbo obedecer exige preposição “a” e o nome admite artigo feminino plural.",
+          "há uma locução adverbial feminina.",
+          "o verbo está no pretérito perfeito.",
+          "a palavra seguinte é um verbo."
+        ],
+        "correta": 1,
+        "explicacao": "“Obedecer” rege a preposição a; “as orientações” admite artigo. A fusão resulta em “às”.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "pt:23",
+        "enunciado": "Assinale a alternativa com concordância verbal correta.",
+        "alternativas": [
+          "Fazem dois anos que estudo.",
+          "Houveram muitos candidatos na sala.",
+          "Existe boas razões para revisar.",
+          "Devem existir bons motivos para a mudança.",
+          "A maioria dos candidato chegaram cedo."
+        ],
+        "correta": 3,
+        "explicacao": "O auxiliar “devem” concorda com o sujeito plural “bons motivos” na locução “devem existir”. O verbo existir é pessoal.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "pt:24",
+        "enunciado": "A palavra “infelizmente” é formada principalmente por",
+        "alternativas": [
+          "composição por justaposição.",
+          "derivação prefixal e sufixal a partir de “feliz”.",
+          "derivação regressiva de “feliz”.",
+          "abreviação de uma expressão.",
+          "onomatopeia."
+        ],
+        "correta": 1,
+        "explicacao": "A palavra se forma a partir de “feliz”, com os elementos derivacionais “in-” e “-mente”.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
       }
     ]
   },
@@ -108,6 +252,150 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": false
+      },
+      {
+        "id": "hp:17",
+        "enunciado": "A capitania hereditária que se desenvolveu na região de Pernambuco foi entregue a",
+        "alternativas": [
+          "Tomé de Sousa.",
+          "Duarte Coelho.",
+          "Mem de Sá.",
+          "Martim Afonso de Sousa.",
+          "Estácio de Sá."
+        ],
+        "correta": 1,
+        "explicacao": "Duarte Coelho foi o donatário da capitania de Pernambuco e participou da organização inicial da colonização.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "hp:18",
+        "enunciado": "A economia açucareira colonial em Pernambuco caracterizou-se principalmente por",
+        "alternativas": [
+          "pequena propriedade policultora voltada ao mercado interno.",
+          "produção industrial urbana e trabalho assalariado predominante.",
+          "latifúndio, monocultura exportadora e trabalho escravizado.",
+          "mineração de ouro como principal atividade.",
+          "comércio sem conexão com o Atlântico."
+        ],
+        "correta": 2,
+        "explicacao": "O complexo açucareiro articulou grandes propriedades, monocultura exportadora, engenhos e escravização de trabalhadores.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "hp:19",
+        "enunciado": "O governo de João Maurício de Nassau no Brasil neerlandês ocorreu entre",
+        "alternativas": [
+          "1530 e 1534.",
+          "1580 e 1589.",
+          "1630 e 1637.",
+          "1637 e 1644.",
+          "1645 e 1654."
+        ],
+        "correta": 3,
+        "explicacao": "Nassau governou o domínio neerlandês a partir de 1637 e deixou o governo em 1644.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "hp:20",
+        "enunciado": "A Insurreição Pernambucana teve início em 1645 e resultou na",
+        "alternativas": [
+          "fundação de Olinda.",
+          "independência do Brasil.",
+          "expulsão dos neerlandeses em 1654.",
+          "proclamação da República em Pernambuco.",
+          "criação da capitania hereditária."
+        ],
+        "correta": 2,
+        "explicacao": "A insurreição começou em 1645 e culminou com a saída dos holandeses do Recife em 1654.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "hp:21",
+        "enunciado": "A Guerra dos Mascates relaciona-se diretamente às tensões entre",
+        "alternativas": [
+          "comerciantes do Recife e setores da aristocracia rural de Olinda.",
+          "mineradores de Minas Gerais e tropeiros paulistas.",
+          "portugueses e espanhóis pela fronteira Sul.",
+          "militares republicanos e monarquistas em 1889.",
+          "senhores de engenho e tropas neerlandesas em 1630."
+        ],
+        "correta": 0,
+        "explicacao": "A disputa envolveu interesses econômicos e políticos entre comerciantes do Recife e a elite rural de Olinda.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "hp:22",
+        "enunciado": "A Revolução Pernambucana de 1817 destacou-se por defender",
+        "alternativas": [
+          "a restauração do domínio neerlandês.",
+          "uma experiência republicana e maior autonomia política.",
+          "a volta do sistema de capitanias hereditárias.",
+          "a centralização do poder nas Cortes portuguesas.",
+          "a anexação de Pernambuco à Bahia."
+        ],
+        "correta": 1,
+        "explicacao": "O movimento de 1817 instalou um governo provisório republicano e expressou críticas ao centralismo e à tributação.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "hp:23",
+        "enunciado": "A Confederação do Equador, em 1824, teve como uma de suas motivações",
+        "alternativas": [
+          "a oposição à centralização imperial e à Constituição outorgada.",
+          "a defesa da recolonização portuguesa em Pernambuco.",
+          "a reação ao fim da escravidão em 1888.",
+          "a disputa pela criação das capitanias hereditárias.",
+          "a oposição à proclamação da República de 1889."
+        ],
+        "correta": 0,
+        "explicacao": "O movimento republicano e federalista reagiu à concentração do poder imperial e à Constituição de 1824.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "hp:24",
+        "enunciado": "Frevo e maracatu devem ser estudados como",
+        "alternativas": [
+          "modas musicais recentes sem relação com a história local.",
+          "manifestações culturais ligadas à formação histórica e social de Pernambuco.",
+          "rituais exclusivamente rurais criados no século XXI.",
+          "expressões culturais originárias apenas da região Sul.",
+          "termos que designam o mesmo gênero musical."
+        ],
+        "correta": 1,
+        "explicacao": "Frevo e maracatu são expressões culturais distintas, construídas em contextos históricos pernambucanos e marcadas por múltiplas matrizes.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
       }
     ]
   },
@@ -181,6 +469,150 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": false
+      },
+      {
+        "id": "rl:18",
+        "enunciado": "A negação lógica de “Todos os candidatos foram aprovados” é",
+        "alternativas": [
+          "nenhum candidato foi aprovado.",
+          "todos os candidatos foram reprovados.",
+          "pelo menos um candidato não foi aprovado.",
+          "exatamente metade foi aprovada.",
+          "algum candidato foi aprovado."
+        ],
+        "correta": 2,
+        "explicacao": "A negação de uma afirmação universal é existencial: existe ao menos um candidato que não foi aprovado.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "rl:19",
+        "enunciado": "A proposição condicional p → q é logicamente equivalente a",
+        "alternativas": [
+          "p ∧ q.",
+          "¬p ∨ q.",
+          "p ∨ ¬q.",
+          "¬p ∧ q.",
+          "q → p."
+        ],
+        "correta": 1,
+        "explicacao": "A condicional só é falsa quando p é verdadeira e q é falsa; por isso equivale a ¬p ∨ q.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "rl:20",
+        "enunciado": "A contrapositiva de “Se estudo, então melhoro meu desempenho” é",
+        "alternativas": [
+          "Se melhoro meu desempenho, então estudo.",
+          "Se não estudo, então não melhoro meu desempenho.",
+          "Se não melhoro meu desempenho, então não estudo.",
+          "Estudo se, e somente se, melhoro meu desempenho.",
+          "Não estudo e não melhoro meu desempenho."
+        ],
+        "correta": 2,
+        "explicacao": "A contrapositiva de p → q é ¬q → ¬p e mantém equivalência lógica com a proposição inicial.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "rl:21",
+        "enunciado": "Considere: “Todo agente é servidor público. Ana é agente.” A conclusão logicamente necessária é",
+        "alternativas": [
+          "Ana pode não ser servidora pública.",
+          "Ana é servidora pública.",
+          "Todo servidor público é agente.",
+          "Nenhum agente é servidor público.",
+          "Ana é chefe de todos os agentes."
+        ],
+        "correta": 1,
+        "explicacao": "Se todos os agentes pertencem ao conjunto dos servidores públicos e Ana é agente, Ana também pertence a esse conjunto.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "rl:22",
+        "enunciado": "Em uma turma, 28 alunos estudam Português, 19 estudam História e 8 estudam ambas. Quantos estudam pelo menos uma dessas matérias?",
+        "alternativas": [
+          "31",
+          "39",
+          "47",
+          "55",
+          "11"
+        ],
+        "correta": 1,
+        "explicacao": "Pela inclusão-exclusão: 28 + 19 − 8 = 39.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "rl:23",
+        "enunciado": "Quantas permutações distintas podem ser formadas com cinco objetos diferentes, usando todos eles?",
+        "alternativas": [
+          "25",
+          "60",
+          "100",
+          "120",
+          "240"
+        ],
+        "correta": 3,
+        "explicacao": "Permutação simples de cinco elementos distintos é 5! = 120.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "rl:24",
+        "enunciado": "Ao escolher 2 pessoas entre 5, sem considerar a ordem, o número de grupos possíveis é",
+        "alternativas": [
+          "5",
+          "10",
+          "15",
+          "20",
+          "25"
+        ],
+        "correta": 1,
+        "explicacao": "Combinação de 5 elementos tomados 2 a 2: 5!/(2!·3!) = 10.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "rl:25",
+        "enunciado": "Uma urna contém 3 bolas vermelhas e 2 azuis. Retirando uma bola ao acaso, a probabilidade de sair azul é",
+        "alternativas": [
+          "1/5",
+          "2/5",
+          "3/5",
+          "1/2",
+          "2/3"
+        ],
+        "correta": 1,
+        "explicacao": "Há 2 resultados favoráveis entre 5 bolas equiprováveis; a probabilidade é 2/5.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
       }
     ]
   },
@@ -254,6 +686,150 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": false
+      },
+      {
+        "id": "in:18",
+        "enunciado": "Uma intranet é melhor definida como",
+        "alternativas": [
+          "uma rede pública mundial sem controle de acesso.",
+          "uma rede privada que usa tecnologias de internet no ambiente de uma organização.",
+          "um programa para editar planilhas.",
+          "um tipo de memória volátil.",
+          "um mecanismo de busca na web."
+        ],
+        "correta": 1,
+        "explicacao": "A intranet utiliza tecnologias e protocolos de internet em ambiente privado, com acesso controlado.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "in:19",
+        "enunciado": "Qual serviço tem como função principal traduzir nomes de domínio em endereços IP?",
+        "alternativas": [
+          "DNS.",
+          "FTP.",
+          "SMTP.",
+          "PDF.",
+          "Bluetooth."
+        ],
+        "correta": 0,
+        "explicacao": "O DNS resolve nomes de domínio para endereços IP, permitindo localizar serviços de rede.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "in:20",
+        "enunciado": "Um e-mail que imita uma comunicação bancária e direciona o usuário a uma página falsa para capturar senha é exemplo de",
+        "alternativas": [
+          "desfragmentação.",
+          "phishing.",
+          "backup incremental.",
+          "compactação.",
+          "criptografia assimétrica."
+        ],
+        "correta": 1,
+        "explicacao": "Phishing é uma técnica de engenharia social que tenta obter informações ao induzir a vítima a clicar ou fornecer dados.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "in:21",
+        "enunciado": "Qual prática fortalece a proteção de uma conta de e-mail?",
+        "alternativas": [
+          "Reutilizar a mesma senha em todos os serviços.",
+          "Desativar atualizações de segurança.",
+          "Compartilhar códigos de autenticação com colegas.",
+          "Ativar autenticação multifator e usar senha exclusiva.",
+          "Salvar a senha em qualquer computador público."
+        ],
+        "correta": 3,
+        "explicacao": "Autenticação multifator e senhas exclusivas reduzem o risco de comprometimento de contas.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "in:22",
+        "enunciado": "A diferença entre backup completo e incremental é que o incremental",
+        "alternativas": [
+          "copia sempre todos os dados selecionados.",
+          "copia alterações desde o último backup realizado.",
+          "dispensa qualquer backup anterior para restaurar arquivos.",
+          "apaga automaticamente o arquivo original.",
+          "é apenas uma sincronização de tela."
+        ],
+        "correta": 1,
+        "explicacao": "Backup incremental guarda alterações desde o último backup, que pode ser completo ou incremental, conforme a cadeia adotada.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "in:23",
+        "enunciado": "Qual componente é memória volátil, utilizada pelo sistema enquanto os programas estão em execução?",
+        "alternativas": [
+          "SSD.",
+          "HD.",
+          "Memória RAM.",
+          "DVD.",
+          "Pendrive."
+        ],
+        "correta": 2,
+        "explicacao": "RAM é memória de trabalho volátil; seu conteúdo é perdido quando a alimentação é desligada.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "in:24",
+        "enunciado": "No Excel ou Calc, qual fórmula soma os valores das células A1 até A5 na versão em português?",
+        "alternativas": [
+          "=CONTAR(A1:A5)",
+          "=SOMA(A1:A5)",
+          "=MÉDIA(A1:A5)",
+          "=MÁXIMO(A1:A5)",
+          "=SE(A1:A5)"
+        ],
+        "correta": 1,
+        "explicacao": "A função SOMA adiciona os valores do intervalo indicado. A sintaxe pode variar conforme idioma e configuração regional.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "in:25",
+        "enunciado": "No Windows 11, qual atalho abre diretamente o Gerenciador de Tarefas?",
+        "alternativas": [
+          "Win+E",
+          "Ctrl+P",
+          "Ctrl+Shift+Esc",
+          "Alt+F4",
+          "Win+L"
+        ],
+        "correta": 2,
+        "explicacao": "Ctrl+Shift+Esc abre diretamente o Gerenciador de Tarefas.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
       }
     ]
   },
@@ -327,6 +903,150 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": true
+      },
+      {
+        "id": "dc:18",
+        "enunciado": "Conforme o art. 1º da Constituição Federal, é fundamento da República Federativa do Brasil",
+        "alternativas": [
+          "a erradicação da pobreza.",
+          "a garantia do desenvolvimento nacional.",
+          "a dignidade da pessoa humana.",
+          "a prevalência dos direitos humanos.",
+          "a defesa da paz."
+        ],
+        "correta": 2,
+        "explicacao": "A dignidade da pessoa humana está entre os fundamentos do art. 1º; outros itens correspondem a objetivos ou princípios de relações internacionais.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dc:19",
+        "enunciado": "O remédio constitucional destinado a viabilizar o exercício de direito ou liberdade constitucional prejudicado pela ausência de norma regulamentadora é",
+        "alternativas": [
+          "habeas corpus.",
+          "habeas data.",
+          "mandado de injunção.",
+          "ação popular.",
+          "mandado de segurança coletivo."
+        ],
+        "correta": 2,
+        "explicacao": "O mandado de injunção enfrenta omissão normativa que inviabiliza o exercício de direitos e liberdades constitucionais.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dc:20",
+        "enunciado": "O habeas data destina-se, nos termos constitucionais, a",
+        "alternativas": [
+          "proteger a liberdade de locomoção.",
+          "conhecer ou retificar informações relativas à pessoa do impetrante em registros de entidades governamentais ou de caráter público.",
+          "anular qualquer ato administrativo discricionário.",
+          "proteger exclusivamente o patrimônio público.",
+          "substituir ação penal pública."
+        ],
+        "correta": 1,
+        "explicacao": "Habeas data protege o acesso e a retificação de dados pessoais constantes de registros ou bancos de dados governamentais ou de caráter público.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dc:21",
+        "enunciado": "A ação popular pode ser proposta por cidadão para anular ato lesivo",
+        "alternativas": [
+          "somente à liberdade de locomoção.",
+          "à propriedade particular de qualquer pessoa.",
+          "ao patrimônio público, à moralidade administrativa, ao meio ambiente ou ao patrimônio histórico-cultural.",
+          "apenas à organização interna dos tribunais.",
+          "exclusivamente a contratos privados."
+        ],
+        "correta": 2,
+        "explicacao": "O art. 5º, LXXIII, prevê ação popular para proteção dos bens e valores indicados na Constituição.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dc:22",
+        "enunciado": "Entre os princípios expressos no caput do art. 37 da Constituição estão",
+        "alternativas": [
+          "legalidade, pessoalidade, sigilo, supremacia e eficiência.",
+          "legalidade, impessoalidade, moralidade, publicidade e eficiência.",
+          "hierarquia, disciplina, soberania, publicidade e economia.",
+          "moralidade, censura, publicidade, autonomia e eficiência.",
+          "legalidade, seletividade, sigilo, hierarquia e disciplina."
+        ],
+        "correta": 1,
+        "explicacao": "O art. 37 estabelece legalidade, impessoalidade, moralidade, publicidade e eficiência (LIMPE).",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dc:23",
+        "enunciado": "Segundo o art. 42 da Constituição Federal, os membros das Polícias Militares e dos Corpos de Bombeiros Militares dos Estados são",
+        "alternativas": [
+          "servidores civis sem regime constitucional específico.",
+          "instituições temporárias subordinadas ao Poder Judiciário.",
+          "militares dos Estados, organizados com base na hierarquia e disciplina.",
+          "integrantes das Forças Armadas em qualquer situação.",
+          "agentes políticos eleitos."
+        ],
+        "correta": 2,
+        "explicacao": "O art. 42 qualifica seus membros como militares dos Estados e prevê organização baseada em hierarquia e disciplina.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dc:24",
+        "enunciado": "A Constituição estabelece que os Poderes da União são",
+        "alternativas": [
+          "subordinados entre si e exercidos pelo Presidente.",
+          "Legislativo, Executivo e Judiciário, independentes e harmônicos entre si.",
+          "Legislativo, Ministério Público e Forças Armadas.",
+          "Executivo, Judiciário e Defensoria Pública.",
+          "Judiciário, Polícia Militar e Congresso Nacional."
+        ],
+        "correta": 1,
+        "explicacao": "O art. 2º estabelece os Poderes Legislativo, Executivo e Judiciário, independentes e harmônicos entre si.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dc:25",
+        "enunciado": "A forma de Estado adotada pela Constituição Federal de 1988 é",
+        "alternativas": [
+          "unitária.",
+          "confederativa.",
+          "federativa.",
+          "monárquica.",
+          "parlamentar pura."
+        ],
+        "correta": 2,
+        "explicacao": "A República Federativa do Brasil adota forma federativa, com entes autônomos nos termos constitucionais.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
       }
     ]
   },
@@ -400,6 +1120,150 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": true
+      },
+      {
+        "id": "dh:36",
+        "enunciado": "A Declaração Universal dos Direitos Humanos foi proclamada pela Assembleia Geral da ONU em",
+        "alternativas": [
+          "1945.",
+          "1948.",
+          "1951.",
+          "1966.",
+          "1988."
+        ],
+        "correta": 1,
+        "explicacao": "A Declaração Universal dos Direitos Humanos foi adotada em 10 de dezembro de 1948.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dh:37",
+        "enunciado": "Nos termos do art. 5º, § 3º, da Constituição, tratados de Direitos Humanos equivalem a emendas constitucionais quando aprovados",
+        "alternativas": [
+          "em turno único, por maioria simples, em uma das Casas.",
+          "em cada Casa do Congresso, em dois turnos, por três quintos dos votos dos respectivos membros.",
+          "por decreto do Presidente da República, sem participação do Congresso.",
+          "por maioria absoluta em sessão conjunta, em turno único.",
+          "por decisão do Supremo Tribunal Federal."
+        ],
+        "correta": 1,
+        "explicacao": "O rito qualificado exige aprovação em cada Casa, em dois turnos, por três quintos dos votos de seus membros.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dh:38",
+        "enunciado": "Para os efeitos do Estatuto da Criança e do Adolescente, considera-se criança a pessoa",
+        "alternativas": [
+          "com até 14 anos completos.",
+          "com menos de 12 anos de idade.",
+          "entre 12 e 18 anos.",
+          "com menos de 18 anos, sem distinção.",
+          "entre 15 e 29 anos."
+        ],
+        "correta": 1,
+        "explicacao": "O ECA define criança como pessoa com menos de 12 anos e adolescente como aquela entre 12 e 18 anos, observadas hipóteses legais.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dh:39",
+        "enunciado": "Na Lei nº 13.869/2019, a configuração dos crimes de abuso de autoridade exige finalidade específica de",
+        "alternativas": [
+          "obter promoção funcional, em qualquer hipótese.",
+          "prejudicar outrem, beneficiar a si ou terceiro, ou agir por mero capricho ou satisfação pessoal.",
+          "aplicar uma lei cuja interpretação seja controversa.",
+          "realizar qualquer ato administrativo posteriormente anulado.",
+          "cometer necessariamente outro crime mais grave."
+        ],
+        "correta": 1,
+        "explicacao": "A lei prevê finalidades específicas no art. 1º, § 1º. O § 2º esclarece que divergência de interpretação, por si só, não configura abuso.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dh:40",
+        "enunciado": "A Lei Maria da Penha reconhece como formas de violência doméstica e familiar contra a mulher",
+        "alternativas": [
+          "apenas a violência física e a sexual.",
+          "física, psicológica, sexual, patrimonial e moral.",
+          "somente a violência praticada em via pública.",
+          "exclusivamente a violência patrimonial.",
+          "apenas as condutas que resultem em lesão corporal."
+        ],
+        "correta": 1,
+        "explicacao": "O art. 7º da Lei nº 11.340/2006 reconhece cinco formas: física, psicológica, sexual, patrimonial e moral.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dh:41",
+        "enunciado": "A Constituição Federal determina que a prática do racismo constitui crime",
+        "alternativas": [
+          "afiançável e prescritível.",
+          "inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei.",
+          "de menor potencial ofensivo em qualquer situação.",
+          "punível apenas com multa administrativa.",
+          "que depende de autorização do ofendido para ação penal."
+        ],
+        "correta": 1,
+        "explicacao": "O art. 5º, XLII, qualifica o racismo como crime inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dh:42",
+        "enunciado": "Sobre a Lei nº 9.455/1997, que define os crimes de tortura, assinale a alternativa correta.",
+        "alternativas": [
+          "A lei só pode ser aplicada quando a vítima é servidor público.",
+          "A lei prevê diferentes modalidades de tortura e circunstâncias específicas para sua configuração.",
+          "Toda divergência disciplinar caracteriza tortura.",
+          "A tortura é exclusivamente uma infração administrativa.",
+          "A lei foi revogada pelo Estatuto da Pessoa Idosa."
+        ],
+        "correta": 1,
+        "explicacao": "A Lei nº 9.455/1997 descreve modalidades diversas de tortura; a análise deve observar os elementos específicos de cada tipo penal.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
+      },
+      {
+        "id": "dh:43",
+        "enunciado": "Conforme a Lei nº 10.741/2003, considera-se pessoa idosa aquela com idade",
+        "alternativas": [
+          "igual ou superior a 55 anos.",
+          "igual ou superior a 60 anos.",
+          "superior a 65 anos apenas.",
+          "entre 60 e 80 anos, exclusivamente.",
+          "igual ou superior a 70 anos."
+        ],
+        "correta": 1,
+        "explicacao": "O Estatuto da Pessoa Idosa considera pessoa idosa quem tem idade igual ou superior a 60 anos.",
+        "fonte": "Questão autoral alinhada ao Edital PMPE nº 001/2026, Anexo II. Não é questão oficial da AOCP.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "origem": "autoral"
       }
     ]
   }

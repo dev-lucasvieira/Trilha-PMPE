@@ -19,17 +19,17 @@ Plataforma independente de apoio à preparação para o concurso de Soldado da P
 
 A identidade visual própria usa azul-marinho (disciplina e confiança), verde (crescimento) e dourado (conquistas). O símbolo representa uma trilha dentro de um escudo abstrato, sem reproduzir o brasão oficial da PMPE. O lema visual é **Estude · Revise · Avance**.
 
-## Áreas do site
+## Concurso de Soldado — referência do edital 2026\n\nA trilha foi verticalizada pelo **Edital de Abertura nº 001/2026**, com base no programa do Anexo II para Soldado. A prova prevista no cronograma consultado é **21/02/2027**, sujeita a comunicados e retificações da organizadora. A objetiva possui 60 questões, 10 por cada uma das seis matérias, e a redação vale 40 pontos. Os mínimos eliminatórios incluem 30% em cada bloco objetivo, pelo menos 18/60 no total, nenhum zero nas matérias e 12/40 na redação. Consulte a publicação oficial: [edital em PDF](https://arquivos-site.institutoaocp.org.br/publicacoes/2900b54e-fae0-462e-8a77-58784523dfa0.pdf) · [área do concurso no AOCP](https://www.institutoaocp.org.br/concursos/714).\n\n**Data-base jurídica:** o edital determina a aplicação da legislação em vigor na data de sua publicação (29/09/2026), sem prejuízo de retificações e comunicados. Resumos não substituem o texto consolidado da lei.\n\n## Áreas do site
 
 - **Visão geral:** progresso, tempo de estudo, acertos, erros e metas.
 - **Trilha de estudo:** tópicos e acompanhamento por disciplina.
 - **Questões:** prática, simulado completo e caderno de erros.
 - **Simulados:** tentativas separadas por cada uma das seis matérias principais e um simulado geral.
-- **Resumos:** revisões autorais, com links para legislação e fontes de referência.
+- **Resumos:** conteúdo expandido e estruturado nos 61 tópicos do programa do edital, com explicações, pontos de atenção e fontes oficiais. A trilha principal separa os três blocos; Geografia permanece como complemento.
 - **Biblioteca:** catálogo anterior preservado e oito materiais únicos recebidos nesta etapa (um dos nove uploads era duplicado). Os sete mini simulados abrem em um leitor do PDF pessoal acompanhado de folha de respostas A–E, correção pelo gabarito e histórico de tentativas; a apostila fica como consulta.
 - **Cronômetro e dados:** sessões, preferências, exportação e importação de backup.
 
-As questões extras deste upgrade são autorais e foram escritas a partir dos temas dos materiais recebidos; não reproduzem integralmente as questões comerciais dos PDFs. Os nove uploads incluíram dois arquivos de Informática 13 com SHA-256 idêntico, por isso o catálogo mantém uma única entrada.
+As questões suplementares são autorais e alinhadas ao Anexo II; são identificadas no sistema como treino, não são questões oficiais da AOCP e não reproduzem integralmente as questões comerciais dos PDFs. Os nove uploads incluíram dois arquivos de Informática 13 com SHA-256 idêntico, por isso o catálogo mantém uma única entrada.
 
 ## Materiais PDF e direitos de distribuição
 

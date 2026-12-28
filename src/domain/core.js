@@ -1,7 +1,7 @@
 import { normalizeEssays } from './redacao-state.js';
 export function createCore(D){
   'use strict';
-  const groups=[['pt','Língua Portuguesa',['pt']],['rl','Raciocínio Lógico',['rl']],['in','Informática',['in']],['dc','Direito Constitucional',['dc']],['dh','Direitos Humanos e Legislação Extravagante',['dh']],['hp','História e Geografia de Pernambuco',['hp','co','nh','rv','rp','geo']],['extra','Redação e etapas do concurso',['rd','dp']]].map(([id,name,modules])=>({id,name,modules}));
+  const groups=[['pt','Língua Portuguesa',['pt']],['rl','Raciocínio Lógico',['rl']],['in','Informática',['in']],['dc','Direito Constitucional',['dc']],['dh','Direitos Humanos e Legislação Extravagante',['dh']],['hp','História de Pernambuco',['hp','co','nh','rv','rp']],['extra','Conteúdo complementar',['geo','rd','dp']]].map(([id,name,modules])=>({id,name,modules}));
   const statuses=['Pendente','Estudado','Revisado','Dominado'];
   const group=id=>groups.find(g=>g.modules.includes(id)).id;
   const topics=D.flatMap(m=>m.c.map((c,i)=>({id:m.id+':'+i,module:m.id,title:c[0],body:c[1],group:group(m.id),...c.meta})));
