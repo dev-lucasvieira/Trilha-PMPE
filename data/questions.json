@@ -1069,6 +1069,188 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": false
+      },
+      {
+        "id": "pt:4",
+        "titulo": "Compreensão e interpretação de textos",
+        "conteudo": "Compreender é localizar informações expressas; interpretar é construir inferências autorizadas pelo texto e pelo contexto.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Diferencie informação explícita de inferência.",
+          "Procure evidência textual para cada conclusão."
+        ]
+      },
+      {
+        "id": "pt:5",
+        "titulo": "Gêneros e tipologias textuais",
+        "conteudo": "Gêneros atendem a finalidades sociais; tipologias organizam sequências narrativas, descritivas, expositivas, argumentativas e injuntivas.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Gênero e tipologia não são sinônimos.",
+          "Observe finalidade, interlocutor e organização."
+        ]
+      },
+      {
+        "id": "pt:6",
+        "titulo": "Figuras de linguagem",
+        "conteudo": "Metáfora, comparação, metonímia, hipérbole, eufemismo, ironia e personificação produzem efeitos de sentido.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Analise o efeito da figura no contexto.",
+          "Diferencie sentido literal e figurado."
+        ]
+      },
+      {
+        "id": "pt:7",
+        "titulo": "Ortografia oficial",
+        "conteudo": "Revise grafia, emprego de letras e hífen conforme a norma ortográfica oficial.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Consulte vocabulário confiável em caso de dúvida.",
+          "Não confunda pronúncia regional com grafia."
+        ]
+      },
+      {
+        "id": "pt:8",
+        "titulo": "Acentuação gráfica",
+        "conteudo": "Estude regras de oxítonas, paroxítonas, proparoxítonas, hiatos e acentos diferenciais.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Toda proparoxítona é acentuada.",
+          "Observe sílaba tônica e terminação."
+        ]
+      },
+      {
+        "id": "pt:9",
+        "titulo": "Classes de palavras",
+        "conteudo": "Substantivo, adjetivo, verbo, advérbio, pronome, preposição e conjunção podem exercer funções distintas conforme o contexto.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Identifique a função da palavra na frase.",
+          "Diferencie classe gramatical e função sintática."
+        ]
+      },
+      {
+        "id": "pt:10",
+        "titulo": "Análise sintática do período",
+        "conteudo": "Localize verbos e identifique sujeito, predicado, complementos, adjuntos e orações coordenadas ou subordinadas.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Objeto direto não exige preposição regida; objeto indireto exige.",
+          "Não confunda complemento nominal e adjunto adnominal."
+        ]
+      },
+      {
+        "id": "pt:11",
+        "titulo": "Funções de “que” e “se”",
+        "conteudo": "“Que” e “se” podem exercer funções morfológicas e sintáticas diferentes conforme a estrutura.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "“Que” pode ser pronome relativo ou conjunção integrante.",
+          "Diferencie partícula apassivadora e índice de indeterminação do sujeito."
+        ]
+      },
+      {
+        "id": "pt:12",
+        "titulo": "Coesão e coerência",
+        "conteudo": "Coesão conecta termos e trechos; coerência garante progressão lógica e unidade de sentido.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Verifique o referente de pronomes e expressões.",
+          "Avalie a relação lógica entre as ideias."
+        ]
+      },
+      {
+        "id": "pt:13",
+        "titulo": "Pontuação",
+        "conteudo": "A pontuação organiza a sintaxe e o discurso, indicando enumeração, explicação, vocativo, aposto e relações entre orações.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Não separe sujeito e verbo por vírgula.",
+          "Observe o papel de dois-pontos, ponto e vírgula e travessão."
+        ]
+      },
+      {
+        "id": "pt:14",
+        "titulo": "Regência verbal e nominal",
+        "conteudo": "Estude as preposições exigidas por verbos e nomes em cada sentido de uso.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "A regência interfere na ocorrência de crase.",
+          "Memorize usos frequentes e confira o contexto."
+        ]
+      },
+      {
+        "id": "pt:15",
+        "titulo": "Estrutura e formação de palavras",
+        "conteudo": "Analise radical, afixos e desinências; revise derivação e composição.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Derivação pode ser prefixal, sufixal ou parassintética.",
+          "Na composição, diferencie justaposição e aglutinação."
+        ]
+      },
+      {
+        "id": "pt:16",
+        "titulo": "Significação das palavras",
+        "conteudo": "Sinonímia, antonímia, polissemia, homonímia, paronímia e ambiguidade dependem do contexto.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Um sinônimo deve preservar o sentido do trecho.",
+          "Polissemia reúne sentidos relacionados de uma palavra."
+        ]
+      },
+      {
+        "id": "pt:17",
+        "titulo": "Variação linguística",
+        "conteudo": "A língua apresenta variações regionais, sociais, históricas e situacionais; adequação depende do contexto comunicativo.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Variação não significa inferioridade linguística.",
+          "Diferencie norma-padrão e diversidade de usos."
+        ]
       }
     ],
     "q": [
@@ -1643,6 +1825,45 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": false
+      },
+      {
+        "id": "in:4",
+        "titulo": "Internet, intranet e protocolos de rede",
+        "conteudo": "Internet conecta redes globalmente; intranet restringe o ambiente a uma organização; serviços usam protocolos como HTTP/HTTPS e DNS.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "DNS resolve nomes em endereços IP.",
+          "HTTPS protege a comunicação, mas não garante que o site seja honesto."
+        ]
+      },
+      {
+        "id": "in:5",
+        "titulo": "Computação em nuvem e colaboração",
+        "conteudo": "SaaS, PaaS e IaaS oferecem níveis distintos de serviço; compartilhamento e sincronização exigem controle de permissões.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Sincronização não substitui backup independente.",
+          "Atribua apenas as permissões necessárias."
+        ]
+      },
+      {
+        "id": "in:6",
+        "titulo": "Hardware, arquivos e periféricos",
+        "conteudo": "Diferencie memória RAM, SSD/HD, processador, sistema operacional, arquivos, diretórios e periféricos.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "RAM é volátil; SSD e HD mantêm dados sem energia.",
+          "Periféricos podem ser de entrada, saída ou entrada/saída."
+        ]
       }
     ],
     "q": [
@@ -1930,6 +2151,32 @@
         "ultima_revisao": null,
         "revisao_pendente": true,
         "revisao_juridica_pendente": true
+      },
+      {
+        "id": "dc:4",
+        "titulo": "Princípios fundamentais, direitos e garantias",
+        "conteudo": "Estude fundamentos da República, objetivos fundamentais e direitos individuais, coletivos e sociais previstos na Constituição.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "Não confunda fundamentos (art. 1º), objetivos (art. 3º) e princípios internacionais (art. 4º).",
+          "Direitos e garantias têm conteúdos distintos, mas complementares."
+        ]
+      },
+      {
+        "id": "dc:5",
+        "titulo": "Organização do Estado, Administração Pública e Poderes",
+        "conteudo": "Revise federação, competências, administração pública, Poderes e funções essenciais à Justiça.",
+        "fonte": "Edital PMPE nº 001/2026 — Anexo II. Atualização editorial em 28/12/2026.",
+        "ultima_revisao": "2026-12-28",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false,
+        "pontos_de_atencao": [
+          "O art. 37 prevê legalidade, impessoalidade, moralidade, publicidade e eficiência.",
+          "Legislativo, Executivo e Judiciário são independentes e harmônicos."
+        ]
       }
     ],
     "q": [
