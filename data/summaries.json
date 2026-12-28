@@ -2,108 +2,355 @@
   {
     "id": "pt",
     "title": "Língua Portuguesa",
-    "intro": "Resumo inicial de revisão. Use o edital vigente para conferir a lista completa de tópicos exigidos.",
+    "intro": "Programa completo de Português do Anexo II. Estude primeiro a compreensão do texto, depois a estrutura gramatical e, por fim, revise os efeitos de sentido. Em cada assunto, procure justificar a resposta com uma regra e uma evidência do enunciado.",
+    "edital": "Edital de Abertura nº 001/2026 — Soldado da PMPE, Anexo II",
+    "dataBase": "29/09/2026",
+    "reviewDate": "28/12/2026",
     "topics": [
       {
-        "title": "Interpretação e compreensão de textos",
-        "body": "Identifique o tema, a ideia central, a finalidade comunicativa e o ponto de vista do autor. Diferencie informação explícita de inferência: inferir é concluir a partir de pistas do texto, sem acrescentar fatos que ele não permite.",
+        "title": "Compreensão e interpretação de textos",
+        "body": "Compreender é localizar informações expressas; interpretar é construir conclusões autorizadas pelo conjunto de palavras, contexto, finalidade e organização. Identifique tema, tese, interlocutor e intenção comunicativa.",
         "points": [
-          "Observe título, conectivos, pronomes e palavras que retomam ideias anteriores.",
-          "Em itens de certo/errado, compare a afirmação com o texto; uma palavra absoluta pode alterar o sentido.",
-          "Não confunda opinião do autor com informação apresentada como dado."
+          "Diferencie informação explícita de inferência; a inferência precisa de pistas textuais.",
+          "Não acrescente fatos externos nem confunda a opinião do autor com a fala de uma personagem."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       },
       {
-        "title": "Coesão, coerência e sentido",
-        "body": "Coesão é a ligação linguística entre partes do texto; coerência é a construção de sentido global. Conjunções e locuções conjuntivas indicam relações como causa, consequência, oposição, condição, concessão e conclusão.",
+        "title": "Gêneros e tipologias textuais",
+        "body": "Gêneros são formas sociais de comunicação, reconhecidas por finalidade, interlocutores, circulação e organização. Tipologias descrevem sequências narrativas, descritivas, expositivas, argumentativas e injuntivas.",
         "points": [
-          "Mas/porém: oposição; portanto/logo: conclusão; porque: causa ou explicação, conforme o contexto.",
-          "A referência pronominal e a substituição lexical evitam repetição e mantêm a continuidade temática.",
-          "A troca de um conectivo pode mudar a relação lógica entre as orações."
+          "Pergunte para que o texto foi produzido e a quem se dirige.",
+          "Gênero e tipologia não são sinônimos: uma notícia pode combinar exposição e narração."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       },
       {
-        "title": "Revisão gramatical",
-        "body": "Estude o emprego de classes de palavras, tempos e modos verbais, concordância, regência, crase, pontuação e colocação pronominal sempre observando o efeito no contexto.",
+        "title": "Figuras de linguagem",
+        "body": "Metáfora, comparação, metonímia, hipérbole, eufemismo, ironia e personificação são recursos que produzem efeitos expressivos. O sentido depende do contexto, não apenas de uma palavra isolada.",
         "points": [
-          "Analise a estrutura da oração antes de marcar concordância ou regência.",
-          "A crase depende da combinação da preposição a com o artigo a ou pronomes iniciados por a.",
-          "A pontuação organiza a sintaxe; não separe sujeito e verbo por vírgula."
+          "Metáfora associa sentidos implicitamente; comparação explicita a aproximação.",
+          "Personificação atribui características humanas a seres ou ideias não humanos."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Semântica, conectivos e relações de sentido",
+        "body": "Conectivos indicam relações lógico-discursivas como adição, oposição, causa, consequência, condição, concessão, finalidade e conclusão. A troca de um conectivo pode alterar o raciocínio do período.",
+        "points": [
+          "Mas/porém indicam oposição; portanto/logo, conclusão; embora, concessão.",
+          "Se introduz condição; porque pode indicar causa ou explicação conforme o contexto."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Ortografia oficial",
+        "body": "A ortografia padroniza a escrita das palavras, incluindo emprego de letras e hífen. Em dúvida, consulte vocabulário ortográfico ou dicionário confiável, especialmente em palavras com grafias próximas.",
+        "points": [
+          "Diferencie homônimos e parônimos pelo contexto e pela grafia.",
+          "A grafia oficial não depende da pronúncia regional."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Acentuação gráfica",
+        "body": "Acentuação marca determinadas sílabas tônicas. Revise regras de oxítonas, paroxítonas, proparoxítonas, hiatos e acentos diferenciais que permanecem.",
+        "points": [
+          "Toda proparoxítona é acentuada.",
+          "Aplique a regra à sílaba tônica e à terminação da palavra."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Classes de palavras",
+        "body": "Substantivos nomeiam; adjetivos caracterizam; verbos expressam ações, estados ou fenômenos; advérbios modificam verbos, adjetivos ou outros advérbios. Pronomes, preposições e conjunções organizam relações entre termos.",
+        "points": [
+          "Uma palavra pode mudar de classe conforme o contexto.",
+          "Diferencie classe gramatical de função sintática."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Crase",
+        "body": "Crase é a fusão da preposição a com o artigo a/as ou certos pronomes iniciados por a. O acento grave registra essa fusão e depende da regência do termo anterior e do uso de artigo no termo seguinte.",
+        "points": [
+          "Teste a regência e a possibilidade de artigo feminino.",
+          "Em regra, não ocorre antes de verbo, palavra masculina ou pronome pessoal."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Análise sintática do período",
+        "body": "Identifique verbos, sujeito, predicado, complementos, adjuntos, predicativos, aposto, vocativo e relações entre orações. Comece pelo verbo e localize seus argumentos.",
+        "points": [
+          "Objeto direto não exige preposição regida; objeto indireto exige.",
+          "Complemento nominal completa o sentido de um nome; adjunto adnominal caracteriza ou determina."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Funções de “que” e “se”",
+        "body": "“Que” pode ser pronome relativo, conjunção integrante ou partícula de realce, entre outras funções. “Se” pode ser conjunção, pronome reflexivo, partícula apassivadora ou índice de indeterminação.",
+        "points": [
+          "Em “o livro que li”, que retoma “livro”: pronome relativo.",
+          "Compare “vendem-se casas” com “precisa-se de agentes” para distinguir as funções do se."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Coesão e coerência",
+        "body": "Coesão liga partes do texto por pronomes, substituições, elipses e conectivos. Coerência constrói o sentido global, com progressão temática e compatibilidade entre as ideias.",
+        "points": [
+          "Confira sempre o referente de pronomes e expressões referenciais.",
+          "Um texto pode ter conectivos e ainda ser incoerente se as ideias não se relacionarem."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Pontuação",
+        "body": "Pontuação organiza relações sintáticas e o discurso. A vírgula separa elementos e orações em estruturas previstas, mas não rompe ligações sintáticas essenciais.",
+        "points": [
+          "Não separe sujeito e verbo nem verbo e complemento por vírgula sem justificativa sintática.",
+          "Use vírgulas em vocativo, aposto explicativo, enumeração e deslocamentos pertinentes."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Concordância verbal e nominal",
+        "body": "Concordância verbal ajusta o verbo ao núcleo do sujeito; concordância nominal ajusta determinantes e modificadores ao nome. Localizar o núcleo evita erros causados por termos intercalados.",
+        "points": [
+          "O verbo concorda, em regra, com o núcleo do sujeito.",
+          "Expressões partitivas, percentuais e sujeitos compostos exigem atenção à estrutura."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Regência verbal e nominal",
+        "body": "Regência estuda a relação entre verbos ou nomes e seus complementos, inclusive a preposição exigida. Ela influencia a crase e a construção de períodos formais.",
+        "points": [
+          "Revise usos recorrentes como obedecer a, assistir a (ver) e preferir X a Y.",
+          "Analise sempre o sentido em que o verbo ou nome foi empregado."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Colocação pronominal",
+        "body": "Próclise posiciona o pronome antes do verbo; ênclise, depois; mesóclise, no interior de certas formas verbais. A posição depende de fatores sintáticos e do registro formal.",
+        "points": [
+          "Palavras negativas, pronomes relativos e conjunções subordinativas favorecem próclise.",
+          "A mesóclise pode ocorrer com futuro do presente ou do pretérito, sem fator de atração."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Estrutura e formação de palavras",
+        "body": "Analise radical, afixos, vogal temática e desinências. A formação ocorre por derivação (prefixal, sufixal, parassintética, regressiva ou imprópria) e composição.",
+        "points": [
+          "Parassíntese exige, em regra, acréscimo simultâneo de prefixo e sufixo.",
+          "Na composição, diferencie justaposição e aglutinação."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Significação das palavras",
+        "body": "Sinonímia, antonímia, polissemia, homonímia, paronímia e ambiguidade são relações semânticas frequentes. O sentido pode ser literal ou figurado e depende do contexto.",
+        "points": [
+          "Sinônimo deve preservar o sentido e o registro do trecho.",
+          "Polissemia reúne sentidos relacionados; homonímia envolve formas iguais com significados distintos."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Variação linguística",
+        "body": "A língua varia no tempo, no espaço, entre grupos sociais e conforme a situação comunicativa. Adequação linguística é escolher a variedade e o registro apropriados ao contexto.",
+        "points": [
+          "Variação regional, social, histórica e situacional não significa inferioridade linguística.",
+          "Em texto formal, observe a convenção pedida sem negar a diversidade dos usos."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       }
     ],
     "sources": [
       {
-        "label": "Página oficial do concurso — Instituto AOCP",
-        "url": "https://www.institutoaocp.org.br/concursos/status/inscricoes-abertas"
+        "label": "Edital PMPE nº 001/2026 — Anexo II (PDF oficial AOCP)",
+        "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/2900b54e-fae0-462e-8a77-58784523dfa0.pdf"
+      },
+      {
+        "label": "Academia Brasileira de Letras — Nossa Língua",
+        "url": "https://www.academia.org.br/nossa-lingua"
       }
     ]
   },
   {
     "id": "hp",
     "title": "História de Pernambuco",
-    "intro": "Linha do tempo de revisão sobre movimentos e disputas políticas pernambucanas. Amplie cada tópico com o conteúdo integral do edital.",
+    "intro": "O edital percorre Pernambuco do período colonial à contemporaneidade e inclui cultura popular e formação social. Organize os fatos em linha do tempo, relacionando causas, grupos envolvidos, propostas e consequências.",
+    "edital": "Edital de Abertura nº 001/2026 — Soldado da PMPE, Anexo II",
+    "dataBase": "29/09/2026",
+    "reviewDate": "28/12/2026",
     "topics": [
       {
-        "title": "Domínio holandês e Insurreição Pernambucana",
-        "body": "A ocupação neerlandesa de Pernambuco começou em 1630, no contexto da União Ibérica e das disputas pelo comércio açucareiro. O governo de Maurício de Nassau ocorreu a partir de 1637. A Insurreição Pernambucana, iniciada em 1645, levou à expulsão dos holandeses em 1654.",
+        "title": "Colonização, povos indígenas e capitania",
+        "body": "Antes da colonização portuguesa, diferentes povos indígenas habitavam o território pernambucano. A ocupação reorganizou terra, trabalho e comércio. A capitania foi entregue a Duarte Coelho, donatário ligado à formação de Olinda.",
         "points": [
-          "1630: invasão e início do domínio holandês em Pernambuco.",
-          "1637–1644: governo de Maurício de Nassau.",
-          "1645–1654: Insurreição Pernambucana e expulsão holandesa.",
-          "Associe o contexto econômico do açúcar às disputas entre a Companhia das Índias Ocidentais e os grupos locais."
+          "Duarte Coelho foi o donatário da capitania de Pernambuco.",
+          "A colonização envolveu conflitos, alianças, catequese, expropriação territorial e mudanças demográficas."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       },
       {
-        "title": "Revolução Pernambucana de 1817",
-        "body": "O movimento começou em 6 de março de 1817 e instalou um governo provisório republicano. Entre suas motivações estavam a insatisfação com a tributação, o centralismo da Corte e a circulação de ideias liberais e republicanas. Foi derrotado em maio de 1817.",
+        "title": "Economia açucareira e sociedade colonial",
+        "body": "A produção açucareira articulou latifúndio, monocultura exportadora, engenhos, crédito e comércio atlântico. A escravização de africanos tornou-se central, sem apagar resistências indígenas e africanas.",
         "points": [
-          "Data de início: 6 de março de 1817.",
-          "Ideias associadas: república, autonomia, constitucionalismo e liberdade de imprensa e religião.",
-          "A experiência republicana foi curta, mas tornou-se referência para movimentos posteriores."
+          "O engenho era unidade produtiva e também espaço de poder social e econômico.",
+          "Quilombos e outras formas de resistência desafiaram o sistema escravista."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       },
       {
-        "title": "Confederação do Equador (1824)",
-        "body": "A Confederação do Equador foi um movimento republicano e federalista que teve Pernambuco como epicentro e se opôs à centralização do poder imperial após a Constituição outorgada por D. Pedro I em 25 de março de 1824. O movimento ocorreu entre julho e setembro de 1824 e alcançou províncias vizinhas.",
+        "title": "Formação de Olinda e Recife",
+        "body": "Olinda consolidou-se como centro político e social da capitania, enquanto Recife ganhou importância portuária e mercantil. A relação entre as povoações foi marcada por interesses econômicos e disputas de poder.",
         "points": [
-          "Contexto: dissolução da Constituinte e concentração de poder no imperador.",
-          "Lideranças e imprensa: destaque para Frei Caneca e o Typhis Pernambucano.",
-          "O movimento foi reprimido em 1824; estude causas, participantes, propostas e consequências."
+          "Olinda esteve associada à elite senhorial e à administração da capitania.",
+          "Recife cresceu com o porto, o comércio e a presença de negociantes."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Domínio holandês e governo de Nassau",
+        "body": "A ocupação neerlandesa começou em 1630 no contexto das disputas pelo açúcar e pelo comércio atlântico. João Maurício de Nassau governou entre 1637 e 1644, associado a obras urbanas no Recife e incentivo a atividades científicas e artísticas.",
+        "points": [
+          "A Companhia das Índias Ocidentais liderou a empreitada neerlandesa.",
+          "A economia açucareira e o trabalho escravizado continuaram centrais durante o domínio."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Insurreição Pernambucana e expulsão holandesa",
+        "body": "A Insurreição Pernambucana começou em 1645 e culminou na expulsão dos neerlandeses em 1654. Reuniu grupos locais com interesses e posições sociais distintos em oposição à Companhia das Índias Ocidentais.",
+        "points": [
+          "1645 marca o início do movimento; 1654, a saída dos holandeses do Recife.",
+          "Guararapes é marco da memória da restauração pernambucana; considere a participação de diversos grupos."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Guerra dos Mascates (1710–1711)",
+        "body": "O conflito opôs setores da aristocracia rural de Olinda a comerciantes do Recife. A elevação do Recife à condição de vila intensificou disputas por autonomia política, crédito, impostos e poder local.",
+        "points": [
+          "A disputa refletia tensões entre senhores de engenho endividados e comerciantes.",
+          "A elevação do Recife à vila foi um estopim, não a única causa."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Revolução de 1817 e Confederação do Equador (1824)",
+        "body": "A Revolução Pernambucana começou em 6 de março de 1817 e instalou um governo republicano provisório. Em 1824, a Confederação do Equador reuniu forças republicanas e federalistas contrárias à centralização imperial.",
+        "points": [
+          "1817 articulou críticas à tributação, ao centralismo e ao domínio político da Corte.",
+          "A Confederação reagiu à dissolução da Constituinte e à Constituição outorgada de 1824; Frei Caneca foi liderança intelectual."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Cabanada, Praieira e cultura pernambucana",
+        "body": "A Cabanada (1832–1835) e a Revolução Praieira (1848–1850) expressaram conflitos sociais e políticos do período imperial. O edital inclui frevo, maracatu, festas populares e contribuições afro-brasileiras.",
+        "points": [
+          "Cabanada teve forte presença rural; a Praieira ocorreu em contexto de disputa entre grupos políticos.",
+          "Frevo e maracatu são manifestações distintas, ligadas à formação histórica e social pernambucana."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       }
     ],
     "sources": [
       {
-        "label": "Arquivo Nacional — Revolução de 1817 e movimentos constitucionais",
+        "label": "Edital PMPE nº 001/2026 — Anexo II (PDF oficial AOCP)",
+        "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/2900b54e-fae0-462e-8a77-58784523dfa0.pdf"
+      },
+      {
+        "label": "Arquivo Nacional — Pernambuco e movimentos constitucionais",
         "url": "https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/especial-bicentenario-da-independencia/constitucionalismos-revoltas-e-festas-no-recife-entre-a-revolucao-de-1817-e-o-reconhecimento-da-independencia"
       },
       {
-        "label": "Biblioteca Nacional — exposição Pernambuco 1817",
+        "label": "Biblioteca Nacional — Pernambuco 1817",
         "url": "https://bndigital.bn.gov.br/exposicoes/pernambuco-1817-a-revolucao/apresentacao-revolucao-pernambuco/"
       },
       {
@@ -115,177 +362,271 @@
   {
     "id": "rl",
     "title": "Raciocínio Lógico",
-    "intro": "Resumo alinhado aos assuntos trabalhados no mini simulado recebido: conjuntos, diagramas, inclusão-exclusão e probabilidade.",
+    "intro": "Quatro eixos do edital: lógica proposicional, argumentos, diagramas e contagem/probabilidade. Simbolize os dados antes de calcular; em itens de conclusão, verifique se a conclusão é necessária, não apenas plausível.",
+    "edital": "Edital de Abertura nº 001/2026 — Soldado da PMPE, Anexo II",
+    "dataBase": "29/09/2026",
+    "reviewDate": "28/12/2026",
     "topics": [
       {
-        "title": "União e interseção de conjuntos",
-        "body": "A união A ∪ B reúne os elementos que pertencem a pelo menos um dos conjuntos. A interseção A ∩ B reúne os elementos comuns aos dois. Em problemas com dois conjuntos: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).",
+        "title": "Proposições, conectivos e quantificadores",
+        "body": "Proposição é uma oração declarativa à qual se atribui valor verdadeiro ou falso. Conectivos fundamentais: negação, conjunção, disjunção, condicional e bicondicional. Quantificadores expressam universalidade ou existência.",
         "points": [
-          "Apenas A = n(A) − n(A ∩ B).",
-          "Apenas B = n(B) − n(A ∩ B).",
-          "Nenhum = total − n(A ∪ B).",
-          "Quando os dados dos pares incluem a interseção tripla, use inclusão-exclusão: n(A ∪ B ∪ C) = soma dos conjuntos − soma das interseções de pares + interseção tripla."
+          "“E” só é verdadeira quando ambas as partes são verdadeiras; “ou” inclusivo, quando pelo menos uma é verdadeira.",
+          "A condicional p → q só é falsa quando p é verdadeira e q é falsa; negue “todo” usando “existe ao menos um que não”."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       },
       {
-        "title": "Diagramas lógicos",
-        "body": "Represente cada região do diagrama com uma variável. Separe elementos exclusivos, elementos compartilhados por dois conjuntos e elementos comuns a todos. Traduza cada informação do enunciado em uma equação.",
+        "title": "Argumentos, equivalências e falácias",
+        "body": "Argumentos reúnem premissas e conclusão. Validade depende da estrutura; equivalências preservam o valor lógico; falácias são erros de raciocínio que parecem convincentes.",
         "points": [
-          "Leia com atenção expressões como apenas, exatamente dois, pelo menos um e nenhum.",
-          "A soma dos totais dos conjuntos conta repetidamente os elementos que pertencem a mais de um conjunto.",
-          "Em problemas de três conjuntos, faça a região central primeiro e depois complete as demais regiões."
+          "A contrapositiva de p → q é ¬q → ¬p e é equivalente à condicional original.",
+          "Não confunda argumento válido com conclusão que apenas parece verdadeira."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       },
       {
-        "title": "Probabilidade",
-        "body": "Quando todos os resultados do espaço amostral são igualmente prováveis, P(A) = casos favoráveis / casos possíveis. O espaço amostral precisa corresponder exatamente ao universo indicado no enunciado.",
+        "title": "Diagramas lógicos e conjuntos",
+        "body": "Diagramas representam inclusão, interseção, exclusão e pertencimento. Em dois conjuntos, n(A ∪ B)=n(A)+n(B)−n(A ∩ B). Em três, some os conjuntos, subtraia as interseções de pares e some a interseção tripla.",
         "points": [
-          "Se o sorteio ocorre apenas entre quem participou de ao menos uma operação, não use o total de pessoas da companhia como denominador.",
-          "Converta porcentagens em quantidades apenas ao final, quando isso reduzir erros de arredondamento.",
-          "Verifique se o evento pede exatamente um, pelo menos um ou ambos."
+          "Comece pela região central e depois preencha as regiões exclusivas.",
+          "“Pelo menos um” significa união; “ambos”, interseção; “nenhum”, fora da união."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Contagem, permutação, combinação e probabilidade",
+        "body": "O princípio fundamental multiplica possibilidades de etapas sucessivas. Permutação usa todos os elementos; arranjo escolhe parte e considera ordem; combinação escolhe parte sem considerar ordem. Probabilidade clássica é favoráveis sobre possíveis equiprováveis.",
+        "points": [
+          "Em permutação simples de n elementos distintos, há n! possibilidades.",
+          "Defina o espaço amostral antes de calcular e veja se a ordem importa."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       }
     ],
     "sources": [
       {
-        "label": "Material de estudo recebido — Mini simulado de Raciocínio Lógico 15",
-        "url": "#biblioteca"
+        "label": "Edital PMPE nº 001/2026 — Anexo II (PDF oficial AOCP)",
+        "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/2900b54e-fae0-462e-8a77-58784523dfa0.pdf"
       }
     ]
   },
   {
     "id": "in",
     "title": "Informática",
-    "intro": "Revisão baseada nos dois mini simulados de Informática recebidos, com foco em Windows 11, comandos e atalhos.",
+    "intro": "O programa contempla internet, navegadores, nuvem, segurança, arquivos, hardware, Windows 11, Office 2019 e LibreOffice 7. Treine conceitos e tarefas práticas de menus, atalhos, organização de arquivos e planilhas.",
+    "edital": "Edital de Abertura nº 001/2026 — Soldado da PMPE, Anexo II",
+    "dataBase": "29/09/2026",
+    "reviewDate": "28/12/2026",
     "topics": [
       {
-        "title": "Windows 11 — atalhos e interface",
-        "body": "Alguns atalhos frequentes nos simulados: Win + V abre o histórico da área de transferência (quando habilitado); Win + E abre o Explorador de Arquivos; Win + L bloqueia a sessão; Win + seta para a esquerda ajusta a janela à metade esquerda da tela; Win + R abre Executar.",
+        "title": "Internet, intranet e protocolos",
+        "body": "Internet conecta redes globalmente; intranet usa tecnologias semelhantes em ambiente privado de uma organização; extranet pode liberar acesso controlado a parceiros. DNS, HTTP/HTTPS e e-mail têm funções distintas.",
         "points": [
-          "Win + V: histórico da área de transferência.",
-          "Win + E: Explorador de Arquivos.",
-          "Win + L: bloqueio da sessão, sem encerrar os programas.",
-          "Win + seta esquerda/direita: encaixe lateral da janela."
+          "DNS resolve nomes de domínio em endereços IP; não é mecanismo de busca.",
+          "HTTPS usa TLS para proteger a comunicação, mas não garante que o site seja legítimo."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       },
       {
-        "title": "Prompt de Comando e arquivos",
-        "body": "O comando ipconfig exibe informações básicas da configuração de rede; ipconfig /all apresenta informações detalhadas, incluindo o endereço físico (MAC). md cria diretório; cd altera o diretório atual; copy copia arquivo; move move arquivo.",
+        "title": "Navegadores, mecanismos de busca e serviços",
+        "body": "Navegador é o programa para acessar páginas; mecanismo de busca indexa e recupera resultados. Cookies, cache e histórico têm finalidades diferentes. Serviços web envolvem colaboração, comunicação e autenticação.",
         "points": [
-          "ipconfig /all: informações detalhadas dos adaptadores de rede.",
-          "md NomeDaPasta: cria uma pasta.",
-          "cd NomeDaPasta: entra em uma pasta; cd.. retorna ao diretório pai.",
-          "copy origem destino: cria cópia; move origem destino: desloca o arquivo.",
-          "tasklist lista processos em execução."
+          "Cache guarda cópias temporárias; limpá-lo não é o mesmo que apagar senhas salvas.",
+          "Modo privado reduz rastros locais, mas não torna o usuário invisível à rede ou aos sites."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       },
       {
-        "title": "Energia e manutenção",
-        "body": "Suspender mantém a sessão na memória RAM e permite retorno rápido, consumindo energia. Hibernar salva a sessão no armazenamento e reduz o consumo a praticamente zero. Reiniciar encerra a sessão do sistema e inicia o Windows novamente.",
+        "title": "Computação em nuvem",
+        "body": "Nuvem disponibiliza recursos sob demanda por rede. SaaS entrega aplicações; PaaS oferece plataforma de desenvolvimento; IaaS fornece infraestrutura computacional.",
         "points": [
-          "Suspender: retorno rápido, depende de energia para manter a RAM.",
-          "Hibernar: grava a sessão no disco e desliga o equipamento.",
-          "Reiniciar não equivale a hibernar.",
-          "O Painel de Controle pode abrir pelo comando control; a desinstalação de programas fica em Programas e Recursos, dentro da visualização por categoria."
+          "Sincronização não substitui backup: exclusões podem se propagar.",
+          "Compartilhamento deve seguir o princípio do menor privilégio."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Segurança da informação",
+        "body": "Segurança busca preservar confidencialidade, integridade e disponibilidade. Ameaças incluem phishing, engenharia social, malware e ransomware; medidas incluem atualização, MFA, backup e cautela com anexos.",
+        "points": [
+          "Phishing induz a vítima a revelar dados ou executar ações; confira remetente e domínio por outro canal.",
+          "Use senhas exclusivas e autenticação multifator; nunca compartilhe códigos."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Armazenamento, arquivos, periféricos e backup",
+        "body": "Pastas organizam diretórios; RAM é memória volátil; SSD e HD são armazenamento persistente. Periféricos podem ser de entrada, saída ou ambos. Backup permite recuperar dados após perda ou corrupção.",
+        "points": [
+          "Backup completo copia o conjunto escolhido; incremental copia alterações desde o último backup.",
+          "Teste a restauração; uma cópia irrecuperável não cumpre seu objetivo."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Windows 11",
+        "body": "O Windows 11 gerencia janelas, dispositivos, processos, arquivos, rede e energia. Explorador de Arquivos organiza pastas; Gerenciador de Tarefas mostra processos e consumo; Configurações reúne opções do sistema.",
+        "points": [
+          "Win+E abre Explorador de Arquivos; Ctrl+Shift+Esc abre Gerenciador de Tarefas.",
+          "Suspender mantém a sessão em baixo consumo; desligar encerra o sistema; hibernar grava o estado da sessão no armazenamento quando habilitado."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Office 2019 e LibreOffice 7",
+        "body": "O edital inclui ferramentas de texto, planilha e apresentação. Revise estilos, tabelas, células, referências, fórmulas, funções, filtros, gráficos, slides e exportação.",
+        "points": [
+          "Fórmulas de planilha começam com =; SOMA e MÉDIA calculam valores de intervalos.",
+          "Referência absoluta usa cifrões, como $A$1; Writer/Word, Calc/Excel e Impress/PowerPoint têm finalidades distintas."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
         "revisao_juridica_pendente": false
       }
     ],
     "sources": [
       {
-        "label": "Suporte oficial do Windows",
+        "label": "Edital PMPE nº 001/2026 — Anexo II (PDF oficial AOCP)",
+        "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/2900b54e-fae0-462e-8a77-58784523dfa0.pdf"
+      },
+      {
+        "label": "Microsoft — Suporte do Windows",
         "url": "https://support.microsoft.com/pt-br/windows"
       },
       {
-        "label": "Material de estudo recebido — mini simulados de Informática 13 e 14",
-        "url": "#biblioteca"
+        "label": "Microsoft — Suporte do Office",
+        "url": "https://support.microsoft.com/pt-br/office"
+      },
+      {
+        "label": "CERT.br — Cartilha de Segurança para Internet",
+        "url": "https://cartilha.cert.br/"
+      },
+      {
+        "label": "LibreOffice — documentação oficial",
+        "url": "https://documentation.libreoffice.org/pt-br/"
       }
     ]
   },
   {
     "id": "dc",
     "title": "Direito Constitucional",
-    "intro": "Resumo dos temas que aparecem nos dois mini simulados recebidos: atribuições presidenciais, CNJ, Conselho da República, magistratura e defesa do Estado.",
+    "intro": "Estude a Constituição de 1988 com atenção à literalidade dos dispositivos indicados no edital. Relacione cada instituto à hipótese de cabimento e evite trocar requisitos de remédios constitucionais.",
+    "edital": "Edital de Abertura nº 001/2026 — Soldado da PMPE, Anexo II",
+    "dataBase": "29/09/2026",
+    "reviewDate": "28/12/2026",
     "topics": [
       {
-        "title": "Atribuições do Presidente e delegação",
-        "body": "O art. 84 da Constituição reúne competências privativas do Presidente da República. O parágrafo único permite delegar apenas as atribuições nele indicadas, observados os limites do ato de delegação, a Ministros de Estado, ao Procurador-Geral da República ou ao Advogado-Geral da União.",
+        "title": "Princípios fundamentais e organização constitucional",
+        "body": "Os arts. 1º a 4º apresentam fundamentos, objetivos fundamentais e princípios das relações internacionais. A República Federativa do Brasil é formada pela união indissolúvel dos Estados, Municípios e Distrito Federal.",
         "points": [
-          "Entre as atribuições delegáveis estão as dos incisos VI, XII e XXV, primeira parte.",
-          "Conceder indulto e comutar penas é atribuição delegável.",
-          "Veto a projeto de lei e edição de medidas provisórias não estão entre as atribuições delegáveis."
+          "Fundamentos incluem soberania, cidadania, dignidade humana, valores sociais do trabalho e da livre iniciativa e pluralismo político.",
+          "Não confunda fundamentos do art. 1º, objetivos do art. 3º e princípios internacionais do art. 4º."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
-        "revisao_juridica_pendente": true
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
       },
       {
-        "title": "Responsabilidade do Presidente",
-        "body": "Nos crimes comuns, a Câmara dos Deputados autoriza a instauração do processo por dois terços de seus membros, e o julgamento compete ao STF. O art. 86 também prevê hipóteses de suspensão do exercício das funções e regra específica sobre prisão antes de sentença condenatória.",
+        "title": "Direitos e garantias fundamentais",
+        "body": "O art. 5º reúne direitos e garantias individuais e coletivos. A Constituição também disciplina direitos sociais, nacionalidade, direitos políticos e partidos políticos.",
         "points": [
-          "Separe crime comum (STF) de crime de responsabilidade (Senado Federal).",
-          "A autorização da Câmara exige dois terços.",
-          "Não confunda o prazo de suspensão do exercício das funções com o prazo de conclusão do julgamento."
+          "Diferencie direito protegido de garantia que o protege.",
+          "O catálogo constitucional não exclui direitos decorrentes do regime, princípios e tratados."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
-        "revisao_juridica_pendente": true
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
       },
       {
-        "title": "Conselho da República e CNJ",
-        "body": "O Conselho da República é órgão superior de consulta do Presidente e inclui seis cidadãos brasileiros natos, com mais de 35 anos: dois nomeados pelo Presidente, dois eleitos pelo Senado e dois eleitos pela Câmara, para mandato de três anos, vedada a recondução. O CNJ integra o Poder Judiciário e possui composição constitucional própria.",
+        "title": "Remédios constitucionais",
+        "body": "Habeas corpus protege locomoção; mandado de segurança, direito líquido e certo não amparado por HC ou HD; habeas data, acesso/retificação de dados pessoais; mandado de injunção, omissão normativa; ação popular, bens e valores coletivos indicados na Constituição.",
         "points": [
-          "Conselho da República: art. 89, VII; mandato de três anos, sem recondução para os seis cidadãos.",
-          "CNJ: órgão do Poder Judiciário; composição de 15 membros e sede na Capital Federal.",
-          "Não confunda Conselho da República com Conselho de Defesa Nacional."
+          "Habeas corpus pode ser preventivo ou repressivo e não exige advogado para impetração.",
+          "A ação popular é proposta por cidadão; mandado de injunção pressupõe omissão normativa que inviabilize direito constitucional."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
-        "revisao_juridica_pendente": true
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
       },
       {
-        "title": "Defesa do Estado e serviço militar",
-        "body": "O estado de defesa e o estado de sítio têm pressupostos, limites temporais e controles constitucionais próprios. O art. 143 disciplina o serviço militar obrigatório e prevê isenção, em tempo de paz, para mulheres e eclesiásticos, sem afastar outros encargos legais.",
+        "title": "Organização do Estado, administração pública e militares",
+        "body": "A federação distribui competências entre União, Estados, DF e Municípios. O art. 37 estabelece princípios da administração pública. O art. 42 disciplina os membros das Polícias Militares e Corpos de Bombeiros Militares estaduais.",
         "points": [
-          "Estude requisitos, autorização e controle político do estado de sítio.",
-          "Mulheres e eclesiásticos ficam isentos do serviço militar obrigatório em tempo de paz, sujeitos a outros encargos que a lei atribuir.",
-          "Atenção às diferenças entre estado de defesa e estado de sítio."
+          "Os entes federativos têm autonomia, não soberania.",
+          "A administração observa legalidade, impessoalidade, moralidade, publicidade e eficiência."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
-        "revisao_juridica_pendente": true
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Poderes e funções essenciais à Justiça",
+        "body": "Legislativo, Executivo e Judiciário são independentes e harmônicos. Ministério Público, Advocacia Pública, Advocacia e Defensoria Pública exercem funções essenciais à Justiça.",
+        "points": [
+          "Legislativo legisla e fiscaliza; Executivo administra; Judiciário julga conflitos, dentro das respectivas competências.",
+          "Ministério Público não integra o Poder Judiciário."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Defesa do Estado, instituições democráticas e jurisprudência",
+        "body": "Estado de defesa e estado de sítio são medidas excepcionais, com hipóteses, procedimentos, limites e controles. A interpretação constitucional também é influenciada por decisões e súmulas dos tribunais.",
+        "points": [
+          "Estado de defesa e estado de sítio têm pressupostos e procedimentos distintos.",
+          "Ao estudar jurisprudência, identifique tribunal, tese, contexto e força do precedente."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
       }
     ],
     "sources": [
       {
-        "label": "Constituição Federal — texto no Planalto",
+        "label": "Edital PMPE nº 001/2026 — Anexo II (PDF oficial AOCP)",
+        "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/2900b54e-fae0-462e-8a77-58784523dfa0.pdf"
+      },
+      {
+        "label": "Constituição Federal de 1988 — texto no Planalto",
         "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       }
     ]
@@ -293,78 +634,284 @@
   {
     "id": "dh",
     "title": "Direitos Humanos e Legislação Extravagante",
-    "intro": "Resumo inicial baseado nos simulados recebidos e em textos legais oficiais. A legislação deve ser conferida em sua redação vigente.",
+    "intro": "Matéria extensa: estude fundamentos de Direitos Humanos e tratados; depois avance pelas leis especiais expressamente listadas. O edital fixa a legislação de referência na data de sua publicação (29/09/2026); use textos oficiais e consolidados.",
+    "edital": "Edital de Abertura nº 001/2026 — Soldado da PMPE, Anexo II",
+    "dataBase": "29/09/2026",
+    "reviewDate": "28/12/2026",
     "topics": [
       {
-        "title": "Lei nº 7.716/1989 — crimes de racismo",
-        "body": "A lei define crimes resultantes de discriminação ou preconceito de raça, cor, etnia, religião ou procedência nacional. A Lei nº 14.532/2023 incluiu o art. 2º-A, que trata da injúria racial, e promoveu outras alterações.",
+        "title": "Conceitos, terminologia e fundamentos dos Direitos Humanos",
+        "body": "Direitos Humanos protegem a pessoa e sua dignidade. Estude fontes, fundamentos filosóficos e jurídicos, dimensões de proteção e mecanismos nacionais e internacionais de tutela.",
         "points": [
-          "Art. 1º: âmbito de proteção da lei.",
-          "Art. 2º-A: injuriar alguém em razão de raça, cor, etnia ou procedência nacional.",
-          "Art. 20: praticar, induzir ou incitar discriminação ou preconceito nos termos legais.",
-          "Leia a versão compilada: o texto antigo pode não refletir as alterações posteriores."
+          "Diferencie Direitos Humanos no plano internacional e direitos fundamentais positivados na Constituição, sem tratá-los como opostos.",
+          "A proteção envolve normas, instituições e mecanismos de responsabilização."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
-        "revisao_juridica_pendente": true
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
       },
       {
-        "title": "Lei nº 9.605/1998 — crimes ambientais",
-        "body": "A lei prevê sanções penais e administrativas derivadas de condutas lesivas ao meio ambiente. A pessoa jurídica pode ser responsabilizada quando a infração decorrer de decisão de seu representante legal ou contratual, ou de órgão colegiado, no interesse ou benefício da entidade.",
+        "title": "Características e especificidades dos Direitos Humanos",
+        "body": "Características frequentemente estudadas incluem universalidade, indivisibilidade, interdependência, historicidade e inalienabilidade. A aplicação concreta exige harmonizar direitos em colisão sem esvaziar sua proteção.",
         "points": [
-          "A responsabilidade da pessoa jurídica não exclui a das pessoas físicas autoras, coautoras ou partícipes.",
-          "A personalidade jurídica pode ser desconsiderada quando for obstáculo ao ressarcimento de prejuízos ambientais.",
-          "A aplicação da pena considera gravidade, antecedentes ambientais e situação econômica, nos termos da lei."
+          "Universalidade significa titularidade por todas as pessoas.",
+          "Indivisibilidade e interdependência indicam que direitos civis, políticos, econômicos, sociais e culturais se relacionam."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
-        "revisao_juridica_pendente": true
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
       },
       {
-        "title": "Estatuto dos Militares de Pernambuco — Lei nº 6.783/1974",
-        "body": "O Estatuto regula situação, obrigações, deveres, direitos e prerrogativas dos militares estaduais. A lei estabelece a hierarquia e a disciplina como bases institucionais da Polícia Militar; autoridade e responsabilidade crescem com o grau hierárquico.",
+        "title": "Evolução histórica e dimensões",
+        "body": "A evolução é apresentada didaticamente em dimensões: liberdades civis e políticas; direitos econômicos, sociais e culturais; e direitos coletivos ou difusos, como meio ambiente e paz.",
         "points": [
-          "O ingresso é facultado aos brasileiros, sem distinção de raça ou crença religiosa, observadas as condições legais e regulamentares.",
-          "Na ativa e na inatividade existem situações jurídicas distintas; diferencie reserva remunerada e reforma.",
-          "A hierarquia se organiza por postos e graduações; disciplina envolve observância das leis, regulamentos e ordens legítimas."
+          "A primeira dimensão enfatiza liberdades e participação política.",
+          "As dimensões coexistem; não representam uma hierarquia entre direitos."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
-        "revisao_juridica_pendente": true
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
       },
       {
-        "title": "Alerta de atualização — abuso de autoridade",
-        "body": "A apostila recebida ainda menciona a Lei nº 4.898/1965. Essa norma foi revogada pela Lei nº 13.869/2019, que atualmente dispõe sobre os crimes de abuso de autoridade. Não estude a Lei nº 4.898/1965 como legislação vigente.",
+        "title": "Tratados internacionais e hierarquia no Brasil",
+        "body": "O art. 5º, §§ 2º e 3º, disciplina a abertura do catálogo de direitos e o rito especial dos tratados de Direitos Humanos. O rito qualificado confere equivalência a emenda constitucional.",
         "points": [
-          "Use a Lei nº 13.869/2019 e suas alterações.",
-          "A Lei nº 13.869/2019 exige finalidade específica nos termos do art. 1º, § 1º.",
-          "A apostila também contém um Estatuto dos Policiais Militares do Estado de Goiás, que não deve ser confundido com o Estatuto de Pernambuco."
+          "Exige aprovação em cada Casa do Congresso, em dois turnos, por três quintos dos votos dos respectivos membros.",
+          "O STF reconhece caráter supralegal, em regra, aos tratados de Direitos Humanos incorporados sem o rito qualificado."
         ],
-        "fonte": "Acervo original; fontes para aprofundamento indicadas na matéria",
-        "ultima_revisao": null,
-        "revisao_pendente": true,
-        "revisao_juridica_pendente": true
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Declaração Universal dos Direitos Humanos (1948)",
+        "body": "A Declaração Universal foi proclamada pela Assembleia Geral da ONU em 10 de dezembro de 1948. Reúne direitos e liberdades fundamentais e é referência para a proteção da dignidade humana.",
+        "points": [
+          "Estude igualdade, vida, liberdade, segurança, proibição da tortura e garantias processuais.",
+          "A Declaração não é um tratado submetido ao mesmo processo de ratificação de convenções."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Convenção Americana — Pacto de San José",
+        "body": "A Convenção Americana estabelece direitos civis e políticos e organiza mecanismos de proteção no sistema interamericano, com destaque para a Comissão e a Corte Interamericanas.",
+        "points": [
+          "Comissão e Corte são órgãos distintos e possuem competências diferentes.",
+          "No Brasil, a Convenção foi promulgada pelo Decreto nº 678/1992."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Estatuto da Criança e do Adolescente (Lei nº 8.069/1990)",
+        "body": "O ECA adota a proteção integral e reconhece crianças e adolescentes como sujeitos de direitos. Criança é pessoa com menos de 12 anos; adolescente, entre 12 e 18, observadas hipóteses legais.",
+        "points": [
+          "A prioridade absoluta orienta políticas, atendimento e proteção.",
+          "Ato infracional é conduta descrita como crime ou contravenção; medidas variam conforme idade e situação."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Abuso de autoridade (Lei nº 13.869/2019)",
+        "body": "A lei define crimes cometidos por agente público no exercício da função ou a pretexto de exercê-la. Exige finalidade específica prevista na norma; divergência de interpretação, por si só, não configura abuso.",
+        "points": [
+          "Estude sujeito ativo, finalidade específica e elementos dos tipos penais.",
+          "A antiga Lei nº 4.898/1965 foi revogada; não a use como legislação vigente."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Crimes de tortura (Lei nº 9.455/1997)",
+        "body": "A lei tipifica diferentes formas de tortura. Analise a conduta, finalidade, condição da vítima, resultado e circunstâncias previstas em cada tipo.",
+        "points": [
+          "Diferencie as modalidades de tortura descritas na lei.",
+          "Leia os elementos específicos de cada tipo antes de comparar com outras violações."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Lei Maria da Penha (Lei nº 11.340/2006)",
+        "body": "A lei cria mecanismos para prevenir e coibir a violência doméstica e familiar contra a mulher. Reconhece violência física, psicológica, sexual, patrimonial e moral e prevê medidas protetivas de urgência.",
+        "points": [
+          "A violência pode ocorrer na unidade doméstica, na família ou em relação íntima de afeto, segundo os critérios legais.",
+          "Diferencie as cinco formas de violência e estude finalidade e urgência das medidas protetivas."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Racismo e crimes de preconceito (Lei nº 7.716/1989)",
+        "body": "A lei define crimes resultantes de discriminação ou preconceito e recebeu alterações posteriores. É essencial distinguir condutas tipificadas, contexto discriminatório e redação consolidada.",
+        "points": [
+          "A Constituição qualifica o racismo como crime inafiançável e imprescritível, nos termos do art. 5º, XLII.",
+          "A Lei nº 14.532/2023 alterou a legislação e incluiu a injúria racial na Lei nº 7.716/1989."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Crimes ambientais (Lei nº 9.605/1998)",
+        "body": "A lei disciplina sanções penais e administrativas por condutas lesivas ao meio ambiente. Abrange fauna, flora, poluição, ordenamento urbano e patrimônio cultural e administração ambiental.",
+        "points": [
+          "A responsabilidade penal de pessoa jurídica é admitida nos termos constitucionais e legais.",
+          "Responsabilidade administrativa, civil e penal não se confundem."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Crimes hediondos (Lei nº 8.072/1990)",
+        "body": "A lei define crimes hediondos e estabelece tratamento específico. Tráfico, tortura e terrorismo recebem tratamento constitucional equiparado em pontos expressos, mas não se confundem com a lista legal de hediondos.",
+        "points": [
+          "Memorize a lista legal vigente na data de referência do edital.",
+          "É necessário enquadramento legal; nem todo crime grave é automaticamente hediondo."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Lei de Drogas (Lei nº 11.343/2006)",
+        "body": "A lei institui o Sisnad e diferencia porte para consumo pessoal, tráfico e outras figuras. A análise depende dos elementos da conduta e das circunstâncias previstas em lei.",
+        "points": [
+          "O art. 28 prevê medidas para porte destinado ao consumo pessoal; não o trate como idêntico ao tráfico.",
+          "O tráfico privilegiado está no art. 33, § 4º; estude requisitos legais e jurisprudência."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Estatuto da Pessoa Idosa (Lei nº 10.741/2003)",
+        "body": "O Estatuto protege pessoas com idade igual ou superior a 60 anos e tipifica condutas que violam seus direitos. A atuação estatal deve assegurar prioridade e proteção contra negligência, discriminação e violência.",
+        "points": [
+          "A prioridade especial aos maiores de 80 anos tem previsão legal específica.",
+          "Estude os crimes e medidas de proteção e a rede de atendimento."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Estatuto da Juventude (Lei nº 12.852/2013)",
+        "body": "O Estatuto estabelece direitos dos jovens e diretrizes de políticas públicas. Para a lei, jovem é a pessoa entre 15 e 29 anos, observadas regras de aplicação concorrente com o ECA para adolescentes.",
+        "points": [
+          "A faixa etária legal é de 15 a 29 anos.",
+          "O Estatuto aborda participação, educação, trabalho, saúde, cultura, esporte, lazer e mobilidade."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Estatuto dos Policiais Militares de Pernambuco (Lei nº 6.783/1974)",
+        "body": "O Estatuto estadual regula situação, obrigações, deveres, direitos e prerrogativas dos policiais militares de Pernambuco. Use o texto consolidado e as alterações estaduais, sem importar estatutos de outros Estados.",
+        "points": [
+          "A lei estadual disciplina a situação dos militares e a estrutura da PMPE.",
+          "Hierarquia ordena autoridade em níveis; disciplina envolve observância de leis, regulamentos e ordens legítimas."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
+      },
+      {
+        "title": "Jurisprudência de Direitos Humanos e legislação especial",
+        "body": "O edital menciona jurisprudência pertinente. Ao estudar decisões, identifique questão jurídica, tese adotada, órgão julgador e alcance do precedente.",
+        "points": [
+          "Leia ementa e contexto antes de memorizar uma frase isolada.",
+          "Verifique se decisão foi superada ou alterada por legislação posterior."
+        ],
+        "fonte": "Edital PMPE nº 001/2026, Anexo II; referências oficiais da disciplina.",
+        "ultima_revisao": "28/12/2026",
+        "revisao_pendente": false,
+        "revisao_juridica_pendente": false
       }
     ],
     "sources": [
       {
-        "label": "Lei nº 7.716/1989 — texto compilado",
-        "url": "https://www.planalto.gov.br/ccivil_03/leis/l7716compilado.htm"
+        "label": "Edital PMPE nº 001/2026 — Anexo II (PDF oficial AOCP)",
+        "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/2900b54e-fae0-462e-8a77-58784523dfa0.pdf"
+      },
+      {
+        "label": "Constituição Federal — Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      },
+      {
+        "label": "ECA — Lei nº 8.069/1990",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm"
+      },
+      {
+        "label": "Lei de Abuso de Autoridade — Lei nº 13.869/2019",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm"
+      },
+      {
+        "label": "Lei Maria da Penha — Lei nº 11.340/2006",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm"
+      },
+      {
+        "label": "Lei nº 7.716/1989 — crimes de racismo",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l7716.htm"
       },
       {
         "label": "Lei nº 9.605/1998 — crimes ambientais",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
       },
       {
-        "label": "Lei nº 13.869/2019 — abuso de autoridade",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm"
+        "label": "Lei nº 8.072/1990 — crimes hediondos",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8072.htm"
       },
       {
-        "label": "Lei nº 6.783/1974 — texto atualizado na ALEPE",
-        "url": "https://www.pm.pe.gov.br/estatutos/"
+        "label": "Lei nº 11.343/2006 — Lei de Drogas",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm"
+      },
+      {
+        "label": "Lei nº 10.741/2003 — Estatuto da Pessoa Idosa",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm"
+      },
+      {
+        "label": "Lei nº 12.852/2013 — Estatuto da Juventude",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12852.htm"
+      },
+      {
+        "label": "Lei nº 6.783/1974 — Estatuto dos Militares de Pernambuco",
+        "url": "https://legislacao-sad.pe.gov.br/Legislacao/html/lei_6_783___16_10_1974.htm"
+      },
+      {
+        "label": "Declaração Universal dos Direitos Humanos — ONU",
+        "url": "https://brasil.un.org/pt-br/91601-declaracao-universal-dos-direitos-humanos"
+      },
+      {
+        "label": "Convenção Americana sobre Direitos Humanos — OEA",
+        "url": "https://www.cidh.oas.org/basicos/portugues/c.convencao_americana.htm"
       }
     ]
   }
