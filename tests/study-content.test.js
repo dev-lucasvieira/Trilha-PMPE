@@ -44,7 +44,19 @@ test("Questões suplementares têm alternativas e gabaritos válidos", () => {
   }
 });
 
-test("Tópicos do edital e conteúdo complementar ficam separados; simulado completo tem 60 questões", () => {\n  assert.equal(D.find(module => module.id === "pt").c.length, 18);\n  assert.equal(D.find(module => module.id === "in").c.length, 7);\n  assert.equal(D.find(module => module.id === "dc").c.length, 6);\n  const core = createCore(D);\n  assert.ok(core.groups.find(group => group.id === "extra").modules.includes("geo"));\n  assert.ok(!core.groups.find(group => group.id === "hp").modules.includes("geo"));\n  const quiz = core.makeQuiz("exam");\n  assert.equal(quiz.items.length, 60);\n  for (const group of core.groups.slice(0, 6)) assert.equal(quiz.items.filter(item => core.qm.get(item.id).group === group.id).length, 10);\n});\n\ntest("Simulado por matéria sorteia até dez questões e persiste o modo", () => {
+test("Tópicos do edital e conteúdo complementar ficam separados; simulado completo tem 60 questões", () => {
+  assert.equal(D.find(module => module.id === "pt").c.length, 18);
+  assert.equal(D.find(module => module.id === "in").c.length, 7);
+  assert.equal(D.find(module => module.id === "dc").c.length, 6);
+  const core = createCore(D);
+  assert.ok(core.groups.find(group => group.id === "extra").modules.includes("geo"));
+  assert.ok(!core.groups.find(group => group.id === "hp").modules.includes("geo"));
+  const quiz = core.makeQuiz("exam");
+  assert.equal(quiz.items.length, 60);
+  for (const group of core.groups.slice(0, 6)) assert.equal(quiz.items.filter(item => core.qm.get(item.id).group === group.id).length, 10);
+});
+
+test("Simulado por matéria sorteia até dez questões e persiste o modo", () => {
   const data = D.map(module => ({
     ...module,
     c: module.c.map(topic => topic.slice()),
