@@ -33,6 +33,7 @@ A trilha foi verticalizada pelo **Edital de Abertura nº 001/2026**, com base no
 - **Simulados:** tentativas separadas por cada uma das seis matérias principais e um simulado geral.
 - **Resumos:** conteúdo expandido e estruturado nos 61 tópicos do programa do edital, com explicações, pontos de atenção e fontes oficiais. A trilha principal separa os três blocos; Geografia permanece como complemento.
 - **Biblioteca:** catálogo anterior preservado e oito materiais únicos recebidos nesta etapa (um dos nove uploads era duplicado). Os sete mini simulados abrem em um leitor do PDF pessoal acompanhado de folha de respostas A–E, correção pelo gabarito e histórico de tentativas; a apostila fica como consulta.
+- **Redação:** aula guiada frase por frase para aprender introdução, tese, desenvolvimentos e conclusão; editor de treino, diagnóstico estrutural e histórico de textos.
 - **Cronômetro e dados:** sessões, preferências, exportação e importação de backup.
 
 As questões suplementares são autorais e alinhadas ao Anexo II; são identificadas no sistema como treino, não são questões oficiais da AOCP e não reproduzem integralmente as questões comerciais dos PDFs. Os nove uploads incluíram dois arquivos de Informática 13 com SHA-256 idêntico, por isso o catálogo mantém uma única entrada.

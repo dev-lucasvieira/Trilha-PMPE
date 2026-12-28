@@ -11,10 +11,29 @@ try {
   await page.goto('http://127.0.0.1:4173');
   await page.waitForTimeout(250);
   assert.ok(await page.locator('.welcome-hero').count()>0,'Painel não renderizou. Erros: '+errors.join(' | ')+' Conteúdo: '+(await page.locator('body').innerText()).slice(0,1200));
-  for(const [hash,title] of [['dashboard',null],['edital','Edital & Trilha'],['questoes','Questões & Simulados'],['foco','Foco & Cronômetro'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Questões & Simulados'],['conta',null]]){await page.evaluate(h=>window.location.hash=h,hash);if(title)await page.getByRole('heading',{name:title,exact:true}).waitFor();else await page.locator(hash==='dashboard'?'.welcome-hero':'.account-page').waitFor();assert.equal(await page.getByRole('navigation',{name:'Navegação principal'}).getByRole('link').count(),5);assert.equal(await page.locator('.sidebar nav [aria-current="page"]').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),hash+' overflow');}
+  assert.ok(await page.locator('.candidate-goal').isVisible(),'Meta diária precisa estar visível.');
+  assert.ok((await page.locator('.candidate-goal').innerText()).includes('60 min'),'Meta diária deve mostrar a meta em minutos.');
+  assert.equal(await page.locator('.candidate-goal progress').count(),1,'Meta diária deve exibir progresso.');
+  assert.ok(await page.locator('.theme-toggle:visible').count()>0,'Atalho de tema precisa ficar visível.');
+  await page.locator('.theme-toggle:visible').first().click();
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'dark','O atalho deve ativar o tema escuro.');
+  await page.locator('.theme-toggle:visible').first().click();
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light','O atalho deve reativar o tema claro.');
+  await page.reload();
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light','A preferência de tema deve permanecer após recarregar.');
+
+  for(const [hash,title] of [['dashboard',null],['edital','Edital & Trilha'],['questoes','Questões & Simulados'],['foco','Foco & Cronômetro'],['biblioteca','Biblioteca'],['resumos','Resumos'],['simulados','Questões & Simulados'],['conta',null]]){await page.evaluate(h=>window.location.hash=h,hash);if(title)await page.getByRole('heading',{name:title,exact:true}).waitFor();else await page.locator(hash==='dashboard'?'.welcome-hero':'.account-page').waitFor();if(hash==='edital'||hash==='questoes'){const titleColor=await page.locator('main .heading h1').evaluate(el=>window.getComputedStyle(el).color);assert.equal(titleColor,'rgb(26, 44, 37)','Título deve ter contraste alto no tema claro.');}assert.equal(await page.getByRole('navigation',{name:'Navegação principal'}).getByRole('link').count(),5);assert.equal(await page.locator('.sidebar nav [aria-current="page"]').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),hash+' overflow');}
   await page.goto('http://127.0.0.1:4173/#dashboard');
   await page.getByRole('link',{name:'Laboratório de Redação',exact:true}).click();
   await page.getByRole('heading',{name:'Laboratório de Redação',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Aprenda a construir uma redação, frase por frase',exact:true}).waitFor();
+  assert.equal(await page.locator('.essay-model-paragraph').count(),4,'A aula deve mostrar os quatro parágrafos do modelo.');
+  assert.ok((await page.locator('.essay-current-sentence').innerText()).startsWith('A expansão dos serviços digitais'));
+  await page.getByRole('button',{name:'Próxima frase',exact:true}).click();
+  assert.ok((await page.locator('.essay-current-sentence').innerText()).startsWith('Nesse cenário, a prevenção'));
+  await page.getByRole('button',{name:'Frase anterior',exact:true}).click();
+  assert.ok((await page.locator('.essay-current-sentence').innerText()).startsWith('A expansão dos serviços digitais'));
+  await page.getByRole('tab',{name:'Praticar redação',exact:true}).click();
   await page.locator('#essay-theme').waitFor();
   assert.ok(await page.locator('#essay-theme option').count()>=8);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'redacao overflow');
